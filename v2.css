@@ -1,0 +1,47 @@
+/* LINTAS V2 — editorial journey experience. Additive layer; legacy feature styles remain available. */
+:root {
+  --v2-ink: #f5f8ff;
+  --v2-muted: #9aabc2;
+  --v2-line: rgba(148, 180, 210, .18);
+  --v2-mint: #6ee7c1;
+}
+.v2-journey {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 252px; margin: 0 0 28px; padding: 25px 24px 22px;
+  border: 1px solid rgba(116, 222, 202, .22);
+  border-radius: 30px;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(14,165,155,.27), transparent 42%),
+    radial-gradient(ellipse at 12% 100%, rgba(37,99,235,.22), transparent 46%),
+    linear-gradient(118deg, #101b2b 0%, #0b1525 54%, #101f2c 100%);
+  box-shadow: 0 24px 70px rgba(0,0,0,.28), inset 0 1px rgba(255,255,255,.07);
+}
+.v2-journey:before {
+  content:""; position:absolute; z-index:-1; width:310px; height:310px; right:-100px; top:-150px;
+  border:1px solid rgba(110,231,193,.16); border-radius:50%;
+  box-shadow:0 0 0 24px rgba(110,231,193,.025),0 0 0 52px rgba(110,231,193,.02),0 0 0 82px rgba(110,231,193,.015);
+}
+.v2-journey-top { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.v2-eyebrow { color:var(--v2-mint); font-size:10px; font-weight:800; letter-spacing:.19em; text-transform:uppercase; }
+.v2-live { display:inline-flex; align-items:center; gap:7px; color:#b7c7d9; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+.v2-live:before { content:""; width:6px; height:6px; border-radius:50%; background:#6ee7c1; box-shadow:0 0 12px #6ee7c1; }
+.v2-journey-title { margin:18px 0 3px; color:var(--v2-ink); font-family:Outfit,sans-serif; font-size:clamp(27px,5vw,39px); font-weight:800; letter-spacing:-.045em; line-height:1.04; }
+.v2-journey-sub { color:var(--v2-muted); font-size:12px; line-height:1.6; }
+.v2-route { display:flex; align-items:center; gap:12px; margin:24px 0 19px; }
+.v2-route-node { min-width:0; }
+.v2-route-code { display:block; color:#fff; font:800 20px/1 Outfit,sans-serif; letter-spacing:.02em; }
+.v2-route-caption { display:block; color:var(--v2-muted); font-size:10px; margin-top:5px; max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.v2-route-line { flex:1; display:flex; align-items:center; gap:5px; min-width:35px; }
+.v2-route-line:before,.v2-route-line:after { content:""; width:5px;height:5px;border-radius:50%;background:#6ee7c1;flex:none; }
+.v2-route-line span { flex:1; border-top:1px dashed rgba(110,231,193,.55); }
+.v2-journey-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--v2-line); padding-top:14px; }
+.v2-journey-meta { color:#c0cede; font-size:11px; }
+.v2-journey-cta { border:1px solid rgba(110,231,193,.35); border-radius:999px; padding:9px 15px; background:rgba(110,231,193,.11); color:#9af0d5; font-size:11px; font-weight:800; white-space:nowrap; transition:background .2s,transform .2s; }
+.v2-journey-cta:active { transform:scale(.97); }
+.v2-journey-empty .v2-route { opacity:.55; }
+@media(max-width:480px) {
+ .v2-journey { min-height:238px; padding:21px 18px 18px; border-radius:25px; }
+ .v2-journey-title { font-size:29px; }
+ .v2-route { margin:21px 0 17px; }
+}
+@media(prefers-reduced-motion:reduce) { .v2-journey-cta { transition:none; } }
