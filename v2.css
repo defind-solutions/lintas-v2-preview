@@ -192,7 +192,7 @@ button:focus-visible{outline:2px solid #176b57!important;outline-offset:3px}
 
 /* V2 PRODUCT SHELL — purpose-built, minimal and high-profile */
 #v2JourneyOverview{display:none!important}
-#dashboardScreen .grid.grid-cols-1.md\\:grid-cols-2.gap-4.mb-6.items-stretch{display:none!important}
+#spotlightSection,#adBannerOuter{display:none!important}
 #dashboardScreen>.flex-1.overflow-y-auto{padding-bottom:118px!important}
 #v2CommandHome{max-width:1120px;width:100%;margin:0 auto;padding:30px clamp(18px,4vw,34px) 28px;color:#17231f}
 .v2-command-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin:3px 0 26px}
