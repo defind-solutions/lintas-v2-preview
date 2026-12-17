@@ -1,0 +1,59 @@
+/* LINTAS V2.1 — living, fluid mobile visual language */
+:root{--lm-ink:#162820;--lm-muted:#7b8c82;--lm-green:#176b57;--lm-mint:#dcefe4;--lm-line:#e2ebe4}
+html,body{background:#f5f8f5!important}
+#dashboardScreen{background:radial-gradient(ellipse at 95% 6%,rgba(209,233,218,.48),transparent 31%),linear-gradient(180deg,#fbfcfb 0%,#f3f7f3 100%)!important}
+#dashboardScreen>.glass{background:rgba(251,253,251,.78)!important;border-bottom:1px solid rgba(219,231,221,.75)!important}
+#dashboardScreen>.glass>.app-shell{padding:12px 20px!important}
+#dashboardScreen .app-icon-mini{border-radius:50%!important;box-shadow:0 5px 15px rgba(23,107,87,.16)!important}
+#themeCycleBtn,#seniorTextToggleBtn,#refreshTripsBtn,#openSettingsBtn{border-radius:50%!important;background:rgba(235,243,237,.72)!important;width:38px!important;height:38px!important;transition:transform .25s ease,background .25s ease}
+#themeCycleBtn:active,#seniorTextToggleBtn:active,#refreshTripsBtn:active,#openSettingsBtn:active{transform:scale(.9) rotate(-8deg)}
+#v2CommandHome{padding-top:28px!important}
+.v2-command-top{position:relative!important;padding:5px 2px 0 2px!important}
+.v2-command-top:after{content:"";position:absolute;right:8px;top:4px;width:66px;height:66px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0 5%,#c5e6d1 7% 12%,#6cae91 35%,#176b57 70%,#104637 100%);box-shadow:inset -9px -8px 15px rgba(5,50,34,.25),0 12px 24px rgba(23,107,87,.13);opacity:.9;animation:lm-float 7s ease-in-out infinite}
+.v2-command-top:before{content:"";position:absolute;right:-8px;top:-5px;width:90px;height:90px;border:1px solid rgba(23,107,87,.14);border-radius:50%;box-shadow:0 0 0 12px rgba(23,107,87,.025),0 0 0 25px rgba(23,107,87,.018);animation:lm-orbit 24s linear infinite}
+.v2-greeting{font-size:37px!important;max-width:290px!important;line-height:1.03!important}
+.v2-intro{max-width:270px!important}
+.v2-live-pill{border-radius:999px!important;box-shadow:0 4px 14px rgba(32,75,48,.045)!important}
+.v2-live-pill>span{animation:lm-pulse 2s ease-in-out infinite}
+.v2-command-feature{min-height:248px!important;border-radius:30px 30px 74px 30px!important;padding:26px 22px!important;isolation:isolate;box-shadow:0 22px 45px rgba(16,83,62,.18)!important;background:linear-gradient(128deg,#0b3e32 0%,#176b57 47%,#2c8769 100%)!important}
+.v2-command-feature:before{content:"";position:absolute;z-index:-1;width:255px;height:255px;right:-75px;top:-105px;border:1px solid rgba(228,255,237,.24);border-radius:50%;box-shadow:0 0 0 22px rgba(226,255,237,.045),0 0 0 52px rgba(226,255,237,.035),0 0 0 84px rgba(226,255,237,.025);animation:lm-orbit 38s linear infinite}
+.v2-command-feature:after{content:"";position:absolute;z-index:-1;left:-80px;bottom:-145px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(172,230,193,.18),transparent 68%)}
+.v2-feature-copy h1{font-size:32px!important}
+.v2-feature-copy button{border-radius:999px!important;min-height:42px!important;padding:10px 18px!important;box-shadow:0 6px 18px rgba(3,40,28,.16)!important;transition:transform .2s ease,box-shadow .2s ease}
+.v2-feature-copy button:active{transform:translateY(2px) scale(.97);box-shadow:none!important}
+.v2-feature-orbit{animation:lm-float 8s ease-in-out infinite!important}
+.v2-orbit-ring{border-radius:50%!important}
+.v2-orbit-ring.ring-one{border-style:dotted!important;animation:lm-orbit 34s linear infinite!important}
+.v2-orbit-ring.ring-two{border-style:solid!important;animation:lm-orbit 22s linear infinite reverse!important}
+.v2-orbit-core{border-radius:50%!important;box-shadow:0 0 32px rgba(198,243,211,.13)!important}
+.v2-intelligence-strip{margin-top:28px!important;margin-bottom:16px!important}
+.v2-intelligence-strip strong{font-size:18px!important}
+.v2-quick-tools{display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:10px!important;padding:2px 2px 13px!important;margin:0 -2px!important;scrollbar-width:none!important}
+.v2-quick-tools::-webkit-scrollbar{display:none!important}
+.v2-quick-tools button{position:relative!important;flex:0 0 146px!important;min-height:130px!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:space-between!important;gap:8px!important;padding:15px!important;border:1px solid rgba(222,234,224,.9)!important;border-radius:23px 23px 42px 23px!important;background:linear-gradient(145deg,#fff,#f3f8f4)!important;box-shadow:0 8px 22px rgba(27,65,43,.045)!important;scroll-snap-align:start!important;overflow:hidden!important;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease!important}
+.v2-quick-tools button:before{content:"";position:absolute;right:-25px;top:-28px;width:88px;height:88px;border-radius:50%;background:rgba(210,235,218,.38);transition:transform .4s ease}
+.v2-quick-tools button:active{transform:translateY(3px) scale(.97)!important}
+.v2-quick-tools button>span:nth-child(2){position:relative;z-index:1}
+.v2-tool-icon{width:39px!important;height:39px!important;flex-basis:39px!important;border-radius:50%!important;background:#e7f2e9!important;font-size:19px!important;box-shadow:inset 0 0 0 1px rgba(23,107,87,.04)}
+.v2-quick-tools b{font-size:11px!important;letter-spacing:-.02em}
+.v2-quick-tools small{font-size:9px!important}
+.v2-quick-tools i{position:absolute!important;right:13px!important;bottom:14px!important;font-size:12px!important}
+.v2-workspace{border-radius:28px 28px 42px 28px!important;padding:20px 17px!important;box-shadow:0 12px 34px rgba(22,65,42,.06)!important}
+.v2-workspace-head>button{border-radius:999px!important}
+.v2-action-list>button{border-radius:18px!important;padding:13px 8px!important;margin:2px -8px!important;transition:background .2s ease,transform .2s ease}
+.v2-action-list>button:active{background:#f0f7f1!important;transform:scale(.985)}
+.v2-action-list>button>span{border-radius:50%!important;width:40px!important;height:40px!important;flex-basis:40px!important}
+.v2-bottom-nav{width:min(410px,calc(100% - 30px))!important;border-radius:999px!important;padding:6px 8px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;box-shadow:0 12px 36px rgba(22,55,37,.16),0 2px 6px rgba(22,55,37,.06)!important}
+.v2-bottom-nav button{border-radius:999px!important;min-height:48px!important;transition:color .2s ease,background .25s ease,transform .2s ease!important}
+.v2-bottom-nav button.active{background:#e9f4eb!important;box-shadow:inset 0 0 0 1px rgba(23,107,87,.06)!important}
+.v2-bottom-nav button:active{transform:scale(.9)!important}
+#dashboardScreen #addTripBtn{border-radius:999px!important}
+#loginScreen .app-icon{border-radius:22px!important;box-shadow:0 12px 25px rgba(23,107,87,.17)!important}
+#loginScreen .glass-auth-card button{border-radius:999px!important}
+#loginScreen .glass-auth-card{gap:12px!important}
+@keyframes lm-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes lm-orbit{to{transform:rotate(360deg)}}
+@keyframes lm-pulse{0%,100%{box-shadow:0 0 0 3px rgba(58,154,115,.12)}50%{box-shadow:0 0 0 7px rgba(58,154,115,.035)}}
+@media(min-width:700px){#dashboardScreen{border-radius:34px!important;overflow:hidden!important;margin:14px auto!important;height:calc(100dvh - 28px)!important;min-height:0!important}body{background:#e9efea!important}}
+@media(max-width:380px){.v2-quick-tools button{flex-basis:137px!important;min-height:122px!important}.v2-command-feature{border-radius:26px 26px 62px 26px!important}}
+@media(prefers-reduced-motion:reduce){.v2-command-top:after,.v2-command-top:before,.v2-command-feature:before,.v2-feature-orbit,.v2-orbit-ring,.v2-live-pill>span{animation:none!important}}
