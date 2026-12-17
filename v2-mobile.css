@@ -1,0 +1,71 @@
+/* LINTAS V2 — native-feeling mobile app shell */
+:root{--app-bg:#f4f7f4;--app-ink:#172820;--app-muted:#7a8a81;--app-green:#176b57;--app-line:#e3ebe5}
+html,body{min-height:100%;background:var(--app-bg)!important;color:var(--app-ink)!important}
+body{margin:0!important;font-family:'Plus Jakarta Sans',sans-serif!important}
+#dashboardScreen{width:100%;max-width:100%;height:100dvh!important;min-height:100dvh!important;overflow:hidden!important;margin:0 auto;background:#f7f9f7!important;display:flex!important;flex-direction:column!important}
+#dashboardScreen>.glass{position:relative!important;top:auto!important;flex:0 0 auto!important;background:rgba(255,255,255,.96)!important;border:0!important;border-bottom:1px solid var(--app-line)!important;box-shadow:none!important;backdrop-filter:blur(18px)!important}
+#dashboardScreen>.glass>.app-shell{max-width:none!important;width:100%!important;padding:13px 18px!important;min-height:62px}
+#dashboardScreen .app-icon-mini{width:34px!important;height:34px!important;border-radius:11px!important}
+#dashboardScreen .brand-wordmark-sm{font-size:19px!important;color:var(--app-ink)!important}
+#syncStatusBadge{font-size:9px!important;color:#648274!important}
+#userEmailDisplay{display:none!important}
+#themeCycleBtn,#seniorTextToggleBtn,#refreshTripsBtn,#openSettingsBtn{width:34px;height:34px;display:grid;place-items:center;border:0!important;background:transparent!important;color:#63756b!important;padding:0!important}
+#dashboardScreen>.flex-1.overflow-y-auto{display:block!important;flex:1 1 auto!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;width:100%!important;max-width:100%!important;padding:0 0 112px!important;margin:0!important;gap:0!important;scrollbar-width:none}
+#dashboardScreen>.flex-1.overflow-y-auto::-webkit-scrollbar{display:none}
+#v2CommandHome{display:block!important;width:100%!important;max-width:520px!important;margin:0 auto!important;padding:26px 20px 28px!important;color:#172820!important}
+.v2-command-top{display:block!important;margin:0 0 23px!important}
+.v2-kicker{font-size:9px!important;letter-spacing:.17em!important;color:#789087!important}
+.v2-greeting{font-size:35px!important;line-height:1.04!important;letter-spacing:-.065em!important;margin-top:11px!important;color:#182820!important}
+.v2-intro{font-size:12px!important;line-height:1.7!important;color:#78877f!important;margin-top:9px!important}
+.v2-live-pill{display:inline-flex!important;margin-top:15px!important;background:#edf5ef!important;border:1px solid #deebe1!important;color:#537365!important;font-size:8px!important;padding:7px 10px!important}
+.v2-command-feature{min-height:236px!important;border-radius:22px!important;padding:24px 22px!important;display:flex!important;align-items:center!important;gap:0!important;background:linear-gradient(145deg,#103d33,#176b57 75%,#247c63)!important;box-shadow:0 16px 34px rgba(23,107,87,.13)!important}
+.v2-feature-copy{max-width:100%!important;flex:1!important}
+.v2-feature-copy h1{font-size:30px!important;line-height:1.04!important;letter-spacing:-.06em!important;margin:17px 0 9px!important;max-width:255px!important}
+.v2-feature-copy p{font-size:10px!important;line-height:1.7!important;max-width:230px!important}
+.v2-feature-copy button{margin-top:19px!important;padding:11px 15px!important;font-size:10px!important}
+.v2-feature-orbit{width:104px!important;height:104px!important;flex:0 0 104px!important;margin:0 -30px 0 0!important;opacity:.75}
+.v2-orbit-ring{inset:5px!important}.v2-orbit-ring.ring-two{inset:22px!important}
+.v2-orbit-core{inset:33px!important}.v2-orbit-core span{font-size:18px!important}.v2-orbit-core small{font-size:5px!important}
+.v2-orbit-point.point-one{top:9px!important;right:16px!important}.v2-orbit-point.point-two{bottom:12px!important;left:8px!important}
+.v2-intelligence-strip{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:25px 1px 13px!important}
+.v2-intelligence-strip strong{font-size:17px!important;color:#20362a!important}
+.v2-intel-status{font-size:8px!important;max-width:125px!important;text-align:right!important;line-height:1.4!important}
+.v2-quick-tools{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}
+.v2-quick-tools button{min-height:68px!important;padding:12px 10px!important;gap:9px!important;background:#fff!important;border:1px solid var(--app-line)!important;border-radius:15px!important;box-shadow:0 4px 14px rgba(25,54,38,.025)!important}
+.v2-tool-icon{width:34px!important;height:34px!important;flex:0 0 34px!important;border-radius:11px!important;background:#edf5ef!important;color:#176b57!important}
+.v2-quick-tools b{font-size:10px!important;color:#263a2e!important}
+.v2-quick-tools small{font-size:8px!important;color:#839188!important}
+.v2-workspace{margin-top:17px!important;padding:18px 15px!important;background:#fff!important;border:1px solid var(--app-line)!important;border-radius:18px!important;box-shadow:0 8px 25px rgba(25,54,38,.04)!important}
+.v2-workspace-head h2{font-size:25px!important;color:#1b2b22!important}
+.v2-action-list>button{padding:14px 2px!important}
+.v2-bottom-nav{position:fixed!important;z-index:999!important;left:50%!important;transform:translateX(-50%)!important;bottom:calc(9px + env(safe-area-inset-bottom))!important;width:min(440px,calc(100% - 24px))!important;grid-template-columns:repeat(5,1fr)!important;padding:7px 7px!important;border-radius:18px!important;background:rgba(255,255,255,.96)!important;border:1px solid #e0e9e2!important;box-shadow:0 9px 30px rgba(25,48,35,.15)!important;backdrop-filter:blur(20px)!important}
+.v2-bottom-nav button{min-height:47px!important;gap:3px!important}
+.v2-bottom-nav button>span{font-size:19px!important}
+.v2-bottom-nav button>small{font-size:8px!important}
+.v2-bottom-nav button.active{background:#edf5ef!important;color:#176b57!important}
+#biometricSetupBanner,#v2JourneyOverview,#spotlightSection,#adBannerOuter{display:none!important}
+#dashboardScreen #addTripBtn{display:none!important}
+#tripsContainer{display:none!important}
+#emptyTripsState{display:none!important}
+#v2TripsAnchor{display:none!important}
+#dashboardScreen footer{display:none!important}
+#loginScreen{width:100%;max-width:520px;min-height:100dvh!important;height:auto!important;margin:0 auto!important;padding:18px 22px!important;background:#f7f9f7!important;color:#172820!important}
+#loginScreen:before,#loginScreen:after{opacity:.45!important}
+#loginScreen .brand-wordmark{color:#172820!important;-webkit-text-fill-color:#172820!important}
+#loginScreen .glass-auth-card{max-width:100%!important}
+#loginScreen footer{margin-top:22px!important}
+@media(min-width:700px){
+ body{background:#e9eeea!important}
+ #dashboardScreen,#loginScreen{max-width:430px!important;height: min(900px,100dvh)!important;min-height:min(900px,100dvh)!important;border-left:1px solid #e0e8e1;border-right:1px solid #e0e8e1;box-shadow:0 0 55px rgba(25,48,35,.10)}
+ #dashboardScreen{margin:0 auto!important}
+ #dashboardScreen>.flex-1.overflow-y-auto{padding-bottom:105px!important}
+ #v2CommandHome{padding:25px 19px 28px!important}
+}
+@media(max-width:380px){
+ #v2CommandHome{padding:22px 16px!important}
+ .v2-greeting{font-size:32px!important}
+ .v2-command-feature{padding:21px 17px!important}
+ .v2-feature-copy h1{font-size:27px!important}
+ .v2-feature-orbit{width:82px!important;height:82px!important;flex-basis:82px!important;margin-right:-25px!important}
+ .v2-orbit-core{inset:27px!important}
+}
