@@ -937,6 +937,48 @@
             </div>
         </div>
 
+        <section id="v2CommandHome" class="v2-command-home">
+          <div class="v2-command-top">
+            <div><span class="v2-kicker">LINTAS / TRAVEL INTELLIGENCE</span><div class="v2-greeting">Travel, <em>without friction.</em></div><p class="v2-intro">Everything you need for the journey ahead, in one calm space.</p></div>
+            <div class="v2-live-pill"><span></span> SYSTEM READY</div>
+          </div>
+          <div class="v2-command-feature">
+            <div class="v2-feature-copy"><span class="v2-kicker">YOUR JOURNEY SPACE</span><h1 id="v2CommandTitle">Make room for somewhere new.</h1><p id="v2CommandDesc">Plan a journey, keep your essentials together and let Lintas handle the details.</p><button id="v2StartJourney" type="button">Plan a journey <span>↗</span></button></div>
+            <div class="v2-feature-orbit"><div class="v2-orbit-ring ring-one"></div><div class="v2-orbit-ring ring-two"></div><div class="v2-orbit-core"><span>✳</span><small>GO<br>FURTHER</small></div><div class="v2-orbit-point point-one"></div><div class="v2-orbit-point point-two"></div></div>
+          </div>
+          <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
+          <div class="v2-quick-tools">
+            <button type="button" data-v2-panel="journeys"><span class="v2-tool-icon">↗</span><span><b>Journeys</b><small>Plan & organise</small></span><i>↗</i></button>
+            <button type="button" data-v2-panel="discover"><span class="v2-tool-icon">⌖</span><span><b>Explore</b><small>Places & routes</small></span><i>↗</i></button>
+            <button type="button" data-v2-panel="kit"><span class="v2-tool-icon">▣</span><span><b>Travel kit</b><small>Passes & essentials</small></span><i>↗</i></button>
+            <button type="button" data-v2-panel="insights"><span class="v2-tool-icon">⌁</span><span><b>Insights</b><small>Costs & readiness</small></span><i>↗</i></button>
+          </div>
+          <section id="v2DiscoverPanel" class="v2-workspace hide">
+            <div class="v2-workspace-head"><div><span class="v2-kicker">DISCOVER</span><h2>Find your way.</h2><p>Useful places and travel services, without the clutter.</p></div><button type="button" data-v2-close>Close ×</button></div>
+            <div class="v2-action-list">
+              <button type="button" id="v2HalalAction"><span>⌖</span><div><b>Halal food finder</b><small>Explore nearby halal-friendly places</small></div><i>↗</i></button>
+              <button type="button" id="v2WeatherAction"><span>☼</span><div><b>Weather & local conditions</b><small>Check conditions for your destination</small></div><i>↗</i></button>
+              <button type="button" id="v2CurrencyAction"><span>⇄</span><div><b>Currency converter</b><small>Convert travel spending</small></div><i>↗</i></button>
+            </div>
+          </section>
+          <section id="v2KitPanel" class="v2-workspace hide">
+            <div class="v2-workspace-head"><div><span class="v2-kicker">TRAVEL KIT</span><h2>Everything, ready.</h2><p>Your travel essentials, organised around each journey.</p></div><button type="button" data-v2-close>Close ×</button></div>
+            <div class="v2-action-list">
+              <button type="button" id="v2PassAction"><span>▣</span><div><b>Digital travel passes</b><small>Open a journey to view or add passes</small></div><i>↗</i></button>
+              <button type="button" id="v2TranslateAction"><span>文</span><div><b>Live translator</b><small>Translate conversations and travel phrases</small></div><i>↗</i></button>
+              <button type="button" id="v2ScanAction"><span>⌗</span><div><b>Scan a document</b><small>Capture and read travel documents</small></div><i>↗</i></button>
+            </div>
+          </section>
+          <section id="v2InsightsPanel" class="v2-workspace hide">
+            <div class="v2-workspace-head"><div><span class="v2-kicker">JOURNEY INTELLIGENCE</span><h2>Stay one step ahead.</h2><p>Practical tools to prepare, track and manage your trip.</p></div><button type="button" data-v2-close>Close ×</button></div>
+            <div class="v2-action-list">
+              <button type="button" id="v2FlightAction"><span>✈</span><div><b>Flight status</b><small>Open a journey to check flight details</small></div><i>↗</i></button>
+              <button type="button" id="v2TrafficAction"><span>⇢</span><div><b>Border & traffic</b><small>View route and border information in a journey</small></div><i>↗</i></button>
+              <button type="button" id="v2ExpenseAction"><span>◷</span><div><b>Travel expenses</b><small>Manage your journey budget and spending</small></div><i>↗</i></button>
+              <button type="button" id="v2PrepAction"><span>✓</span><div><b>Travel readiness</b><small>Review your trip preparation checklist</small></div><i>↗</i></button>
+            </div>
+          </section>
+        </section>
         <div class="flex-1 overflow-y-auto no-scrollbar p-4 sm:p-6 pb-28 app-shell flex flex-col justify-between">
             <div>
                 <div id="guestBanner" class="hide mb-4 p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between gap-3">
@@ -1000,7 +1042,7 @@
                 </div>
 
                 <!-- MY TRIPS HEADER + QUICK FILTER PILLS -->
-                <div class="flex flex-wrap justify-between items-center gap-2 mb-4 mt-1">
+                <div id="v2TripsAnchor" class="flex flex-wrap justify-between items-center gap-2 mb-4 mt-1">
                     <div>
                         <h2 class="text-xl font-bold text-white leading-tight">My Trips</h2>
                         <span style="color: #64748b;" class="text-[11px] block">Swipe left on any trip to delete</span>
@@ -1045,6 +1087,13 @@
         </button>
     </div>
 
+        <nav id="v2BottomNav" class="v2-bottom-nav" aria-label="Main navigation">
+          <button type="button" class="active" data-v2-nav="today"><span>⌂</span><small>Today</small></button>
+          <button type="button" data-v2-nav="journeys"><span>↗</span><small>Journeys</small></button>
+          <button type="button" data-v2-nav="discover"><span>⌖</span><small>Explore</small></button>
+          <button type="button" data-v2-nav="kit"><span>▣</span><small>Travel kit</small></button>
+          <button type="button" data-v2-nav="profile"><span>◉</span><small>Profile</small></button>
+        </nav>
     <!-- TRIP DETAIL SCREEN (PASSES + INTERACTIVE TRAVEL HUB DECK) -->
     <div id="tripDetailScreen" style="background-color: #060b16; z-index: 40;" class="hide fixed inset-0 flex flex-col h-screen">
         <div class="glass" style="position: relative; z-index: 50;">
@@ -5804,6 +5853,43 @@
         document.getElementById('closePrivacyBtn').onclick = () => modals.privacy.classList.add('hide');
         document.getElementById('ackPrivacyBtn').onclick = () => modals.privacy.classList.add('hide');
 
+
+        // LINTAS V2 navigation and workspace actions — reuses audited existing feature handlers.
+        (() => {
+          const panels = ['v2DiscoverPanel','v2KitPanel','v2InsightsPanel'];
+          const hidePanels = () => panels.forEach(id => document.getElementById(id)?.classList.add('hide'));
+          const go = (target) => {
+            hidePanels();
+            document.querySelectorAll('[data-v2-nav]').forEach(b => b.classList.toggle('active', b.dataset.v2Nav === target));
+            if (target === 'journeys') {
+              document.getElementById('v2TripsAnchor')?.scrollIntoView({behavior:'smooth',block:'start'});
+            } else if (target === 'discover') {
+              document.getElementById('v2DiscoverPanel')?.classList.remove('hide');
+              document.getElementById('v2DiscoverPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+            } else if (target === 'kit') {
+              document.getElementById('v2KitPanel')?.classList.remove('hide');
+              document.getElementById('v2KitPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+            } else if (target === 'insights') {
+              document.getElementById('v2InsightsPanel')?.classList.remove('hide');
+              document.getElementById('v2InsightsPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
+            } else if (target === 'today') {
+              document.getElementById('v2CommandHome')?.scrollIntoView({behavior:'smooth',block:'start'});
+            } else if (target === 'profile') {
+              modals.settings.classList.remove('hide');
+            }
+          };
+          document.querySelectorAll('[data-v2-nav]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Nav)));
+          document.querySelectorAll('[data-v2-panel]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Panel)));
+          document.querySelectorAll('[data-v2-close]').forEach(b => b.addEventListener('click', () => {hidePanels(); document.getElementById('v2CommandHome')?.scrollIntoView({behavior:'smooth'});}));
+          document.getElementById('v2StartJourney')?.addEventListener('click', () => document.getElementById('addTripBtn')?.click());
+          document.getElementById('v2HalalAction')?.addEventListener('click', () => { if (typeof openInAppHalalMap === 'function') openInAppHalalMap(); else document.getElementById('searchCustomHalalMapBtn')?.click(); });
+          document.getElementById('v2WeatherAction')?.addEventListener('click', () => { const el=document.getElementById('tripGuideTab'); if(el) el.click(); else go('journeys'); });
+          document.getElementById('v2CurrencyAction')?.addEventListener('click', () => { const el=document.getElementById('tripDetailScreen'); if(el && !el.classList.contains('hide')) document.getElementById('tripGuideTab')?.click(); else go('journeys'); });
+          document.getElementById('v2PassAction')?.addEventListener('click', () => go('journeys'));
+          document.getElementById('v2TranslateAction')?.addEventListener('click', () => { const el=document.getElementById('liveTranslateBtn'); if(el) {go('journeys'); el.scrollIntoView({behavior:'smooth',block:'center'});} else go('journeys'); });
+          document.getElementById('v2ScanAction')?.addEventListener('click', () => { go('journeys'); document.getElementById('addTripBtn')?.click(); });
+          ['v2FlightAction','v2TrafficAction','v2ExpenseAction','v2PrepAction'].forEach((id) => document.getElementById(id)?.addEventListener('click', () => go('journeys')));
+        })();
         document.getElementById('openSettingsBtn').onclick = () => modals.settings.classList.remove('hide');
         document.getElementById('closeSettingsBtn').onclick = () => modals.settings.classList.add('hide');
         modals.settings.onclick = (e) => { if (e.target === modals.settings) modals.settings.classList.add('hide'); };
