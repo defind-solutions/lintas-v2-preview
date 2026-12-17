@@ -85,3 +85,106 @@ button:focus-visible{outline:2px solid var(--v2-lime)!important;outline-offset:3
  #addTripBtn{bottom:19px!important;right:17px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+
+
+/* LINTAS / V2.2 — quiet premium travel utility */
+:root{
+ --v2-bg:#f4f6f3;--v2-paper:#ffffff;--v2-ink:#17231f;--v2-muted:#718079;
+ --v2-line:#e2e9e4;--v2-accent:#176b57;--v2-accent-soft:#e4f1eb;
+ --v2-lime:#d8ee91;--v2-shadow:0 18px 48px rgba(24,48,38,.08);
+}
+html,body{background:var(--v2-bg)!important;color:var(--v2-ink)!important;font-family:'Plus Jakarta Sans',sans-serif!important}
+body{background-image:radial-gradient(ellipse at 85% 0%,rgba(195,222,207,.26),transparent 36%)!important}
+.aurora-orb-1,.aurora-orb-2{display:none!important}
+#brandSplash{background:#f4f6f3!important}
+#brandSplash .brand-wordmark{background:none!important;-webkit-text-fill-color:#17231f!important;filter:none!important}
+#brandSplash .brand-wordmark-dot{background:#176b57!important;box-shadow:none!important}
+.brand-wordmark,.brand-wordmark-sm{background:none!important;-webkit-text-fill-color:var(--v2-ink)!important;filter:none!important}
+.brand-wordmark-dot{background:var(--v2-accent)!important;box-shadow:none!important}
+.glass{background:rgba(255,255,255,.9)!important;backdrop-filter:blur(18px)!important;border-bottom:1px solid var(--v2-line)!important}
+.card-dark,.glass-auth-card{background:var(--v2-paper)!important;border:1px solid var(--v2-line)!important;box-shadow:var(--v2-shadow)!important;backdrop-filter:none!important}
+#loginScreen{min-height:100svh!important;height:auto!important;overflow:hidden!important;padding:22px clamp(22px,6vw,72px) 20px!important;justify-content:space-between!important;text-align:left!important;background:linear-gradient(145deg,#f8faf7 0%,#edf3ee 100%)!important;color:var(--v2-ink)!important}
+#loginScreen:before{content:"";position:absolute;right:-130px;top:14%;width:420px;height:420px;border:1px solid rgba(23,107,87,.12);border-radius:50%;box-shadow:0 0 0 38px rgba(23,107,87,.025),0 0 0 88px rgba(23,107,87,.018);pointer-events:none}
+#loginScreen:after{content:"";position:absolute;right:12%;top:24%;width:5px;height:5px;border-radius:50%;background:#176b57;box-shadow:0 0 0 8px rgba(23,107,87,.08);pointer-events:none}
+#loginScreen>*{position:relative;z-index:1}
+#localContextPill{background:#fff!important;border:1px solid var(--v2-line)!important;border-radius:999px!important;color:#53635b!important;padding:10px 15px!important;font-size:11px!important;box-shadow:0 4px 14px rgba(20,40,30,.035)}
+#loginScreen>div:nth-child(2){width:100%;max-width:760px!important;margin:clamp(28px,7vh,78px) auto auto!important;align-self:center!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important}
+#loginScreen .app-icon{width:48px!important;height:48px!important;border-radius:15px!important;margin:0 0 24px!important;background:#176b57!important;box-shadow:none!important}
+#loginScreen .brand-wordmark{font-size:clamp(54px,10vw,82px)!important;letter-spacing:-.075em!important;line-height:.95!important;margin:0 0 14px!important}
+#loginScreen>div:nth-child(2)>p:nth-of-type(1){color:#263b32!important;font-size:clamp(18px,3vw,24px)!important;font-weight:600!important;letter-spacing:-.04em!important;margin-bottom:9px!important}
+#loginScreen>div:nth-child(2)>p:nth-of-type(2){color:#75847c!important;font-size:13px!important;line-height:1.85!important;max-width:470px!important;margin-bottom:30px!important}
+.glass-auth-card{width:100%!important;max-width:430px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;display:flex!important;flex-direction:column!important;gap:10px!important}
+#googleSignInBtn{background:#176b57!important;color:#fff!important;border-radius:13px!important;min-height:56px!important;box-shadow:none!important;font-size:13px!important}
+#guestSignInBtn{background:#fff!important;color:#263b32!important;border:1px solid #dce6df!important;border-radius:13px!important;min-height:54px!important}
+#biometricUnlockBtn{border-radius:13px!important}
+#loginScreen .glass-auth-card>div.pt-1{justify-content:flex-start!important;flex-wrap:wrap}
+#loginScreen .glass-auth-card>div.pt-1 button{background:transparent!important;border:1px solid #dce6df!important;color:#63736a!important;border-radius:999px!important;padding:8px 13px!important}
+#loginError{max-width:430px}
+#loginScreen footer{width:100%;max-width:760px!important;margin:30px auto 0!important;text-align:left!important;border-top:1px solid var(--v2-line)!important;padding-top:16px!important}
+#loginScreen footer>div{justify-content:flex-start!important;color:#89958e!important}
+#loginScreen footer button{color:var(--v2-accent)!important}
+/* app shell */
+#dashboardScreen{background:transparent!important;color:var(--v2-ink)!important}
+#dashboardScreen>.glass{background:rgba(255,255,255,.88)!important;border-bottom:1px solid var(--v2-line)!important}
+#dashboardScreen>.glass>.app-shell{max-width:1120px!important;padding:13px 22px!important}
+#dashboardScreen .app-icon-mini{width:30px!important;height:30px!important;border-radius:9px!important;background:#176b57!important}
+#dashboardScreen .brand-wordmark-sm{font-size:20px!important}
+#syncStatusBadge{color:#668276!important}
+#userEmailDisplay{color:#65736c!important}
+#themeCycleBtn,#seniorTextToggleBtn,#refreshTripsBtn,#openSettingsBtn{background:#f3f6f3!important;border:1px solid #e2e9e4!important;color:#53665c!important;border-radius:11px!important}
+#dashboardScreen .flex-1.overflow-y-auto{max-width:1120px!important;padding:25px 22px 120px!important;gap:0!important}
+#guestBanner,#biometricSetupBanner{background:#edf5ef!important;border:1px solid #d9e9df!important;border-radius:13px!important}
+#guestBanner p,#biometricSetupBanner p{color:#5c7166!important}
+#v2JourneyOverview{min-height:300px!important;margin:3px 0 38px!important;padding:31px clamp(23px,5vw,48px)!important;border:0!important;border-radius:24px!important;background:linear-gradient(112deg,#123d34 0%,#176b57 62%,#1e7660 100%)!important;box-shadow:0 20px 48px rgba(23,107,87,.14)!important;color:#fff!important}
+#v2JourneyOverview:before{width:370px!important;height:370px!important;right:-110px!important;top:-165px!important;border-color:rgba(255,255,255,.18)!important;box-shadow:0 0 0 34px rgba(255,255,255,.035),0 0 0 76px rgba(255,255,255,.025)!important}
+#v2JourneyOverview:after{display:none!important}
+.v2-eyebrow{color:#c5e4d3!important;font-size:10px!important;letter-spacing:.16em!important;text-transform:uppercase!important}
+.v2-live,.v2-journey-sub,.v2-route-caption{color:#c5dcd1!important}
+.v2-journey-title{font-size:clamp(34px,6vw,54px)!important;letter-spacing:-.065em!important;margin:24px 0 8px!important;max-width:570px!important}
+.v2-journey-sub{font-size:13px!important;max-width:420px!important;line-height:1.8!important}
+.v2-route{max-width:480px!important;margin:26px 0 22px!important}
+.v2-route-code{font-size:24px!important;color:#fff!important}
+.v2-route-line{background:rgba(255,255,255,.35)!important}
+.v2-journey-bottom{border-color:rgba(255,255,255,.2)!important;padding-top:17px!important}
+.v2-journey-meta{color:#d8e9e0!important}
+.v2-journey-cta{background:#e0f19e!important;color:#1a392c!important;border:0!important;border-radius:999px!important;padding:12px 18px!important;font-size:12px!important;box-shadow:none!important}
+#dashboardScreen h2{font-family:Outfit,sans-serif!important;color:#1b2a23!important;font-size:25px!important;letter-spacing:-.05em!important}
+#dashboardScreen .text-white{color:#1b2a23!important}
+#dashboardScreen [style*="color: #64748b"],#dashboardScreen [style*="color: #94a3b8"],#dashboardScreen [style*="color: #cbd5e1"]{color:#78877f!important}
+#dashboardScreen [style*="background-color: #162138"]{background:#fff!important;border-color:#e2e9e4!important}
+#dashboardScreen [data-filter]{background:transparent!important;color:#718079!important;border:1px solid transparent!important;border-radius:999px!important}
+#dashboardScreen [data-filter].bg-blue-600{background:#e4f1eb!important;color:#176b57!important;border-color:#d2e7dc!important}
+#tripsContainer{gap:12px!important}
+#tripsContainer .trip-swipe-fg,#tripsContainer .card-dark{background:#fff!important;border:1px solid #e4ebe6!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(22,48,36,.045)!important}
+#tripsContainer .text-white{color:#1b2a23!important}
+#tripsContainer [class*="text-slate-"]{color:#77857d!important}
+#emptyTripsState{background:#fff!important;border:1px dashed #cad9cf!important;border-radius:20px!important;box-shadow:none!important}
+#emptyTripsState h3{color:#25372e!important}
+#emptyTripsState p{color:#77857d!important}
+#addTripBtn{right:22px!important;bottom:22px!important;background:#176b57!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:14px 20px!important;box-shadow:0 10px 28px rgba(23,107,87,.2)!important}
+#dashboardScreen footer{border-color:#e2e9e4!important}
+#dashboardScreen footer span{color:#829087!important}
+#dashboardScreen footer button{background:#fff!important;border:1px solid #e2e9e4!important;color:#63736a!important}
+/* trip detail workspaces use the same quiet surface */
+#tripDetailScreen{background:#f4f6f3!important;color:#17231f!important}
+#tripDetailScreen>.glass{background:rgba(255,255,255,.94)!important;border-color:#e2e9e4!important}
+#tripDetailScreen .text-white{color:#1b2a23!important}
+#tripDetailScreen .card-dark,#tripDetailScreen .boarding-pass-hero{background:#fff!important;color:#1b2a23!important;border:1px solid #e2e9e4!important;box-shadow:var(--v2-shadow)!important}
+#tripDetailScreen [style*="background-color: #090f1d"],#tripDetailScreen [style*="background-color: #0b1220"]{background:#f5f8f5!important;border-color:#e2e9e4!important}
+#tripDetailScreen [class*="text-slate-"],#tripDetailScreen [style*="color: #94a3b8"],#tripDetailScreen [style*="color: #cbd5e1"]{color:#718079!important}
+#tripDetailScreen button{border-radius:12px!important}
+button,input,select,textarea{font-family:'Plus Jakarta Sans',sans-serif!important}
+button{touch-action:manipulation}
+button:focus-visible{outline:2px solid #176b57!important;outline-offset:3px}
+@media(min-width:760px){#loginScreen>div:nth-child(2){margin-top:8vh!important}#dashboardScreen .flex-1.overflow-y-auto{max-width:1120px!important}#v2JourneyOverview{min-height:320px!important}}
+@media(max-width:480px){
+ #loginScreen{padding:18px 22px 16px!important}
+ #loginScreen>div:nth-child(2){margin-top:clamp(26px,6vh,54px)!important}
+ #loginScreen .brand-wordmark{font-size:64px!important}
+ #loginScreen .app-icon{width:44px!important;height:44px!important}
+ #v2JourneyOverview{min-height:290px!important;padding:24px 21px!important;border-radius:20px!important;margin-bottom:30px!important}
+ #v2JourneyOverview .v2-journey-title{font-size:36px!important}
+ #dashboardScreen .flex-1.overflow-y-auto{padding:18px 17px 115px!important}
+ #addTripBtn{bottom:17px!important;right:17px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
