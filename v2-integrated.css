@@ -1,0 +1,19 @@
+/* LINTAS Integrated Travel UI — mobile-first navigation and interaction layer */
+:root{--li-ink:#172820;--li-muted:#718279;--li-green:#176b57;--li-lime:#d8f17a;--li-glass:rgba(250,253,250,.88)}
+#v2BottomNav{position:fixed!important;z-index:80!important;left:50%!important;bottom:max(12px,env(safe-area-inset-bottom))!important;transform:translateX(-50%)!important;width:min(94vw,510px)!important;min-height:68px!important;padding:8px 10px!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;border:1px solid rgba(255,255,255,.76)!important;border-radius:28px!important;background:rgba(249,252,249,.86)!important;box-shadow:0 14px 42px rgba(24,54,40,.16),inset 0 1px 0 #fff!important;backdrop-filter:blur(24px) saturate(1.35)!important;-webkit-backdrop-filter:blur(24px) saturate(1.35)!important}
+#v2BottomNav button{position:relative!important;min-width:0!important;min-height:52px!important;border:0!important;border-radius:20px!important;background:transparent!important;color:#77877d!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;transition:background .28s ease,color .28s ease,transform .28s cubic-bezier(.2,.8,.2,1)!important}
+#v2BottomNav button span{font-size:22px!important;line-height:1.1!important;font-weight:500!important}
+#v2BottomNav button small{font-size:9px!important;letter-spacing:.02em!important;font-weight:650!important}
+#v2BottomNav button.active{color:var(--li-green)!important;background:linear-gradient(145deg,#e5f2e9,#f4f8e9)!important;box-shadow:inset 0 0 0 1px rgba(23,107,87,.08),0 4px 12px rgba(23,107,87,.08)!important}
+#v2BottomNav button.active:before{content:"";position:absolute;top:5px;width:16px;height:3px;border-radius:4px;background:var(--li-green);opacity:.65}
+#v2BottomNav button:active{transform:scale(.91)!important}
+#dashboardScreen .app-shell.flex.flex-col.justify-between{padding-bottom:112px!important}
+.v2-quick-tools button,.v2-action-list button{transition:transform .24s cubic-bezier(.2,.8,.2,1),background .24s ease,box-shadow .24s ease!important}
+.v2-quick-tools button:active,.v2-action-list button:active{transform:scale(.975) translateY(1px)!important}
+.v2-workspace{animation:li-enter .38s cubic-bezier(.2,.75,.25,1) both}
+@keyframes li-enter{from{opacity:0;transform:translateY(14px) scale(.99);filter:blur(3px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.v2-workspace-head h2{letter-spacing:-.055em!important}
+.v2-action-list button{border-radius:22px!important}
+.v2-action-list button>span{border-radius:16px!important}
+@media(min-width:760px){#v2BottomNav{bottom:20px!important}}
+@media(prefers-reduced-motion:reduce){.v2-workspace,.v2-quick-tools button,.v2-action-list button,#v2BottomNav button{animation:none!important;transition:none!important}}
