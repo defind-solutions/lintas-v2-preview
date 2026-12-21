@@ -132,3 +132,18 @@ body{background-image:
 @keyframes li-orbit-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-9px) rotate(3deg)}}
 @keyframes li-core-pulse{0%,100%{filter:brightness(1);box-shadow:0 0 20px rgba(85,242,208,.28)}50%{filter:brightness(1.25);box-shadow:0 0 36px rgba(85,242,208,.58)}}
 @media(prefers-reduced-motion:reduce){.v2-traffic-pulse:before,.v2-traffic-bars i,.v2-feature-orbit,.v2-orbit-ring,.v2-orbit-core{animation:none!important}}
+
+/* V31 home hierarchy + compact route ticker */
+.v2-traffic-pulse{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin:17px 2px 24px!important;padding:12px 2px!important;border:0!important;border-top:1px solid rgba(85,242,208,.2)!important;border-bottom:1px solid rgba(85,242,208,.14)!important;background:transparent!important}
+.v2-traffic-pulse:before,.v2-traffic-sweep,.v2-traffic-bars{display:none!important}
+.v2-traffic-copy{gap:3px!important}
+.v2-traffic-copy .v2-kicker{font-size:8px!important;letter-spacing:.16em!important}
+.v2-traffic-copy strong{font-size:12px!important;line-height:1.25!important}
+.v2-traffic-copy small{font-size:9px!important;line-height:1.35!important;max-width:none!important}
+.v2-traffic-side{display:none!important}
+#v2TrafficLiveBtn{position:relative!important;z-index:3!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;flex-shrink:0!important;padding:10px 12px!important;border:1px solid rgba(198,255,87,.35)!important;border-radius:999px!important;background:rgba(198,255,87,.08)!important;color:#c6ff57!important;font-size:9px!important;font-weight:850!important;letter-spacing:.05em!important;white-space:nowrap!important}
+.v2-journey{position:relative!important;z-index:1!important;cursor:default!important}
+.v2-journey-cta{position:relative!important;z-index:5!important;min-height:44px!important;touch-action:manipulation!important}
+.v2-journey-cta:disabled{opacity:.7!important}
+#v2CommandHome{padding-bottom:12px!important}
+@media(max-width:520px){.v2-command-top{margin-bottom:5px!important}.v2-traffic-pulse{margin:12px 2px 18px!important}.v2-journey{margin-top:8px!important}.v2-intelligence-strip{margin-top:22px!important}}
