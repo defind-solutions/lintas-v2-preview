@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
+    <link rel="stylesheet" href="v2-integrated.css?v=28">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -1090,11 +1091,11 @@
     </div>
 
         <nav id="v2BottomNav" class="v2-bottom-nav" aria-label="Main navigation">
-          <button type="button" class="active" data-v2-nav="today"><span>⌂</span><small>Today</small></button>
-          <button type="button" data-v2-nav="journeys"><span>↗</span><small>Journeys</small></button>
-          <button type="button" data-v2-nav="discover"><span>⌖</span><small>Explore</small></button>
-          <button type="button" data-v2-nav="kit"><span>▣</span><small>Travel kit</small></button>
-          <button type="button" data-v2-nav="profile"><span>◉</span><small>Profile</small></button>
+          <button type="button" class="active" data-v2-nav="today" aria-label="Today"><span>⌂</span><small>Today</small></button>
+          <button type="button" data-v2-nav="journeys" aria-label="Journeys"><span>⌁</span><small>Journeys</small></button>
+          <button type="button" data-v2-nav="discover" aria-label="Explore"><span>⌖</span><small>Explore</small></button>
+          <button type="button" data-v2-nav="wallet" aria-label="Travel wallet"><span>▤</span><small>Wallet</small></button>
+          <button type="button" data-v2-nav="intelligence" aria-label="Intelligence"><span>✳</span><small>Intel</small></button>
         </nav>
     <!-- TRIP DETAIL SCREEN (PASSES + INTERACTIVE TRAVEL HUB DECK) -->
     <div id="tripDetailScreen" style="background-color: #060b16; z-index: 40;" class="hide fixed inset-0 flex flex-col h-screen">
@@ -5862,7 +5863,9 @@
           const hidePanels = () => panels.forEach(id => document.getElementById(id)?.classList.add('hide'));
           const go = (target) => {
             hidePanels();
-            document.querySelectorAll('[data-v2-nav]').forEach(b => b.classList.toggle('active', b.dataset.v2Nav === target));
+            if (target === 'wallet') target = 'kit';
+            if (target === 'intelligence') target = 'insights';
+            document.querySelectorAll('[data-v2-nav]').forEach(b => b.classList.toggle('active', (b.dataset.v2Nav === target) || (target === 'kit' && b.dataset.v2Nav === 'wallet') || (target === 'insights' && b.dataset.v2Nav === 'intelligence')));
             if (target === 'journeys') {
               document.getElementById('v2TripsAnchor')?.scrollIntoView({behavior:'smooth',block:'start'});
             } else if (target === 'discover') {
