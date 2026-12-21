@@ -5,6 +5,9 @@ const APP_SHELL = [
   './index.html',
   './manifest.json',
   './v2.css',
+  './v2-mobile.css',
+  './v2-motion.css',
+  './v2-integrated.css',
 ];
 
 self.addEventListener('install', (event) => {
