@@ -945,11 +945,11 @@
             <div><span class="v2-kicker">LINTAS / TRAVEL INTELLIGENCE</span><div class="v2-greeting">Travel, <em>without friction.</em></div><p class="v2-intro">Everything you need for the journey ahead, in one calm space.</p></div>
             <div class="v2-live-pill"><span></span> SYSTEM READY</div>
           </div>
-          <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-sweep"></div><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE INTELLIGENCE / LIVE MAP</span><strong id="v2TrafficHeadline">Traffic radar standing by</strong><small id="v2TrafficDetail">Choose a journey to load its route and nearby checkpoint traffic.</small></div><div class="v2-traffic-side"><div class="v2-traffic-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="v2TrafficLiveBtn" type="button">OPEN LIVE MAP <span>↗</span></button></div></section>
           <div class="v2-command-feature">
             <div class="v2-feature-copy"><span class="v2-kicker">YOUR JOURNEY SPACE</span><h1 id="v2CommandTitle">Make room for somewhere new.</h1><p id="v2CommandDesc">Plan a journey, keep your essentials together and let Lintas handle the details.</p><button id="v2StartJourney" type="button">Plan a journey <span>↗</span></button></div>
             <div class="v2-feature-orbit"><div class="v2-orbit-ring ring-one"></div><div class="v2-orbit-ring ring-two"></div><div class="v2-orbit-core"><span>✳</span><small>GO<br>FURTHER</small></div><div class="v2-orbit-point point-one"></div><div class="v2-orbit-point point-two"></div></div>
           </div>
+          <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE WATCH</span><strong id="v2TrafficHeadline">Traffic map ready</strong><small id="v2TrafficDetail">Open the map for current traffic conditions.</small></div><button id="v2TrafficLiveBtn" type="button">VIEW MAP ↗</button></section>
           <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
           <div class="v2-command-rail" aria-label="Travel tools">
             <button type="button" data-v2-panel="journeys"><span>01</span><b>Journeys</b><i>↗</i></button>
@@ -5094,7 +5094,7 @@
             caption.textContent = trip.location || 'Destination';
             meta.textContent = [timeline.statusLabel, timeline.dateRange].filter(Boolean).join(' • ') || 'Open your journey';
             action.textContent = 'Open journey ↗';
-            action.onclick = () => openTrip(trip);
+            action.onclick = async (event) => { event?.preventDefault(); event?.stopPropagation(); action.disabled = true; action.textContent = 'Opening journey…'; try { await openTrip(trip); } catch (err) { console.error('Could not open saved journey:', err); action.disabled = false; action.textContent = 'Try opening again ↗'; } };
         }
 
         async function loadTrips() {
@@ -5421,20 +5421,29 @@
         });
 
         async function openTrip(trip) {
+            if (!trip || !trip.id) throw new Error('This saved journey is missing its journey ID. Refresh your journeys and try again.');
             currentTripId = trip.id;
-            document.getElementById('tripDetailTitle').textContent = trip.name;
-
+            activeOpenTrip = trip;
+            const titleEl = document.getElementById('tripDetailTitle');
+            const metaEl = document.getElementById('tripDetailMeta');
+            if (titleEl) titleEl.textContent = trip.name || trip.location || 'Your journey';
             const timeline = getTripTimeline(trip);
             const parts = [];
             if (trip.location) parts.push(`📍 ${trip.location}`);
             if (timeline.dateRange) parts.push(`📅 ${timeline.dateRange}`);
             if (trip.weatherSummary) parts.push(trip.weatherSummary);
-            document.getElementById('tripDetailMeta').textContent = parts.join(' • ');
-
-            setTripDetailTab('passes');
-            renderTripGuideForTrip(trip);
+            if (metaEl) metaEl.textContent = parts.join(' • ');
             showScreen('tripDetail');
-            await loadDocuments(trip.id);
+            setTripDetailTab('passes');
+            try { renderTripGuideForTrip(trip); }
+            catch (guideError) { console.error('Journey guide could not initialise:', guideError); }
+            try { await loadDocuments(trip.id); }
+            catch (docsError) {
+                console.error('Journey opened, but travel passes could not load:', docsError);
+                const empty = document.getElementById('emptyDocsState');
+                if (empty) { empty.classList.remove('hide'); empty.textContent = 'Your journey is open. Passes could not sync just now — check your connection and refresh.'; }
+            }
+            return true;
         }
 
         async function loadDocuments(tripId) {
