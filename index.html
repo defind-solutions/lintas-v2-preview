@@ -5124,7 +5124,6 @@
                 spotlightSlot.innerHTML = '';
 
                 if (trips.length === 0) {
-                    renderV2JourneyOverview([]);
                     nextUpcomingDestination = '';
                     spotlightSection.classList.add('hide');
                     document.getElementById('emptyTripsState').classList.remove('hide');
@@ -5136,7 +5135,6 @@
                     trip,
                     timeline: getTripTimeline(trip)
                 }));
-                renderV2JourneyOverview(enriched);
 
                 const upcomingOrActive = enriched
                     .filter((item) => item.timeline.category === 'active' || item.timeline.category === 'upcoming')
@@ -5421,29 +5419,20 @@
         });
 
         async function openTrip(trip) {
-            if (!trip || !trip.id) throw new Error('This saved journey is missing its journey ID. Refresh your journeys and try again.');
             currentTripId = trip.id;
-            activeOpenTrip = trip;
-            const titleEl = document.getElementById('tripDetailTitle');
-            const metaEl = document.getElementById('tripDetailMeta');
-            if (titleEl) titleEl.textContent = trip.name || trip.location || 'Your journey';
+            document.getElementById('tripDetailTitle').textContent = trip.name;
+
             const timeline = getTripTimeline(trip);
             const parts = [];
             if (trip.location) parts.push(`📍 ${trip.location}`);
             if (timeline.dateRange) parts.push(`📅 ${timeline.dateRange}`);
             if (trip.weatherSummary) parts.push(trip.weatherSummary);
-            if (metaEl) metaEl.textContent = parts.join(' • ');
-            showScreen('tripDetail');
+            document.getElementById('tripDetailMeta').textContent = parts.join(' • ');
+
             setTripDetailTab('passes');
-            try { renderTripGuideForTrip(trip); }
-            catch (guideError) { console.error('Journey guide could not initialise:', guideError); }
-            try { await loadDocuments(trip.id); }
-            catch (docsError) {
-                console.error('Journey opened, but travel passes could not load:', docsError);
-                const empty = document.getElementById('emptyDocsState');
-                if (empty) { empty.classList.remove('hide'); empty.textContent = 'Your journey is open. Passes could not sync just now — check your connection and refresh.'; }
-            }
-            return true;
+            renderTripGuideForTrip(trip);
+            showScreen('tripDetail');
+            await loadDocuments(trip.id);
         }
 
         async function loadDocuments(tripId) {
