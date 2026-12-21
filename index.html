@@ -945,16 +945,17 @@
             <div><span class="v2-kicker">LINTAS / TRAVEL INTELLIGENCE</span><div class="v2-greeting">Travel, <em>without friction.</em></div><p class="v2-intro">Everything you need for the journey ahead, in one calm space.</p></div>
             <div class="v2-live-pill"><span></span> SYSTEM READY</div>
           </div>
+          <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-sweep"></div><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE INTELLIGENCE / LIVE MAP</span><strong id="v2TrafficHeadline">Traffic radar standing by</strong><small id="v2TrafficDetail">Choose a journey to load its route and nearby checkpoint traffic.</small></div><div class="v2-traffic-side"><div class="v2-traffic-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><button id="v2TrafficLiveBtn" type="button">OPEN LIVE MAP <span>↗</span></button></div></section>
           <div class="v2-command-feature">
             <div class="v2-feature-copy"><span class="v2-kicker">YOUR JOURNEY SPACE</span><h1 id="v2CommandTitle">Make room for somewhere new.</h1><p id="v2CommandDesc">Plan a journey, keep your essentials together and let Lintas handle the details.</p><button id="v2StartJourney" type="button">Plan a journey <span>↗</span></button></div>
             <div class="v2-feature-orbit"><div class="v2-orbit-ring ring-one"></div><div class="v2-orbit-ring ring-two"></div><div class="v2-orbit-core"><span>✳</span><small>GO<br>FURTHER</small></div><div class="v2-orbit-point point-one"></div><div class="v2-orbit-point point-two"></div></div>
           </div>
           <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
-          <div class="v2-quick-tools">
-            <button type="button" data-v2-panel="journeys"><span class="v2-tool-icon">↗</span><span><b>Journeys</b><small>Plan & organise</small></span><i>↗</i></button>
-            <button type="button" data-v2-panel="discover"><span class="v2-tool-icon">⌖</span><span><b>Explore</b><small>Places & routes</small></span><i>↗</i></button>
-            <button type="button" data-v2-panel="kit"><span class="v2-tool-icon">▣</span><span><b>Travel kit</b><small>Passes & essentials</small></span><i>↗</i></button>
-            <button type="button" data-v2-panel="insights"><span class="v2-tool-icon">⌁</span><span><b>Insights</b><small>Costs & readiness</small></span><i>↗</i></button>
+          <div class="v2-command-rail" aria-label="Travel tools">
+            <button type="button" data-v2-panel="journeys"><span>01</span><b>Journeys</b><i>↗</i></button>
+            <button type="button" data-v2-panel="discover"><span>02</span><b>Discover</b><i>↗</i></button>
+            <button type="button" data-v2-panel="kit"><span>03</span><b>Travel wallet</b><i>↗</i></button>
+            <button type="button" data-v2-panel="insights"><span>04</span><b>Intelligence</b><i>↗</i></button>
           </div>
           <section id="v2DiscoverPanel" class="v2-workspace hide">
             <div class="v2-workspace-head"><div><span class="v2-kicker">DISCOVER</span><h2>Find your way.</h2><p>Useful places and travel services, without the clutter.</p></div><button type="button" data-v2-close>Close ×</button></div>
@@ -5063,6 +5064,11 @@
             const action = document.getElementById('v2JourneyAction');
             section.classList.toggle('v2-journey-empty', !next);
             if (!next) {
+                currentPipGuide = null;
+                const trafficHead = document.getElementById('v2TrafficHeadline');
+                const trafficDetail = document.getElementById('v2TrafficDetail');
+                if (trafficHead) trafficHead.textContent = 'Traffic radar standing by';
+                if (trafficDetail) trafficDetail.textContent = 'Choose a journey to load its route and nearby checkpoint traffic.';
                 title.textContent = 'Where to next?';
                 sub.textContent = 'Your next journey starts here. Bring your travel plans, passes and essentials together.';
                 destination.textContent = '— — —';
@@ -5074,6 +5080,11 @@
             }
             const trip = next.trip;
             const timeline = next.timeline;
+            currentPipGuide = getDestinationGuide(trip.location || trip.name);
+            const trafficHead = document.getElementById('v2TrafficHeadline');
+            const trafficDetail = document.getElementById('v2TrafficDetail');
+            if (trafficHead) trafficHead.textContent = `Route radar • ${currentPipGuide.borderPost || trip.location || trip.name}`;
+            if (trafficDetail) trafficDetail.textContent = 'Live traffic layer available on demand • Google Maps Traffic / Waze';
             const city = (trip.location || trip.name || 'Your destination').split(',')[0].trim();
             title.textContent = timeline.category === 'active' ? 'Your journey is underway' : city;
             sub.textContent = timeline.category === 'active'
@@ -5886,6 +5897,7 @@
           document.querySelectorAll('[data-v2-nav]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Nav)));
           document.querySelectorAll('[data-v2-panel]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Panel)));
           document.querySelectorAll('[data-v2-close]').forEach(b => b.addEventListener('click', () => {hidePanels(); document.getElementById('v2CommandHome')?.scrollIntoView({behavior:'smooth'});}));
+          document.getElementById('v2TrafficLiveBtn')?.addEventListener('click', () => { if (currentPipGuide) openTrafficPip('google'); else document.querySelector('[data-v2-panel="journeys"]')?.click(); });
           document.getElementById('v2StartJourney')?.addEventListener('click', () => document.getElementById('addTripBtn')?.click());
           document.getElementById('v2HalalAction')?.addEventListener('click', () => { if (typeof openInAppHalalMap === 'function') openInAppHalalMap(); else document.getElementById('searchCustomHalalMapBtn')?.click(); });
           document.getElementById('v2WeatherAction')?.addEventListener('click', () => { const el=document.getElementById('tripGuideTab'); if(el) el.click(); else go('journeys'); });
