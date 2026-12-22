@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=34">
+    <link rel="stylesheet" href="v2-integrated.css?v=35">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -953,7 +953,26 @@
           </div>
           <div class="v2-command-feature">
             <div class="v2-feature-copy"><span class="v2-kicker">YOUR JOURNEY SPACE</span><h1 id="v2CommandTitle">Make room for somewhere new.</h1><p id="v2CommandDesc">Plan a journey, keep your essentials together and let Lintas handle the details.</p><button id="v2StartJourney" type="button">Plan a journey <span>↗</span></button></div>
-            <div class="v2-feature-orbit"><div class="v2-orbit-ring ring-one"></div><div class="v2-orbit-ring ring-two"></div><div class="v2-orbit-core"><span>✳</span><small>GO<br>FURTHER</small></div><div class="v2-orbit-point point-one"></div><div class="v2-orbit-point point-two"></div></div>
+            <div class="v2-feature-orbit v2-globe-stage" aria-hidden="true">
+ <div class="v2-globe-halo"></div><div class="v2-globe">
+  <svg viewBox="0 0 240 240" role="presentation">
+   <defs><radialGradient id="v2EarthFill" cx="34%" cy="27%" r="78%"><stop offset="0" stop-color="#b9fff0"/><stop offset=".24" stop-color="#38c8ae"/><stop offset=".67" stop-color="#087e78"/><stop offset="1" stop-color="#042d3c"/></radialGradient><clipPath id="v2EarthClip"><circle cx="120" cy="120" r="91"/></clipPath></defs>
+   <circle cx="120" cy="120" r="91" fill="url(#v2EarthFill)"/>
+   <g clip-path="url(#v2EarthClip)" fill="none" stroke="#c5fff3" stroke-opacity=".48" stroke-width="1.25">
+    <ellipse cx="120" cy="120" rx="38" ry="91"/><ellipse cx="120" cy="120" rx="72" ry="91"/>
+    <ellipse cx="120" cy="120" rx="91" ry="31"/><ellipse cx="120" cy="120" rx="91" ry="62"/>
+    <path d="M24 120h192M120 24v192"/>
+   </g>
+   <path d="M58 84l20-18 13 5 8 16-12 9-6 17-16-7zM138 52l25 8 10 18-12 14-20-4-8-18zM139 132l30-7 22 16-9 24-22 12-18-19z" fill="#b8ffd9" opacity=".22"/>
+   <circle cx="120" cy="120" r="91" fill="none" stroke="#cafff4" stroke-opacity=".75" stroke-width="1.5"/>
+  </svg>
+ </div>
+ <svg class="v2-route-orbit" viewBox="0 0 360 240"><path d="M20 180C70 10 265 5 340 110" fill="none" stroke="#8affdd" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 7"/><path d="M30 205C130 250 290 225 345 150" fill="none" stroke="#d7ff72" stroke-opacity=".38" stroke-width="1.2" stroke-dasharray="3 8"/></svg>
+ <span class="v2-vehicle v2-plane"><svg viewBox="0 0 24 24"><path d="M2 16.5 22 3l-7 19-4-8-9 2.5Z" fill="currentColor"/></svg></span>
+ <span class="v2-vehicle v2-car"><svg viewBox="0 0 24 24"><path d="M5 11 7 6h10l2 5 2 2v6h-2v-2H5v2H3v-6l2-2Zm2-1h10l-1.2-3H8.2L7 10Zm-1 6a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 6 16Zm12 0a1.3 1.3 0 1 0 0-2.6A1.3 1.3 0 0 0 18 16Z" fill="currentColor"/></svg></span>
+ <span class="v2-vehicle v2-train"><svg viewBox="0 0 24 24"><path d="M7 2h10a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3l2 3h-2l-2-3H9l-2 3H5l2-3a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm0 3v6h10V5H7Zm1 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm8 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z" fill="currentColor"/></svg></span>
+ <span class="v2-globe-readout"><b>GLOBAL ROUTE</b><small>FLIGHT · ROAD · RAIL</small></span>
+</div>
           </div>
           <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE WATCH</span><strong id="v2TrafficHeadline">Traffic map ready</strong><small id="v2TrafficDetail">Open the map for current traffic conditions.</small></div><button id="v2TrafficLiveBtn" type="button">VIEW MAP ↗</button></section>
           <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
@@ -1098,12 +1117,12 @@
     </div>
 
         <nav id="v2BottomNav" class="v2-bottom-nav" aria-label="Main navigation">
-          <button type="button" class="active" data-v2-nav="today" aria-label="Today"><span>⌂</span><small>Today</small></button>
-          <button type="button" data-v2-nav="journeys" aria-label="Journeys"><span>⌁</span><small>Journeys</small></button>
-          <button type="button" data-v2-nav="discover" aria-label="Explore"><span>⌖</span><small>Explore</small></button>
-          <button type="button" data-v2-nav="wallet" aria-label="Travel wallet"><span>▤</span><small>Wallet</small></button>
-          <button type="button" data-v2-nav="intelligence" aria-label="Intelligence"><span>✳</span><small>Intel</small></button>
-        </nav>
+ <button type="button" class="active" data-v2-nav="today" aria-label="Today"><span><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span><small>Home</small></button>
+ <button type="button" data-v2-nav="journeys" aria-label="Journeys"><span><svg viewBox="0 0 24 24"><path d="M4 17.5 19 6.5M14 6.5h5v5M4 6.5h4M4 17.5h4"/></svg></span><small>Journeys</small></button>
+ <button type="button" data-v2-nav="discover" aria-label="Explore"><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span><small>Explore</small></button>
+ <button type="button" data-v2-nav="wallet" aria-label="Travel wallet"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M15 14h3"/></svg></span><small>Wallet</small></button>
+ <button type="button" data-v2-nav="intelligence" aria-label="Intelligence"><span><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9 4.9 19.1"/><circle cx="12" cy="12" r="3"/></svg></span><small>Intel</small></button>
+</nav>
     <!-- TRIP DETAIL SCREEN (PASSES + INTERACTIVE TRAVEL HUB DECK) -->
     <div id="tripDetailScreen" style="background-color: #060b16; z-index: 40;" class="hide fixed inset-0 flex flex-col h-screen">
         <div class="glass" style="position: relative; z-index: 50;">
