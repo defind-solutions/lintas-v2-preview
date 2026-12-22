@@ -382,3 +382,7 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
  .v2-journeys-page-head h2{font-size:25px!important}
  .v2-journeys-page-body #v2JourneyOverview{min-height:200px!important}
 }
+
+#dashboardScreen.v2-journeys-active>.flex-1.overflow-y-auto{display:none!important}
+#dashboardScreen.v2-journeys-active .v2-journeys-page{display:flex!important}
+#dashboardScreen.v2-journeys-active #addTripBtn{display:none!important}
