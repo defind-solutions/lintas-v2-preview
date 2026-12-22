@@ -200,3 +200,34 @@ body{background-image:
 @keyframes v2-icon-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @media(max-height:760px){#loginScreen .flex-1.flex.flex-col.items-center.justify-center{margin-top:7vh!important}.v2-login-globe{top:16%;width:38vw}}
 @media(prefers-reduced-motion:reduce){#loginScreen:after,.v2-login-globe,.v2-login-globe:before,.v2-login-globe:after,.v2-login-globe b,.v2-login-scanline,.v2-login-globe,.v2-icon-hover{animation:none!important}}
+
+
+/* V34 cache-busted correction: ensure login screen is the full-bleed app surface. */
+html,body{background:#041116!important}
+body:has(#loginScreen:not(.hide)) #v2BottomNav{display:none!important}
+#loginScreen:not(.hide){
+ display:flex!important;flex-direction:column!important;justify-content:space-between!important;
+ flex:1 1 auto!important;width:100%!important;max-width:none!important;min-width:0!important;
+ min-height:100svh!important;height:auto!important;margin:0!important;
+ padding:22px clamp(22px,7vw,42px) 24px!important;box-sizing:border-box!important;
+ background:
+  radial-gradient(ellipse at 76% 29%,rgba(21,190,156,.2),transparent 37%),
+  radial-gradient(ellipse at 15% 78%,rgba(19,100,119,.18),transparent 42%),
+  linear-gradient(155deg,#06151a 0%,#071e25 48%,#041116 100%)!important;
+ color:#effffb!important;text-align:left!important;overflow:hidden!important;
+}
+#loginScreen:not(.hide) .v2-login-atmosphere{position:absolute!important;inset:0!important;z-index:0!important;display:block!important;pointer-events:none!important}
+#loginScreen:not(.hide)>:not(.v2-login-atmosphere){position:relative;z-index:1}
+#loginScreen:not(.hide)>.pt-1{align-self:flex-start!important;width:100%!important}
+#loginScreen:not(.hide)>.flex-1.flex.flex-col.items-center.justify-center{width:100%!important;max-width:520px!important;margin:clamp(64px,13vh,120px) auto 0!important;align-items:flex-start!important;justify-content:flex-start!important}
+#loginScreen:not(.hide) .brand-wordmark{-webkit-text-fill-color:#f0fff9!important;background:none!important}
+#loginScreen:not(.hide) .flex-1.flex.flex-col.items-center.justify-center>p:nth-of-type(1){color:#baffed!important}
+#loginScreen:not(.hide) .flex-1.flex.flex-col.items-center.justify-center>p:nth-of-type(2){color:rgba(209,232,227,.72)!important}
+#loginScreen:not(.hide) #googleSignInBtn{background:linear-gradient(105deg,#bfff66,#7be8b8 58%,#43d6c5)!important;color:#05231e!important}
+#loginScreen:not(.hide) #guestSignInBtn{background:rgba(9,37,43,.58)!important;color:#d6eee8!important}
+#loginScreen:not(.hide) footer{width:100%!important;max-width:none!important}
+@media(max-width:520px){
+ #loginScreen:not(.hide)>.flex-1.flex.flex-col.items-center.justify-center{margin-top:clamp(58px,11vh,90px)!important}
+ .v2-login-coordinate{top:38%!important;right:13px!important;font-size:7px!important}
+ .v2-login-globe{right:4%!important;top:17%!important;width:43vw!important;opacity:.66!important}
+}
