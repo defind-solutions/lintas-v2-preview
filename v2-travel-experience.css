@@ -453,3 +453,77 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
  #v2JourneyOverview .v2-journey-meta{max-width:48%;font-size:9px!important}
  #v2JourneyOverview .v2-journey-cta{font-size:9px!important;padding:8px 11px!important}
 }
+
+
+/* V47 — unified compact travel dashboard, replacing stacked promo-card look */
+.v2-journeys-page-body .grid:has(>#spotlightSection,>#adBannerOuter){
+  display:flex!important;flex-direction:column!important;gap:8px!important;
+  margin:0 0 14px!important;align-items:stretch!important;
+}
+.v2-journeys-page-body #spotlightSection{width:100%!important;min-width:0!important}
+.v2-journeys-page-body #spotlightSection>div:first-child{margin:0 0 5px!important}
+.v2-journeys-page-body #spotlightSection #spotlightHeading{
+  font-size:10px!important;letter-spacing:.12em!important;color:#9bb9c1!important
+}
+.v2-journeys-page-body #spotlightCardSlot{width:100%!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero{
+  min-height:0!important;height:auto!important;padding:12px 14px!important;
+  border-radius:16px!important;box-shadow:none!important;
+  background:linear-gradient(110deg,rgba(13,34,49,.96),rgba(12,48,57,.88))!important;
+  border:1px solid rgba(112,190,183,.25)!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;gap:8px 14px!important;
+}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child{display:grid!important;grid-template-columns:1fr;min-width:0!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child>div:first-child{
+  margin:0 0 7px!important;align-items:center!important
+}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero h3{font-size:13px!important;line-height:1.15!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .text-base{font-size:14px!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .rounded-2xl{
+  padding:7px 9px!important;border-radius:11px!important
+}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .ticket-divider{display:none!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child>.mt-3{display:none!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child>.flex.flex-wrap{margin-top:7px!important;gap:5px!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child>.flex.flex-wrap span{font-size:9px!important;padding:4px 7px!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:last-child{
+  grid-column:2!important;grid-row:1!important;align-self:center!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-end!important;
+  gap:4px!important;padding:0!important;margin:0!important;white-space:nowrap!important;
+  font-size:9px!important
+}
+.v2-journeys-page-body #adBannerOuter{width:100%!important;min-height:0!important;justify-content:flex-start!important}
+.v2-journeys-page-body #adBannerSlot .partner-float-card{
+  margin:0!important;padding:0!important;border-radius:12px!important;
+  background:rgba(12,37,47,.62)!important;border:1px solid rgba(112,190,183,.17)!important;
+  box-shadow:none!important
+}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer{
+  min-height:0!important;padding:8px 11px!important;gap:10px!important
+}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer>div{display:flex!important;align-items:center!important;gap:8px!important}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer [class*="rounded-full"]{margin:0!important;font-size:8px!important}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer h4{font-size:10px!important;margin:0!important}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer p{display:none!important}
+.v2-journeys-page-body #adBannerSlot .perk-pill-btn{font-size:9px!important;padding:6px 9px!important;white-space:nowrap!important}
+.v2-journeys-page-body #v2TripsAnchor{margin:4px 0 8px!important;align-items:center!important}
+.v2-journeys-page-body #v2TripsAnchor h2{font-size:17px!important}
+.v2-journeys-page-body #v2TripsAnchor>div:first-child>span{display:none!important}
+.v2-journeys-page-body #v2TripsAnchor>div:last-child{
+  background:rgba(15,35,47,.75)!important;border:1px solid rgba(148,190,195,.18)!important;
+  padding:2px!important;border-radius:999px!important
+}
+.v2-journeys-page-body #v2TripsAnchor .trip-filter-btn{
+  background:transparent!important;color:#91aab0!important;border-radius:999px!important;
+  padding:6px 10px!important;font-size:9px!important
+}
+.v2-journeys-page-body #v2TripsAnchor .trip-filter-btn.bg-blue-600{
+  background:rgba(71,190,174,.18)!important;color:#a9eee0!important
+}
+@media(max-width:520px){
+ .v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero{padding:10px!important;grid-template-columns:minmax(0,1fr) auto!important}
+ .v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:last-child{font-size:8px!important}
+ .v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .text-base{font-size:12px!important}
+ .v2-journeys-page-body #adBannerSlot .perk-content-layer{padding:7px 9px!important}
+}
