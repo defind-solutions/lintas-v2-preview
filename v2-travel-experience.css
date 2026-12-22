@@ -386,3 +386,39 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
 #dashboardScreen.v2-journeys-active>.flex-1.overflow-y-auto{display:none!important}
 #dashboardScreen.v2-journeys-active .v2-journeys-page{display:flex!important}
 #dashboardScreen.v2-journeys-active #addTripBtn{display:none!important}
+
+/* V45 — compact unified Journeys workspace layout */
+.v2-journeys-page-body{padding-top:10px!important}
+.v2-journeys-page-head{padding-bottom:10px!important}
+.v2-journeys-page-body #v2JourneyOverview{
+ min-height:0!important;height:auto!important;margin:0 0 10px!important;
+ padding:13px 15px 11px!important;border-radius:19px!important;
+}
+.v2-journeys-page-body #v2JourneyOverview .v2-journey-title{font-size:clamp(21px,5.4vw,27px)!important;line-height:1.03!important;margin:7px 0 2px!important}
+.v2-journeys-page-body #v2JourneyOverview .v2-journey-sub{font-size:10px!important;line-height:1.35!important}
+.v2-journeys-page-body #v2JourneyOverview .v2-route{margin:8px 0 7px!important;gap:7px!important}
+.v2-journeys-page-body #v2JourneyOverview .v2-route-code{font-size:15px!important}
+.v2-journeys-page-body #v2JourneyOverview .v2-route-caption{font-size:8px!important}
+.v2-journeys-page-body #v2JourneyOverview .v2-journey-bottom{padding-top:7px!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero{min-height:0!important;padding:10px!important;border-radius:15px!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero h3{font-size:12px!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero .ticket-divider{margin:5px 0!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero .mt-3{margin-top:5px!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero .pt-3{padding-top:5px!important}
+.v2-journeys-page-body #spotlightSection .boarding-pass-hero .rounded-2xl{border-radius:10px!important}
+.v2-journeys-page-body #adBannerOuter{min-height:0!important}
+.v2-journeys-page-body #adBannerSlot>*{min-height:0!important;max-height:185px!important;overflow:hidden!important}
+.v2-journeys-page-body #v2TripsAnchor{margin:10px 0 8px!important}
+.v2-journeys-page-body #tripsContainer{gap:7px!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-wrap{min-height:0!important;border-radius:14px!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg{min-height:0!important;padding:9px 11px!important;gap:4px!important;border-radius:14px!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg h3{font-size:12px!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg p{font-size:9px!important}
+.v2-journeys-page-body #emptyTripsState{padding:16px 12px!important}
+.v2-journeys-page-body .grid.grid-cols-1.md\\:grid-cols-2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px!important;margin-bottom:10px!important}
+@media(max-width:699px){
+ .v2-journeys-page{padding:11px 12px 6px!important}
+ .v2-journeys-page-body{padding-top:8px!important}
+ .v2-journeys-page-body #v2JourneyOverview{padding:12px!important}
+ .v2-journeys-page-body #spotlightSection .boarding-pass-hero{padding:9px!important}
+}
