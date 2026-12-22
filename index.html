@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=54">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=55">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -975,13 +975,23 @@
 </div>
           </div>
           <div class="v35-route-ribbon" aria-label="Travel network overview"><div class="v35-ribbon-label"><span class="v35-ribbon-dot"></span> JOURNEY NETWORK</div><div class="v35-ribbon-track"><span>DEPARTURE</span><b>✈</b><span class="v35-ribbon-line"></span><span>DISCOVERY</span><b>⌖</b><span class="v35-ribbon-line"></span><span>ARRIVAL</span></div><div class="v35-ribbon-caption">One place for every part of the trip.</div></div>
-          <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE WATCH</span><strong id="v2TrafficHeadline">Traffic map ready</strong><small id="v2TrafficDetail">Open the map for current traffic conditions.</small></div><button id="v2TrafficLiveBtn" type="button">VIEW MAP ↗</button></section>
+          <section class="v2-traffic-pulse" aria-label="Live route and transport search">
+ <div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE WATCH</span><strong id="v2TrafficHeadline">Live map & transport</strong><small id="v2TrafficDetail">Use your location, search traffic or check schedules.</small></div>
+ <button id="v2TrafficLiveBtn" type="button">⌖ MY MAP</button>
+ <div class="v2-route-tools">
+  <input id="v2RouteSearchInput" type="search" placeholder="Search road, airport, port or destination" aria-label="Search traffic or transport schedules">
+  <select id="v2RouteModeSelect" aria-label="Choose transport information">
+   <option value="traffic">Traffic conditions</option><option value="airport">Airport schedules</option><option value="ferry">Ferry & ship schedules</option><option value="rail">Train schedules</option>
+  </select>
+  <button id="v2RouteSearchBtn" type="button">SEARCH ↗</button>
+ </div>
+</section>
           <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
           <div class="v2-command-rail" aria-label="Travel tools">
-            <button type="button" id="v2RailJourneys" data-v2-panel="journeys" aria-label="Open saved journeys"><span>01</span><b>Journeys</b><small>Saved trips, passes and plans</small><i>↗</i></button>
-            <button type="button" id="v2RailDiscover" data-v2-panel="discover" aria-label="Open discover tools"><span>02</span><b>Discover</b><small>Places, halal food and local guide</small><i>↗</i></button>
-            <button type="button" id="v2RailWallet" data-v2-panel="kit" aria-label="Open travel wallet"><span>03</span><b>Travel wallet</b><small>Passes, documents and translator</small><i>↗</i></button>
-            <button type="button" id="v2RailIntel" data-v2-panel="insights" aria-label="Open travel intelligence"><span>04</span><b>Intelligence</b><small>Flight, traffic, expenses and readiness</small><i>↗</i></button>
+            <button type="button" id="v2RailJourneys" data-v2-panel="journeys" aria-label="Open saved journeys"><span class="v2-rail-icon">✈</span><b>Journeys</b></button>
+            <button type="button" id="v2RailDiscover" data-v2-panel="discover" aria-label="Open discover tools"><span class="v2-rail-icon">⌖</span><b>Discover</b></button>
+            <button type="button" id="v2RailWallet" data-v2-panel="kit" aria-label="Open travel wallet"><span class="v2-rail-icon">▣</span><b>Wallet</b></button>
+            <button type="button" id="v2RailIntel" data-v2-panel="insights" aria-label="Open travel intelligence"><span class="v2-rail-icon">◉</span><b>Intel</b></button>
           </div>
           <section id="v2DiscoverPanel" class="v2-workspace hide">
             <div class="v2-workspace-head"><div><span class="v2-kicker">DISCOVER</span><h2>Find your way.</h2><p>Useful places and travel services, without the clutter.</p></div><button type="button" data-v2-close>Close ×</button></div>
@@ -3149,8 +3159,9 @@
         // =========================================================================
         let currentPipGuide = null;
 
+        let liveLocationCoords = null;
         function openTrafficPip(providerName) {
-            if (!currentPipGuide) return;
+            if (!currentPipGuide && !liveLocationCoords) return;
             closeFlightPip();
             closeProviderInfoPip();
             const modal = document.getElementById('pipTrafficModal');
@@ -3160,12 +3171,13 @@
             const gBtn = document.getElementById('pipSwitchGoogleBtn');
             const wBtn = document.getElementById('pipSwitchWazeBtn');
 
-            const lat = currentPipGuide.borderLat;
-            const lng = currentPipGuide.borderLng;
-            const q = encodeURIComponent(currentPipGuide.borderPost);
+            const lat = currentPipGuide?.borderLat || liveLocationCoords?.lat;
+            const lng = currentPipGuide?.borderLng || liveLocationCoords?.lng;
+            const placeLabel = currentPipGuide?.borderPost || liveLocationCoords?.label || 'Current location';
+            const q = encodeURIComponent(placeLabel);
 
             if (providerName === 'waze') {
-                titleEl.textContent = `Waze Live • ${currentPipGuide.borderPost}`;
+                titleEl.textContent = `Waze Live • ${placeLabel}`;
                 iframe.src = (lat && lng)
                     ? `https://embed.waze.com/iframe?zoom=14&lat=${lat}&lon=${lng}&pin=1`
                     : `https://embed.waze.com/iframe?zoom=13&lat=4.5878&lon=114.0736&pin=1`;
@@ -3175,7 +3187,7 @@
                 wBtn.className = 'px-2 py-1 rounded-lg text-[10px] font-extrabold bg-sky-500 text-slate-950';
                 gBtn.className = 'px-2 py-1 rounded-lg text-[10px] font-bold bg-slate-800 text-slate-300';
             } else {
-                titleEl.textContent = `Google Traffic • ${currentPipGuide.borderPost}`;
+                titleEl.textContent = `Google Traffic • ${placeLabel}`;
                 iframe.src = (lat && lng)
                     ? `https://maps.google.com/maps?q=${lat},${lng}&z=14&layer=t&output=embed`
                     : `https://maps.google.com/maps?q=${q}&z=13&layer=t&output=embed`;
@@ -5991,7 +6003,25 @@
           document.querySelectorAll('[data-v2-nav]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v2Nav)));
           document.querySelectorAll('[data-v2-panel]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v2Panel)));
           document.querySelectorAll('[data-v2-close]').forEach(b=>b.addEventListener('click',()=>go('today')));
-          document.getElementById('v2TrafficLiveBtn')?.addEventListener('click',()=>{if(currentPipGuide)openTrafficPip('google');else go('journeys');});
+          document.getElementById('v2TrafficLiveBtn')?.addEventListener('click',()=>{
+            if(!navigator.geolocation){if(currentPipGuide)openTrafficPip('google');else window.open('https://www.google.com/maps','_blank','noopener');return;}
+            const btn=document.getElementById('v2TrafficLiveBtn');btn.textContent='LOCATING…';
+            navigator.geolocation.getCurrentPosition(pos=>{
+              liveLocationCoords={lat:pos.coords.latitude,lng:pos.coords.longitude,label:'Current location'};
+              if(currentPipGuide) currentPipGuide=null;
+              openTrafficPip('google');btn.textContent='⌖ MY MAP';
+            },()=>{btn.textContent='⌖ MY MAP';if(currentPipGuide)openTrafficPip('google');else window.open('https://www.google.com/maps','_blank','noopener');},
+            {enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+          });
+          document.getElementById('v2RouteSearchBtn')?.addEventListener('click',()=>{
+            const term=(document.getElementById('v2RouteSearchInput')?.value||'').trim();
+            const mode=document.getElementById('v2RouteModeSelect')?.value||'traffic';
+            const suffix={traffic:'live traffic conditions',airport:'airport arrivals departures flight schedule',ferry:'ferry and ship schedule',rail:'train schedule'}[mode];
+            const query=encodeURIComponent([term|| (currentPipGuide?.cityTitle||'near me'),suffix].join(' '));
+            const url='https://www.google.com/search?q='+query;
+            window.open(url,'_blank','noopener');
+          });
+          document.getElementById('v2RouteSearchInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('v2RouteSearchBtn')?.click();});
           document.getElementById('v2StartJourney')?.addEventListener('click',()=>document.getElementById('addTripBtn')?.click());
           document.getElementById('v2HalalAction')?.addEventListener('click',()=>{if(typeof openInAppHalalMap==='function')openInAppHalalMap();else document.getElementById('searchCustomHalalMapBtn')?.click();});
           document.getElementById('v2WeatherAction')?.addEventListener('click',()=>{go('journeys');const el=document.getElementById('tripGuideTab');el?.click();});
