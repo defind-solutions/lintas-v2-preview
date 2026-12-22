@@ -318,3 +318,37 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
     width:min(440px,calc(100vw - 32px))!important;overflow-y:auto!important;padding:24px!important;
   }
 }
+
+
+/* V43 — destination-led saved journeys; replace generic white tiles with immersive travel passes. */
+#tripsContainer{display:flex!important;flex-direction:column!important;gap:11px!important}
+#tripsContainer .trip-swipe-wrap{position:relative!important;overflow:hidden!important;border-radius:21px!important;background:#071b29!important;border:1px solid rgba(137,205,207,.2)!important;box-shadow:0 12px 30px rgba(0,0,0,.24)!important}
+#tripsContainer .trip-swipe-fg{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:116px!important;
+ border:1px solid rgba(160,218,218,.18)!important;border-radius:20px!important;
+ background:linear-gradient(115deg,rgba(6,22,34,.97),rgba(10,49,62,.9))!important;
+ color:#f1fbfa!important;box-shadow:inset 0 1px rgba(255,255,255,.07)!important;
+ transition:transform .24s ease,border-color .24s ease,filter .24s ease!important;
+}
+#tripsContainer .trip-swipe-fg:before{content:"";position:absolute;z-index:-2;inset:0;background:radial-gradient(ellipse at 88% 20%,rgba(74,195,195,.22),transparent 44%),linear-gradient(110deg,transparent 20%,rgba(255,255,255,.035) 50%,transparent 80%);pointer-events:none}
+#tripsContainer .trip-swipe-fg:after{content:"";position:absolute;z-index:-1;right:-38px;bottom:-92px;width:190px;height:190px;border:1px solid rgba(164,227,221,.2);border-radius:50%;box-shadow:0 0 0 15px rgba(164,227,221,.035),0 0 0 34px rgba(164,227,221,.025);pointer-events:none}
+#tripsContainer .trip-swipe-fg.trip-destination-kl{
+ background-image:linear-gradient(90deg,rgba(3,16,27,.96) 0%,rgba(3,21,33,.84) 52%,rgba(3,19,31,.3) 100%),linear-gradient(0deg,rgba(2,12,23,.45),transparent 72%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Kl-skyline-at-night-2022.jpg?width=1200")!important;
+ background-size:cover!important;background-position:center 48%!important;
+}
+#tripsContainer .trip-swipe-fg.trip-destination-kl:before{inset:0;background:linear-gradient(110deg,transparent 28%,rgba(123,230,218,.12) 52%,transparent 76%)!important;animation:lt-destination-scan 9s ease-in-out infinite!important}
+#tripsContainer .trip-swipe-fg h3{color:#f7fffd!important;text-shadow:0 2px 12px rgba(0,0,0,.4)!important}
+#tripsContainer .trip-swipe-fg p{color:#b9d6d8!important}
+#tripsContainer .trip-swipe-fg>div:last-child{border-color:rgba(166,218,215,.18)!important;color:#9de9d8!important}
+#tripsContainer .trip-swipe-fg span[style*="background-color"]{background:rgba(5,24,36,.76)!important;border-color:rgba(160,218,218,.24)!important;color:#e6f5ef!important;backdrop-filter:blur(9px)!important}
+#tripsContainer .trip-swipe-fg .text-amber-400{color:#e7c77b!important}
+#tripsContainer .trip-swipe-fg.trip-destination-kl:focus-visible{outline:2px solid #e7c77b!important;outline-offset:3px!important}
+#v2JourneyOverview.destination-kl{
+ background-image:linear-gradient(90deg,rgba(3,16,27,.94) 0%,rgba(3,20,31,.82) 47%,rgba(3,20,31,.22) 100%),linear-gradient(0deg,rgba(3,14,24,.42),transparent 68%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Kl-skyline-at-night-2022.jpg?width=1600")!important;
+ background-size:cover!important;background-position:center 48%!important;
+}
+#v2JourneyOverview.destination-kl:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(122,235,224,.14) 52%,transparent 72%);animation:lt-destination-scan 10s ease-in-out infinite}
+#v2JourneyOverview.destination-kl:after{content:"KUALA LUMPUR  /  PETRONAS TWIN TOWERS  •  PHOTO: SHAHEE ILYAS / WIKIMEDIA COMMONS (CC BY-SA 4.0)";position:absolute;right:13px;bottom:10px;z-index:2;color:rgba(231,246,240,.7);font-size:6px;letter-spacing:.08em;text-align:right;max-width:78%}
+#v2JourneyOverview.destination-generic{background-image:linear-gradient(120deg,rgba(5,23,35,.91),rgba(8,52,62,.82)),url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80")!important;background-size:cover!important;background-position:center!important}
+@keyframes lt-destination-scan{0%,100%{transform:translateX(-12%);opacity:.2}50%{transform:translateX(12%);opacity:.7}}
+@media(prefers-reduced-motion:reduce){#tripsContainer .trip-swipe-fg.trip-destination-kl:before,#v2JourneyOverview.destination-kl:before{animation:none!important}}
