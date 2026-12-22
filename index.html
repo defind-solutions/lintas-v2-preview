@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=60">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=61">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -6056,7 +6056,7 @@
           const vby27Modes={kopi:{title:'Kopi Trail',desc:'Follow the aroma. Find coffee, matcha, brunch and café hideaways.',placeholder:'Coffee, matcha, brunch…',query:'coffee cafe specialty coffee matcha brunch'},katok:{title:'Nasi Katok Hunt',desc:'Track down budget bites, sambal favourites and late-night nasi katok.',placeholder:'Sambal, budget, late night…',query:'nasi katok'}};
           let vby27Mode='';
           const vby27Pip=document.getElementById('vby27Pip');
-          const openVby27Pip=(mode)=>{vby27Mode=mode||'';const cfg=vby27Modes[mode];document.getElementById('vby27PipTitle').textContent=cfg?cfg.title:'What are you craving?';document.getElementById('vby27PipDesc').textContent=cfg?cfg.desc:'Choose a local trail, then search around Brunei.';document.getElementById('vby27PipQuery').placeholder=cfg?cfg.placeholder:'Choose a trail above…';document.getElementById('vby27PipQuery').value='';vby27Pip?.classList.remove('hide');};
+          const openVby27Pip=(mode)=>{vby27Mode=mode||'';const cfg=vby27Modes[mode];document.getElementById('vby27PipTitle').textContent=cfg?cfg.title:'Pick your Brunei trail';document.getElementById('vby27PipDesc').textContent=cfg?cfg.desc:'Two local trails. Endless little discoveries.';document.getElementById('vby27PipQuery').placeholder=cfg?cfg.placeholder:'Search cafés, dishes or cravings…';document.getElementById('vby27PipQuery').value='';document.getElementById('vby27KopiOpen')?.classList.toggle('is-active',mode==='kopi');document.getElementById('vby27KatokOpen')?.classList.toggle('is-active',mode==='katok');vby27Pip?.classList.remove('hide');};
           document.getElementById('vby27HomeIcon')?.addEventListener('click',()=>openVby27Pip(''));
           document.getElementById('vby27KopiOpen')?.addEventListener('click',()=>openVby27Pip('kopi'));
           document.getElementById('vby27KatokOpen')?.addEventListener('click',()=>openVby27Pip('katok'));
