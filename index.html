@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=57">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=58">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -995,18 +995,27 @@
           </div>
           <section id="v2DiscoverPanel" class="v2-workspace hide">
             <div class="v2-workspace-head"><div><span class="v2-kicker">DISCOVER</span><h2>Find your way.</h2><p>Useful places and travel services, without the clutter.</p></div><button type="button" data-v2-close>Close ×</button></div>
-            <div class="v2-action-list">
-              <button type="button" id="v2HalalAction"><span>⌖</span><div><b>Halal food finder</b><small>Explore nearby halal-friendly places</small></div><i>↗</i></button>
+            <section class="v2-brunei-discovery" aria-label="Brunei local food and coffee discovery">
+              <div class="v2-brunei-head"><span>🇧🇳 THE BRUNEI SIDE QUESTS</span><strong>Small country. Big cravings.</strong><small>Find your next kopi stop or nasi katok fix.</small></div>
+              <div class="v2-local-picks">
+                <article class="v2-local-feature v2-kopi-feature">
+                  <div class="v2-local-art">☕<span>BREW ROUTE / BN</span></div>
+                  <div class="v2-local-info"><b>KOPI TRAIL</b><strong>Chase a better cup.</strong><small>Specialty coffee · Cozy cafés · Brunch stops</small></div>
+                  <div class="v2-local-search"><input id="v2CafeQuery" type="search" placeholder="Coffee, matcha, brunch…" aria-label="Search coffee shops"><select id="v2CafeArea" aria-label="Choose Brunei area"><option value="near me">Near me</option><option>Bandar Seri Begawan</option><option>Gadong</option><option>Kiulap</option><option>Berakas</option><option>Jerudong</option><option>Tutong</option><option>Kuala Belait</option><option>Seria</option><option>Temporong</option></select><button type="button" id="v2CafeTrail">FIND MY NEXT CUP ↗</button></div>
+                </article>
+                <article class="v2-local-feature v2-katok-feature">
+                  <div class="v2-local-art">🍗<span>THE KATOK QUEST</span></div>
+                  <div class="v2-local-info"><b>NASI KATOK HUNT</b><strong>Hunt the sambal legend.</strong><small>Budget bites · Extra sambal · Late-night cravings</small></div>
+                  <div class="v2-local-search"><input id="v2KatokQuery" type="search" placeholder="Sambal, late night, budget…" aria-label="Search nasi katok"><select id="v2KatokArea" aria-label="Choose Brunei area"><option value="near me">Near me</option><option>Bandar Seri Begawan</option><option>Gadong</option><option>Kiulap</option><option>Berakas</option><option>Jerudong</option><option>Tutong</option><option>Kuala Belait</option><option>Seria</option><option>Temporong</option></select><button type="button" id="v2NasiKatok">START THE HUNT ↗</button></div>
+                </article>
+              </div>
+              <div class="v2-local-note">📍 Search Brunei-wide or start near your current location. Venue details come from map listings.</div>
+            </section>
+            <div class="v2-action-list v2-discover-utilities">
+              <button type="button" id="v2HalalAction"><span>⌖</span><div><b>Halal food finder</b><small>Explore halal-friendly places</small></div><i>↗</i></button>
               <button type="button" id="v2WeatherAction"><span>☼</span><div><b>Weather & local conditions</b><small>Check conditions for your destination</small></div><i>↗</i></button>
               <button type="button" id="v2CurrencyAction"><span>⇄</span><div><b>Currency converter</b><small>Convert travel spending</small></div><i>↗</i></button>
             </div>
-            <section class="v2-brunei-discovery" aria-label="Brunei local favourites">
-              <div class="v2-brunei-head"><span>🇧🇳 MADE FOR BRUNEI</span><strong>Local food & coffee trails</strong><small>Find your next favourite spot around you.</small></div>
-              <div class="v2-local-picks">
-                <button type="button" id="v2CafeTrail"><span class="v2-local-emoji">☕</span><b>Kopi Trail</b><small>Café hopping · Coffee spots</small><i>Explore cafés ↗</i></button>
-                <button type="button" id="v2NasiKatok"><span class="v2-local-emoji">🍗</span><b>Nasi Katok Hunt</b><small>Local bites · Hidden gems</small><i>Find nasi katok ↗</i></button>
-              </div>
-            </section>
           </section>
           <section id="v2KitPanel" class="v2-workspace hide">
             <div class="v2-workspace-head"><div><span class="v2-kicker">TRAVEL KIT</span><h2>Everything, ready.</h2><p>Your travel essentials, organised around each journey.</p></div><button type="button" data-v2-close>Close ×</button></div>
@@ -6034,9 +6043,10 @@
           document.getElementById('v2RailIntel')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('insights');});
           document.getElementById('v2BottomWallet')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('kit');});
           document.getElementById('v2BottomTools')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('insights');});
-          const openLocalSearch=(term)=>{const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(term);window.open(url,'_blank','noopener');};
-          document.getElementById('v2CafeTrail')?.addEventListener('click',()=>openLocalSearch('coffee cafes near me Brunei Darussalam'));
-          document.getElementById('v2NasiKatok')?.addEventListener('click',()=>openLocalSearch('nasi katok near me Brunei Darussalam'));
+          const openBruneiSearch=(query,area)=>{const where=area==='near me'?'near me, Brunei Darussalam':area+', Brunei Darussalam';const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+' '+where);window.open(url,'_blank','noopener');};
+          document.getElementById('v2CafeTrail')?.addEventListener('click',()=>openBruneiSearch(document.getElementById('v2CafeQuery')?.value.trim()||'coffee cafe specialty coffee matcha brunch',document.getElementById('v2CafeArea')?.value||'near me'));
+          document.getElementById('v2NasiKatok')?.addEventListener('click',()=>openBruneiSearch((document.getElementById('v2KatokQuery')?.value.trim()||'nasi katok')+' nasi katok',document.getElementById('v2KatokArea')?.value||'near me'));
+          ['v2CafeQuery','v2KatokQuery'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById(id==='v2CafeQuery'?'v2CafeTrail':'v2NasiKatok')?.click();}));
           document.getElementById('v2StartJourney')?.addEventListener('click',()=>document.getElementById('addTripBtn')?.click());
           document.getElementById('v2HalalAction')?.addEventListener('click',()=>{if(typeof openInAppHalalMap==='function')openInAppHalalMap();else document.getElementById('searchCustomHalalMapBtn')?.click();});
           document.getElementById('v2WeatherAction')?.addEventListener('click',()=>{go('journeys');const el=document.getElementById('tripGuideTab');el?.click();});
