@@ -231,3 +231,39 @@ body:has(#loginScreen:not(.hide)) #v2BottomNav{display:none!important}
  .v2-login-coordinate{top:38%!important;right:13px!important;font-size:7px!important}
  .v2-login-globe{right:4%!important;top:17%!important;width:43vw!important;opacity:.66!important}
 }
+
+
+/* V35 — Lintas kinetic globe + transport orbit */
+.v2-command-feature{position:relative!important;isolation:isolate!important;overflow:hidden!important}
+.v2-feature-copy{position:relative!important;z-index:3!important}
+.v2-globe-stage{position:absolute!important;right:-5px!important;top:50%!important;transform:translateY(-50%)!important;width:min(58%,285px)!important;height:270px!important;display:block!important;opacity:1!important;pointer-events:none!important}
+.v2-globe-halo{position:absolute;inset:2%;border-radius:50%;background:radial-gradient(circle,rgba(50,244,207,.22),rgba(27,172,159,.07) 46%,transparent 72%);filter:blur(13px);animation:v35-halo 5s ease-in-out infinite}
+.v2-globe{position:absolute;width:72%;aspect-ratio:1;left:13%;top:9%;border-radius:50%;overflow:hidden;filter:drop-shadow(0 0 24px rgba(75,242,205,.25));animation:v35-globe-float 7s ease-in-out infinite}
+.v2-globe:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(125deg,rgba(255,255,255,.34),transparent 31%,transparent 66%,rgba(0,0,0,.36));box-shadow:inset -17px -12px 32px rgba(0,0,0,.3),inset 8px 6px 20px rgba(255,255,255,.18)}
+.v2-globe svg{width:100%;height:100%;display:block}
+.v2-route-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:v35-orbit 24s linear infinite}
+.v2-vehicle{position:absolute;z-index:4;display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(151,255,223,.45);border-radius:50%;background:rgba(4,30,35,.82);color:#d5ff70;box-shadow:0 0 18px rgba(93,255,205,.24);backdrop-filter:blur(8px)}
+.v2-vehicle svg{width:14px;height:14px}
+.v2-plane{left:4%;top:37%;animation:v35-plane 11s ease-in-out infinite}
+.v2-car{right:5%;top:64%;color:#8dffe0;animation:v35-car 8s ease-in-out infinite}
+.v2-train{left:28%;bottom:2%;color:#d8ff78;animation:v35-train 9s ease-in-out infinite}
+.v2-globe-readout{position:absolute;right:2%;bottom:3%;display:flex;flex-direction:column;gap:3px;text-align:right;color:#b9fbe9;letter-spacing:.12em;font-size:7px}
+.v2-globe-readout small{color:rgba(195,235,222,.55);font-size:6px;letter-spacing:.16em}
+.v2-command-feature:before{content:"";position:absolute;z-index:0;inset:0;background:radial-gradient(ellipse at 80% 48%,rgba(44,230,189,.16),transparent 45%);pointer-events:none}
+.v2-command-feature .v2-feature-copy{max-width:68%!important}
+.v2-bottom-nav{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;padding:8px 9px max(9px,env(safe-area-inset-bottom))!important;border-radius:25px 25px 0 0!important;background:rgba(3,16,22,.94)!important;border:1px solid rgba(116,242,211,.23)!important;box-shadow:0 -12px 44px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.08)!important;backdrop-filter:blur(26px) saturate(1.6)!important}
+.v2-bottom-nav button{min-height:58px!important;border-radius:17px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:4px!important;color:#77968e!important}
+.v2-bottom-nav button>span{width:30px!important;height:26px!important;display:grid!important;place-items:center!important;font-size:0!important}
+.v2-bottom-nav button>span svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.v2-bottom-nav button>small{font-size:9px!important;font-weight:650!important;letter-spacing:.025em!important;color:inherit!important}
+.v2-bottom-nav button.active{color:#c9ff82!important;background:linear-gradient(145deg,rgba(103,239,205,.17),rgba(173,255,105,.09))!important;box-shadow:inset 0 0 0 1px rgba(142,255,212,.18),0 0 22px rgba(99,242,196,.07)!important}
+.v2-bottom-nav button.active:before{top:5px!important;width:18px!important;height:2px!important}
+.v2-traffic-pulse{margin-top:14px!important}
+@keyframes v35-globe-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes v35-orbit{to{transform:rotate(360deg)}}
+@keyframes v35-plane{0%,100%{transform:translate(0,0) rotate(-18deg)}50%{transform:translate(12px,-12px) rotate(-8deg)}}
+@keyframes v35-car{0%,100%{transform:translateX(0)}50%{transform:translateX(-15px)}}
+@keyframes v35-train{0%,100%{transform:translateX(0)}50%{transform:translateX(13px)}}
+@keyframes v35-halo{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@media(max-width:520px){.v2-globe-stage{right:-23px!important;width:59%!important;height:220px!important}.v2-command-feature .v2-feature-copy{max-width:75%!important}.v2-globe-readout{right:0;font-size:6px}}
+@media(prefers-reduced-motion:reduce){.v2-globe-halo,.v2-globe,.v2-route-orbit,.v2-vehicle{animation:none!important}}
