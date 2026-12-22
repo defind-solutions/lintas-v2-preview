@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=40">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=41">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -914,7 +914,7 @@
     </div>
 
     <!-- DASHBOARD SCREEN -->
-    <div id="dashboardScreen" class="hide flex-1 flex flex-col h-screen overflow-hidden" style="position: relative; z-index: 10;">
+    <div id="dashboardScreen" class="hide flex-1 flex flex-col h-screen overflow-hidden v2-home-compact" style="position: relative; z-index: 10;">
         <div class="glass sticky top-0" style="z-index: 20;">
             <div class="app-shell px-4 sm:px-6 py-3.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -5918,6 +5918,8 @@
           const go=(target)=>{
             hidePanels();
             dashboard?.classList.remove('v2-show-journeys');
+            dashboard?.classList.toggle('v2-home-compact',target==='today');
+            dashboard?.classList.toggle('v2-workspace-mode',['discover','kit','wallet','insights','intelligence'].includes(target));
             if(target==='wallet') target='kit';
             if(target==='intelligence') target='insights';
             document.querySelectorAll('[data-v2-nav]').forEach(b=>b.classList.toggle('active',
