@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=44">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=45">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -5294,7 +5294,14 @@
                         }
                         return true;
                     })
-                    .sort((a, b) => (b.trip.createdAt || 0) - (a.trip.createdAt || 0));
+                    .sort((a, b) => {
+                        const priority = { upcoming: 0, active: 1, past: 2 };
+                        const pa = priority[a.timeline.category] ?? 3;
+                        const pb = priority[b.timeline.category] ?? 3;
+                        if (pa !== pb) return pa - pb;
+                        if (pa < 2) return a.timeline.sortKey - b.timeline.sortKey;
+                        return (b.trip.createdAt || 0) - (a.trip.createdAt || 0);
+                    });
 
                 if (filtered.length === 0) {
                     document.getElementById('emptyTripsState').classList.remove('hide');
