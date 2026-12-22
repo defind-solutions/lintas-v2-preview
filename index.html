@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=43">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=44">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -5946,7 +5946,7 @@
           const go=(target)=>{
             hidePanels();
             journeyPanel.classList.add('hide');
-            dashboard?.classList.remove('v2-show-journeys');
+            dashboard?.classList.remove('v2-show-journeys','v2-journeys-active');
             dashboard?.classList.toggle('v2-home-compact',target==='today');
             dashboard?.classList.toggle('v2-workspace-mode',['discover','kit','wallet','insights','intelligence'].includes(target));
             if(target==='wallet') target='kit';
@@ -5956,6 +5956,7 @@
             if(target==='journeys'){
               journeyPanel.classList.remove('hide');
               journeyPanel.classList.add('v2-page-open');
+              dashboard?.classList.add('v2-journeys-active');
               journeyPanel.scrollTop=0;
               document.getElementById('addTripBtn')?.classList.remove('hide');
             }else if(target==='today'){
