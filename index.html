@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=42">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=43">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -5107,7 +5107,10 @@
             const meta = document.getElementById('v2JourneyMeta');
             const action = document.getElementById('v2JourneyAction');
             section.classList.toggle('v2-journey-empty', !next);
+            section.classList.remove('destination-kl', 'destination-generic');
             if (!next) {
+                section.classList.add('destination-generic');
+                section.dataset.destination = '';
                 currentPipGuide = null;
                 const trafficHead = document.getElementById('v2TrafficHeadline');
                 const trafficDetail = document.getElementById('v2TrafficDetail');
@@ -5130,6 +5133,9 @@
             if (trafficHead) trafficHead.textContent = `Route radar • ${currentPipGuide.borderPost || trip.location || trip.name}`;
             if (trafficDetail) trafficDetail.textContent = 'Live traffic layer available on demand • Google Maps Traffic / Waze';
             const city = (trip.location || trip.name || 'Your destination').split(',')[0].trim();
+            const cityKey = city.toLowerCase();
+            section.dataset.destination = city;
+            section.classList.add(/kuala lumpur|^kl$/i.test(cityKey) ? 'destination-kl' : 'destination-generic');
             title.textContent = timeline.category === 'active' ? 'Your journey is underway' : city;
             sub.textContent = timeline.category === 'active'
                 ? 'Your travel essentials and destination tools are ready in one place.'
@@ -5325,7 +5331,9 @@
                     swipeBg.innerHTML = `<span class="inline-flex items-center gap-1.5"><span>🗑️</span><span>Delete</span></span>`;
 
                     const fgCard = document.createElement('div');
-                    fgCard.className = 'trip-swipe-fg p-4 cursor-pointer space-y-2 h-full flex flex-col justify-between';
+                    const destinationKey = String(trip.location || trip.name || '').toLowerCase();
+                    fgCard.className = 'trip-swipe-fg p-4 cursor-pointer space-y-2 h-full flex flex-col justify-between ' +
+                        (/kuala lumpur|(^|\\b)kl(\\b|$)/i.test(destinationKey) ? 'trip-destination-kl' : 'trip-destination-default');
                     fgCard.innerHTML = `
                         <div class="flex items-start justify-between gap-2">
                             <div class="overflow-hidden">
