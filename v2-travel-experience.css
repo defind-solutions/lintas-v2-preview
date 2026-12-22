@@ -652,3 +652,35 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
  #dashboardScreen.v2-workspace-mode .v2-workspace.v2-page-open{top:calc(76px + env(safe-area-inset-top))!important;bottom:calc(78px + env(safe-area-inset-bottom))!important;left:13px!important;right:13px!important;padding:10px 2px 22px!important}
  #dashboardScreen.v2-journeys-active .v2-journeys-page{top:calc(76px + env(safe-area-inset-top))!important;bottom:calc(78px + env(safe-area-inset-bottom))!important}
 }
+
+
+/* V50 — content-height feature pages; eliminate viewport-sized empty workspace */
+#dashboardScreen.v2-workspace-mode .v2-workspace.v2-page-open{
+  position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+  bottom:auto!important;left:auto!important;transform:none!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  flex:0 0 auto!important;align-self:stretch!important;overflow:visible!important;
+  margin:0!important;padding:12px 4px 20px!important;
+}
+#dashboardScreen.v2-workspace-mode{
+  align-items:stretch!important;
+}
+#dashboardScreen.v2-workspace-mode .v2-workspace-head{
+  min-height:0!important;height:auto!important;padding:4px 3px 13px!important;
+  margin:0 0 4px!important;
+}
+#dashboardScreen.v2-workspace-mode .v2-action-list{
+  min-height:0!important;height:auto!important;flex:0 0 auto!important;
+}
+#dashboardScreen.v2-workspace-mode .v2-action-list>button{
+  min-height:64px!important;height:auto!important;flex:0 0 auto!important;
+}
+#dashboardScreen.v2-workspace-mode .v2-workspace:not(.v2-page-open){display:none!important}
+@media(max-width:699px){
+ #dashboardScreen.v2-workspace-mode .v2-workspace.v2-page-open{
+   position:relative!important;inset:auto!important;top:auto!important;right:auto!important;
+   bottom:auto!important;left:auto!important;width:100%!important;height:auto!important;
+   min-height:0!important;max-height:none!important;overflow:visible!important;
+   padding:10px 2px 18px!important;margin:0!important
+ }
+}
