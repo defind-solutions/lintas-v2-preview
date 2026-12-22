@@ -5921,10 +5921,31 @@
         // LINTAS V2 dedicated workspaces. Core journey and travel feature handlers remain unchanged.
         (() => {
           const dashboard=document.getElementById('dashboardScreen');
+          // Give Journeys its own screen container. Reuse the original live DOM nodes so
+          // existing trip rendering, filters, spotlight and click handlers keep working.
+          const journeyPanel=document.createElement('section');
+          journeyPanel.id='v2JourneysPanel';
+          journeyPanel.className='v2-journeys-page hide';
+          journeyPanel.setAttribute('aria-label','Your journeys');
+          const journeyHead=document.createElement('div');
+          journeyHead.className='v2-journeys-page-head';
+          journeyHead.innerHTML='<div><span class="v2-kicker">YOUR TRAVEL SPACE</span><h2>Journeys</h2><p>Every destination, pass and plan in one place.</p></div><button type="button" id="v2JourneyNewBtn">＋ New journey</button>';
+          const journeyBody=document.createElement('div');
+          journeyBody.className='v2-journeys-page-body';
+          journeyPanel.append(journeyHead,journeyBody);
+          dashboard?.appendChild(journeyPanel);
+          const journeyOverview=document.getElementById('v2JourneyOverview');
+          const tripSpotlight=document.getElementById('spotlightSection')?.parentElement;
+          const tripAnchor=document.getElementById('v2TripsAnchor');
+          const emptyTrips=document.getElementById('emptyTripsState');
+          const tripsContainer=document.getElementById('tripsContainer');
+          [journeyOverview,tripSpotlight,tripAnchor,emptyTrips,tripsContainer].forEach(node=>{if(node)journeyBody.appendChild(node);});
+          document.getElementById('v2JourneyNewBtn')?.addEventListener('click',()=>document.getElementById('addTripBtn')?.click());
           const panels=['v2DiscoverPanel','v2KitPanel','v2InsightsPanel'];
           const hidePanels=()=>panels.forEach(id=>{const el=document.getElementById(id);el?.classList.add('hide');el?.classList.remove('v2-page-open');});
           const go=(target)=>{
             hidePanels();
+            journeyPanel.classList.add('hide');
             dashboard?.classList.remove('v2-show-journeys');
             dashboard?.classList.toggle('v2-home-compact',target==='today');
             dashboard?.classList.toggle('v2-workspace-mode',['discover','kit','wallet','insights','intelligence'].includes(target));
@@ -5933,7 +5954,12 @@
             document.querySelectorAll('[data-v2-nav]').forEach(b=>b.classList.toggle('active',
               (b.dataset.v2Nav===target)||(target==='kit'&&b.dataset.v2Nav==='wallet')||(target==='insights'&&b.dataset.v2Nav==='intelligence')));
             if(target==='journeys'){
-              dashboard?.classList.add('v2-show-journeys');
+              journeyPanel.classList.remove('hide');
+              journeyPanel.classList.add('v2-page-open');
+              journeyPanel.scrollTop=0;
+              document.getElementById('addTripBtn')?.classList.remove('hide');
+            }else if(target==='today'){
+              document.getElementById('addTripBtn')?.classList.add('hide');
               const scroller=dashboard?.querySelector(':scope > .flex-1.overflow-y-auto');
               if(scroller) scroller.scrollTop=0;
             }else if(target==='discover'||target==='kit'||target==='insights'){
@@ -5942,9 +5968,6 @@
               panel?.classList.remove('hide');
               panel?.classList.add('v2-page-open');
               panel?.scrollTo({top:0,behavior:'instant'});
-            }else if(target==='today'){
-              const scroller=dashboard?.querySelector(':scope > .flex-1.overflow-y-auto');
-              if(scroller) scroller.scrollTop=0;
             }else if(target==='profile') modals.settings.classList.remove('hide');
           };
           document.querySelectorAll('[data-v2-nav]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v2Nav)));
