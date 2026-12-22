@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=50">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=51">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -5907,8 +5907,18 @@
         });
 
         function showScreen(screenId) {
-            Object.values(screens).forEach(s => s.classList.add('hide'));
-            screens[screenId].classList.remove('hide');
+            // Enforce a single visible top-level screen. This prevents utility/layout
+            // display rules from allowing the login and dashboard screens to stack.
+            Object.values(screens).forEach(s => {
+                s.classList.add('hide');
+                s.style.setProperty('display', 'none', 'important');
+                s.setAttribute('aria-hidden', 'true');
+            });
+            const activeScreen = screens[screenId];
+            if (!activeScreen) return;
+            activeScreen.classList.remove('hide');
+            activeScreen.style.removeProperty('display');
+            activeScreen.removeAttribute('aria-hidden');
         }
 
         // Modal Event Handlers
