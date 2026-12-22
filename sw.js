@@ -7,7 +7,8 @@ const APP_SHELL = [
   './v2.css',
   './v2-mobile.css',
   './v2-motion.css',
-  './v2-integrated.css',\n  './v2-travel-experience.css',
+  './v2-integrated.css',
+  './v2-travel-experience.css',
 ];
 
 self.addEventListener('install', (event) => {
