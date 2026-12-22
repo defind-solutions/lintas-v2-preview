@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=58">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=59">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -947,6 +947,22 @@
         </div>
 
         <section id="v2CommandHome" class="v2-command-home">
+          <section class="vby27-home-launch" aria-label="Visit Brunei 2027 local discovery">
+            <div class="vby27-brandline"><span class="vby27-mark">VBY<span>27</span></span><div><b>VISIT BRUNEI 2027</b><small>LOCAL DISCOVERY SERIES</small></div><i>BRUNEI DARUSSALAM</i></div>
+            <div class="vby27-launch-copy"><strong>Make a day of Brunei.</strong><small>Find the coffee, the flavours and the places worth the detour.</small></div>
+            <div class="vby27-shortcuts">
+              <button type="button" id="vby27KopiOpen" class="vby27-shortcut vby27-coffee"><span class="vby27-symbol">☕</span><span><b>KOPI TRAIL</b><small>Find your next cup</small></span><i>↗</i></button>
+              <button type="button" id="vby27KatokOpen" class="vby27-shortcut vby27-katok"><span class="vby27-symbol">🍗</span><span><b>NASI KATOK HUNT</b><small>Follow the sambal trail</small></span><i>↗</i></button>
+            </div>
+            <div class="vby27-stamp">DISCOVER LOCAL <b>BN</b></div>
+          </section>
+          <section id="vby27Pip" class="vby27-pip hide" role="dialog" aria-modal="false" aria-label="Brunei local discovery search">
+            <div class="vby27-pip-top"><div><span>VBY27 / LOCAL FINDER</span><b id="vby27PipTitle">Kopi Trail</b></div><button type="button" id="vby27PipClose" aria-label="Close local finder">×</button></div>
+            <p id="vby27PipDesc">Find coffee shops and cafés around Brunei.</p>
+            <input id="vby27PipQuery" type="search" placeholder="Coffee, matcha, brunch…" aria-label="Search local places">
+            <div class="vby27-pip-controls"><select id="vby27PipArea" aria-label="Choose Brunei area"><option value="near me">Near my location</option><option>Bandar Seri Begawan</option><option>Gadong</option><option>Kiulap</option><option>Berakas</option><option>Jerudong</option><option>Tutong</option><option>Kuala Belait</option><option>Seria</option><option>Bangar</option></select><button type="button" id="vby27PipSearch">SEARCH ↗</button></div>
+            <small id="vby27PipHint">Search results open in Maps. Venue details are supplied by map listings.</small>
+          </section>
           <div class="v2-command-top">
             <div><span class="v2-kicker">LINTAS / YOUR WORLD, CONNECTED</span><div class="v2-greeting">Go further.<br><em>Travel smarter.</em></div><p class="v2-intro">From take-off to arrival, your journey moves with one intelligent travel companion.</p><div class="v35-travel-tags" aria-label="Travel modes"><span>✈ AIR</span><i></i><span>⌁ ROAD</span><i></i><span>▤ RAIL</span><i></i><span>⌖ DISCOVER</span></div></div>
             <div class="v2-live-pill"><span></span> SYSTEM READY</div>
@@ -6044,6 +6060,18 @@
           document.getElementById('v2BottomWallet')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('kit');});
           document.getElementById('v2BottomTools')?.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();go('insights');});
           const openBruneiSearch=(query,area)=>{const where=area==='near me'?'near me, Brunei Darussalam':area+', Brunei Darussalam';const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(query+' '+where);window.open(url,'_blank','noopener');};
+          const vby27Modes={kopi:{title:'Kopi Trail',desc:'Follow the aroma. Find coffee, matcha, brunch and café hideaways.',placeholder:'Coffee, matcha, brunch…',query:'coffee cafe specialty coffee matcha brunch'},katok:{title:'Nasi Katok Hunt',desc:'Track down budget bites, sambal favourites and late-night nasi katok.',placeholder:'Sambal, budget, late night…',query:'nasi katok'}};
+          let vby27Mode='kopi';
+          const vby27Pip=document.getElementById('vby27Pip');
+          const openVby27Pip=(mode)=>{vby27Mode=mode;const cfg=vby27Modes[mode];document.getElementById('vby27PipTitle').textContent=cfg.title;document.getElementById('vby27PipDesc').textContent=cfg.desc;document.getElementById('vby27PipQuery').placeholder=cfg.placeholder;document.getElementById('vby27PipQuery').value='';vby27Pip?.classList.remove('hide');document.getElementById('vby27PipQuery')?.focus();};
+          document.getElementById('vby27KopiOpen')?.addEventListener('click',()=>openVby27Pip('kopi'));
+          document.getElementById('vby27KatokOpen')?.addEventListener('click',()=>openVby27Pip('katok'));
+          document.getElementById('vby27PipClose')?.addEventListener('click',()=>vby27Pip?.classList.add('hide'));
+          const runVby27Search=()=>{const cfg=vby27Modes[vby27Mode];const term=(document.getElementById('vby27PipQuery')?.value||'').trim()||cfg.query;openBruneiSearch(term,document.getElementById('vby27PipArea')?.value||'near me');};
+          document.getElementById('vby27PipSearch')?.addEventListener('click',runVby27Search);
+          document.getElementById('vby27PipQuery')?.addEventListener('keydown',e=>{if(e.key==='Enter')runVby27Search();});
+          document.addEventListener('keydown',e=>{if(e.key==='Escape')vby27Pip?.classList.add('hide');});
+
           document.getElementById('v2CafeTrail')?.addEventListener('click',()=>openBruneiSearch(document.getElementById('v2CafeQuery')?.value.trim()||'coffee cafe specialty coffee matcha brunch',document.getElementById('v2CafeArea')?.value||'near me'));
           document.getElementById('v2NasiKatok')?.addEventListener('click',()=>openBruneiSearch((document.getElementById('v2KatokQuery')?.value.trim()||'nasi katok')+' nasi katok',document.getElementById('v2KatokArea')?.value||'near me'));
           ['v2CafeQuery','v2KatokQuery'].forEach(id=>document.getElementById(id)?.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById(id==='v2CafeQuery'?'v2CafeTrail':'v2NasiKatok')?.click();}));
