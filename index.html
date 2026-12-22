@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=61">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=62">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -947,11 +947,11 @@
         </div>
 
         <section id="v2CommandHome" class="v2-command-home">
-          <button type="button" id="vby27HomeIcon" class="vby27-home-icon" aria-label="Open Visit Brunei 2027 local discovery" title="Brunei local discovery"><span>VBY</span><b>27</b></button>
+          <button type="button" id="vby27HomeIcon" class="vby27-home-icon" aria-label="Open Visit Brunei 2027 local discovery" title="Drag to move · Tap to discover"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="none" stroke="currentColor" stroke-opacity=".35"/><circle cx="32" cy="32" r="21" fill="none" stroke="currentColor" stroke-opacity=".42" stroke-dasharray="2 3"/><path d="M32 8l4.4 18.6L55 32l-18.6 4.4L32 55l-4.4-18.6L9 32l18.6-4.4z" fill="none" stroke="currentColor" stroke-width="1.3" opacity=".58"/><text x="32" y="29" text-anchor="middle" font-size="12" font-weight="950" letter-spacing="-1">VBY</text><text x="32" y="41" text-anchor="middle" font-size="9" font-weight="900" letter-spacing="1">27</text></svg></button>
           <section id="vby27Pip" class="vby27-pip hide" role="dialog" aria-modal="false" aria-label="Brunei local discovery search">
             <div class="vby27-pip-top"><div><span>VISIT BRUNEI 2027 · LOCAL FINDS</span><b id="vby27PipTitle">What are you craving?</b></div><button type="button" id="vby27PipClose" aria-label="Close local finder">×</button></div>
             <p id="vby27PipDesc">Choose a local trail, then search around Brunei.</p>
-            <div class="vby27-choice-grid"><button type="button" id="vby27KopiOpen" class="vby27-choice vby27-coffee"><span>☕</span><b>KOPI TRAIL</b><small>Cafés · Coffee · Matcha</small></button><button type="button" id="vby27KatokOpen" class="vby27-choice vby27-katok"><span>🍗</span><b>NASI KATOK HUNT</b><small>Sambal · Budget · Late night</small></button></div>
+            <div class="vby27-choice-grid"><button type="button" id="vby27KopiOpen" class="vby27-choice vby27-coffee"><span class="vby27-choice-mark">K<span>✳</span></span><b>KOPI TRAIL</b><small>CAFÉS / MATCHA / SLOW MORNINGS</small><i>EXPLORE ↗</i></button><button type="button" id="vby27KatokOpen" class="vby27-choice vby27-katok"><span class="vby27-choice-mark">NK<span>✳</span></span><b>NASI KATOK HUNT</b><small>SAMBAL / BUDGET / LATE NIGHTS</small><i>START HUNT ↗</i></button></div>
             <input id="vby27PipQuery" type="search" placeholder="Choose a trail above…" aria-label="Search local places">
             <div class="vby27-pip-controls"><select id="vby27PipArea" aria-label="Choose Brunei area"><option value="near me">Near my location</option><option>Bandar Seri Begawan</option><option>Gadong</option><option>Kiulap</option><option>Berakas</option><option>Jerudong</option><option>Tutong</option><option>Kuala Belait</option><option>Seria</option><option>Bangar</option></select><button type="button" id="vby27PipSearch">SEARCH ↗</button></div>
             <small id="vby27PipHint">Search results open in Maps. Venue details are supplied by map listings.</small>
@@ -6057,7 +6057,14 @@
           let vby27Mode='';
           const vby27Pip=document.getElementById('vby27Pip');
           const openVby27Pip=(mode)=>{vby27Mode=mode||'';const cfg=vby27Modes[mode];document.getElementById('vby27PipTitle').textContent=cfg?cfg.title:'Pick your Brunei trail';document.getElementById('vby27PipDesc').textContent=cfg?cfg.desc:'Two local trails. Endless little discoveries.';document.getElementById('vby27PipQuery').placeholder=cfg?cfg.placeholder:'Search cafés, dishes or cravings…';document.getElementById('vby27PipQuery').value='';document.getElementById('vby27KopiOpen')?.classList.toggle('is-active',mode==='kopi');document.getElementById('vby27KatokOpen')?.classList.toggle('is-active',mode==='katok');vby27Pip?.classList.remove('hide');};
-          document.getElementById('vby27HomeIcon')?.addEventListener('click',()=>openVby27Pip(''));
+          const vby27Beacon=document.getElementById('vby27HomeIcon');
+          let vby27Drag=null,vby27Moved=false;
+          try{const saved=JSON.parse(localStorage.getItem('vby27-beacon-position')||'null');if(saved&&Number.isFinite(saved.x)&&Number.isFinite(saved.y)){vby27Beacon.style.left=Math.max(8,Math.min(innerWidth-66,saved.x))+'px';vby27Beacon.style.top=Math.max(8,Math.min(innerHeight-66,saved.y))+'px';vby27Beacon.style.right='auto';vby27Beacon.style.bottom='auto';}}catch(_){}
+          vby27Beacon?.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button!==0)return;const r=vby27Beacon.getBoundingClientRect();vby27Drag={id:e.pointerId,dx:e.clientX-r.left,dy:e.clientY-r.top,startX:e.clientX,startY:e.clientY};vby27Moved=false;vby27Beacon.setPointerCapture?.(e.pointerId);});
+          vby27Beacon?.addEventListener('pointermove',e=>{if(!vby27Drag||e.pointerId!==vby27Drag.id)return;const dx=e.clientX-vby27Drag.startX,dy=e.clientY-vby27Drag.startY;if(Math.abs(dx)+Math.abs(dy)>7)vby27Moved=true;if(!vby27Moved)return;const x=Math.max(8,Math.min(innerWidth-vby27Beacon.offsetWidth-8,e.clientX-vby27Drag.dx)),y=Math.max(8,Math.min(innerHeight-vby27Beacon.offsetHeight-8,e.clientY-vby27Drag.dy));vby27Beacon.style.left=x+'px';vby27Beacon.style.top=y+'px';vby27Beacon.style.right='auto';vby27Beacon.style.bottom='auto';});
+          const endVby27Drag=()=>{if(vby27Moved){try{const r=vby27Beacon.getBoundingClientRect();localStorage.setItem('vby27-beacon-position',JSON.stringify({x:r.left,y:r.top}));}catch(_){}}vby27Drag=null;};
+          vby27Beacon?.addEventListener('pointerup',endVby27Drag);vby27Beacon?.addEventListener('pointercancel',endVby27Drag);
+          vby27Beacon?.addEventListener('click',e=>{if(vby27Moved){e.preventDefault();e.stopImmediatePropagation();vby27Moved=false;return;}openVby27Pip('');});
           document.getElementById('vby27KopiOpen')?.addEventListener('click',()=>openVby27Pip('kopi'));
           document.getElementById('vby27KatokOpen')?.addEventListener('click',()=>openVby27Pip('katok'));
           document.getElementById('vby27PipClose')?.addEventListener('click',()=>vby27Pip?.classList.add('hide'));
