@@ -952,3 +952,27 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 .v2-local-picks i{font-size:9px;font-style:normal;font-weight:900;color:#8debd2;margin-top:3px}
 #v2RailWallet,#v2RailIntel,#v2BottomWallet,#v2BottomTools{cursor:pointer;pointer-events:auto}
 @media(max-width:390px){.v2-local-picks{grid-template-columns:1fr}.v2-local-picks button{display:grid;grid-template-columns:40px 1fr;align-items:center;column-gap:9px}.v2-local-picks button .v2-local-emoji{grid-row:span 3}}
+
+/* V58 — signature Brunei side quests: visual cafe and nasi katok search experiences */
+.v2-brunei-discovery{margin-top:0!important;padding:16px!important;border:1px solid rgba(109,226,202,.25)!important;border-radius:20px!important;background:radial-gradient(ellipse at 12% 0%,rgba(53,200,165,.18),transparent 48%),linear-gradient(145deg,#0d3440,#071b2c 78%)!important}
+.v2-brunei-head{margin-bottom:14px!important;gap:5px!important}
+.v2-brunei-head>span{color:#a5f1d7!important;font-size:9px!important;letter-spacing:.18em!important}
+.v2-brunei-head strong{font-size:21px!important;letter-spacing:-.04em!important;color:#f2fbf8!important}
+.v2-brunei-head small{font-size:11px!important;color:#a9c5c9!important}
+.v2-local-picks{display:grid!important;grid-template-columns:1fr!important;gap:12px!important}
+.v2-local-feature{overflow:hidden!important;border:1px solid rgba(132,224,205,.22)!important;border-radius:16px!important;background:#0a2435!important}
+.v2-local-art{height:88px!important;display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;font-size:43px!important;background:radial-gradient(circle at 50% 35%,rgba(124,232,195,.28),transparent 34%),linear-gradient(115deg,#164c50,#102c43 58%,#193c46)!important}
+.v2-local-art span{position:absolute!important;left:12px!important;bottom:10px!important;color:#b7e9da!important;font-size:8px!important;font-weight:900!important;letter-spacing:.2em!important}
+.v2-kopi-feature .v2-local-art{background:radial-gradient(circle at 50% 40%,rgba(233,187,127,.28),transparent 32%),linear-gradient(115deg,#3e3029,#153e46 70%,#12323f)!important}
+.v2-katok-feature .v2-local-art{background:radial-gradient(circle at 50% 40%,rgba(255,171,88,.24),transparent 34%),linear-gradient(115deg,#4b3024,#183d43 72%,#102c3b)!important}
+.v2-local-info{display:flex!important;flex-direction:column!important;gap:4px!important;padding:12px 13px 8px!important}
+.v2-local-info b{font-size:9px!important;letter-spacing:.18em!important;color:#92ead2!important}
+.v2-local-info strong{font-size:17px!important;letter-spacing:-.03em!important;color:#f3faf7!important}
+.v2-local-info small{font-size:10px!important;color:#a4bdc4!important}
+.v2-local-search{display:grid!important;grid-template-columns:minmax(0,1fr) 116px!important;gap:7px!important;padding:4px 12px 12px!important}
+.v2-local-search input,.v2-local-search select{min-width:0!important;width:100%!important;border:1px solid rgba(139,211,202,.2)!important;border-radius:9px!important;background:#061a29!important;color:#e8f6f2!important;padding:10px 9px!important;font-size:10px!important}
+.v2-local-search input{grid-column:1/-1!important}
+.v2-local-search button{grid-column:1/-1!important;border:0!important;border-radius:10px!important;background:linear-gradient(100deg,#c5f47c,#61e0bd)!important;color:#092b32!important;padding:11px!important;font-size:9px!important;font-weight:1000!important;letter-spacing:.07em!important}
+.v2-local-note{padding:11px 2px 2px!important;font-size:9px!important;line-height:1.4!important;color:#91adb5!important}
+.v2-discover-utilities{margin-top:15px!important}
+@media(min-width:600px){.v2-local-picks{grid-template-columns:1fr 1fr!important}.v2-local-search{grid-template-columns:minmax(0,1fr) 112px!important}.v2-local-search input{grid-column:1/-1!important}}
