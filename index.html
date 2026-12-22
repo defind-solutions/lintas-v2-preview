@@ -1825,7 +1825,7 @@
                 </div>
             </div>
 
-            <button id="benefitsGoogleBtn" type="button" class="w-full btn-primary font-bold py-3 rounded-xl text-sm">Sign in with Google</button>
+            <button id="benefitsGoogleBtn" type="button" class="w-full btn-primary font-bold py-3 rounded-xl text-sm">Sign In / Register</button>
         </div>
     </div>
 
@@ -1880,7 +1880,7 @@
             </div>
             <div style="color: #cbd5e1;" class="overflow-y-auto text-xs space-y-3 pr-1 leading-relaxed">
                 <p><strong>1. Independence, User Responsibility &amp; Third-Party Providers:</strong> Lintas is an independent personal travel organizer not affiliated with any government, border authority, or third-party data provider. All uploaded QR passes and files remain under the user's sole control and responsibility, not Lintas. Live traffic maps, flight statuses, currency rates, weather forecasts, Halal eatery maps, and translations are supplied by external providers (Google Maps, Waze, Flightradar24, FlightAware, ExchangeRate-API, Open-Meteo, Aladhan, and MyMemory); Lintas makes no guarantees regarding accuracy and assumes no liability for inaccurate third-party information.</p>
-                <p><strong>2. Storage, Session Grace &amp; Retention (PDPO Compliance):</strong> Guest Mode stores passes strictly on your local device. Google Sign-In encrypts and syncs compressed QR passes to your private Firebase account with offline availability. Active sessions remain unlocked for 15 minutes across app closes unless Face ID / Fingerprint protection is enabled (which verifies biometrics on every cold open and after timeout). Tapping Sign Out immediately clears your session and removes biometric access. Trips and passes auto-delete 30 days after your trip end date.</p>
+                <p><strong>2. Storage, Session Grace &amp; Retention (PDPO Compliance):</strong> Guest Mode stores passes strictly on your local device. Cloud Sync Account encrypts and syncs compressed QR passes to your private Firebase account with offline availability. Active sessions remain unlocked for 15 minutes across app closes unless Face ID / Fingerprint protection is enabled (which verifies biometrics on every cold open and after timeout). Tapping Sign Out immediately clears your session and removes biometric access. Trips and passes auto-delete 30 days after your trip end date.</p>
                 <p><strong>3. Location Privacy:</strong> Lintas never stores or tracks your location history. Login-screen weather and Solat prayer times look up approximate city location via Open-Meteo and Aladhan APIs without saving coordinates.</p>
                 <p><strong>4. Prohibited Documents &amp; Automated Filter:</strong> Users must not upload passports, national identity cards (IC), or bank cards. Lintas runs a multi-layer on-device check before upload and blocks Bruneian or foreign passports and IDs.</p>
                 <p><strong>5. Immediate Deletion:</strong> You can permanently delete all stored trips, passes, and your account at any time via <em>Account &amp; Privacy → Delete Account &amp; Wipe All Data</em>.</p>
@@ -4861,7 +4861,7 @@
                     await updateBiometricUI();
                     await showNotice(
                         "Passkey Reset",
-                        "No saved passkey was found on this device. Please sign in once with Google (or Guest) to re-register Face ID / Fingerprint.",
+                        "No saved passkey was found on this device. Please sign in once with Sign In / Register (or Guest) to re-register Face ID / Fingerprint.",
                         "Lintas • Biometrics"
                     );
                 } else {
@@ -4982,7 +4982,7 @@
                 await showNotice("Account Linked", "Your trips are now synced across your devices.", "Lintas • Sync Active");
             } catch (error) {
                 if (error.code === 'auth/credential-already-in-use') {
-                    await showNotice("Account Already Exists", "That Google account already has a Lintas profile. Sign out of Guest mode first, then sign in with Google.");
+                    await showNotice("Account Already Exists", "That cloud account already has a Lintas profile. Sign out of Guest mode first, then sign in with Google.");
                 } else if (error.code !== 'auth/popup-closed-by-user') {
                     await showNotice("Unable to Link Account", error.message);
                 }
