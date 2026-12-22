@@ -171,7 +171,7 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{color-scheme:dark}
  #dashboardScreen>.glass .app-shell{max-width:none!important;margin:0 2.2vw!important}
  #v2CommandHome{padding:38px 2.2vw 130px!important}
  .v2-command-top,.v2-command-feature,.v2-route-ribbon,.v2-traffic-pulse,.v2-intelligence-strip,.v2-command-rail,.v2-workspace,.v2-journey,#v2TripsAnchor,#emptyTripsState,#tripsContainer,#dashboardScreen footer{max-width: min(48vw,690px)!important;margin-left:0!important}
- #vby27Pip.hide{display:block!important;position:fixed!important;z-index:55!important;right:1.8vw!important;top:50%!important;transform:translateY(-50%)!important;width:min(48vw,650px)!important;max-height:calc(100svh - 44px)!important;overflow-y:auto!important}
+ #vby27Pip:not(.hide){display:block!important;position:fixed!important;z-index:55!important;right:1.8vw!important;top:50%!important;transform:translateY(-50%)!important;width:min(48vw,650px)!important;max-height:calc(100svh - 44px)!important;overflow-y:auto!important}
  #vby27Pip .vby27-pip-top{min-height:230px!important}
  #vby27Pip .vby27-choice{min-height:195px!important}
  #vby27HomeIcon{position:fixed!important;right:calc(50vw - 16px)!important;bottom:34px!important;z-index:56!important}
