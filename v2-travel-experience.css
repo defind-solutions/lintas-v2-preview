@@ -1088,3 +1088,17 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 .vby27-pip>small{display:block;margin:9px 19px 13px;font-size:8px;color:#87b5b2}
 @keyframes vby27-console-in{from{opacity:0;transform:translate(-50%,14px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(max-width:360px){.vby27-home-icon{width:58px;height:58px}.vby27-pip{width:calc(100vw - 18px)}.vby27-choice{min-height:122px}.vby27-choice-grid{gap:7px;margin-left:12px;margin-right:12px}}
+
+/* V63 — live nearby discoveries inside the Visit Brunei finder */
+.vby27-nearby-results{margin:11px 18px 0;max-height:210px;overflow:auto;border-top:1px solid rgba(145,224,209,.18);scrollbar-width:thin}
+.vby27-nearby-status{padding:12px 2px;color:#a9ceca;font-size:10px;line-height:1.5}
+.vby27-results-head{display:flex;justify-content:space-between;align-items:center;padding:10px 1px 7px;color:#a8e9d6;font-size:8px;letter-spacing:.12em}
+.vby27-results-head span{color:#89aaa9;letter-spacing:0;font-weight:500}
+.vby27-place{display:flex;align-items:center;gap:9px;padding:9px 7px;border-top:1px solid rgba(145,224,209,.12);text-decoration:none;color:#e7f6f1;min-width:0}
+.vby27-place:active{background:rgba(106,222,190,.1)}
+.vby27-place-mark{flex:0 0 29px;width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:linear-gradient(145deg,rgba(184,245,142,.2),rgba(39,183,164,.2));border:1px solid rgba(151,238,208,.3);color:#c9f28b;font-size:9px;font-weight:900}
+.vby27-place-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.vby27-place-copy b{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vby27-place-copy small{font-size:8px;color:#91b8b5;text-transform:capitalize}
+.vby27-place strong{font-size:9px;color:#b9ed9b;white-space:nowrap}
+.vby27-pip>small{margin-top:8px}
