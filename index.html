@@ -5910,55 +5910,52 @@
         document.getElementById('ackPrivacyBtn').onclick = () => modals.privacy.classList.add('hide');
 
 
-        // LINTAS V2 navigation and workspace actions — reuses audited existing feature handlers.
+        // LINTAS V2 dedicated workspaces. Core journey and travel feature handlers remain unchanged.
         (() => {
-          const panels = ['v2DiscoverPanel','v2KitPanel','v2InsightsPanel'];
-          const hidePanels = () => panels.forEach(id => document.getElementById(id)?.classList.add('hide'));
-          const go = (target) => {
+          const dashboard=document.getElementById('dashboardScreen');
+          const panels=['v2DiscoverPanel','v2KitPanel','v2InsightsPanel'];
+          const hidePanels=()=>panels.forEach(id=>{const el=document.getElementById(id);el?.classList.add('hide');el?.classList.remove('v2-page-open');});
+          const go=(target)=>{
             hidePanels();
-            if (target === 'wallet') target = 'kit';
-            if (target === 'intelligence') target = 'insights';
-            document.querySelectorAll('[data-v2-nav]').forEach(b => b.classList.toggle('active', (b.dataset.v2Nav === target) || (target === 'kit' && b.dataset.v2Nav === 'wallet') || (target === 'insights' && b.dataset.v2Nav === 'intelligence')));
-            if (target === 'journeys') {
-              document.getElementById('v2TripsAnchor')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } else if (target === 'discover') {
-              document.getElementById('v2DiscoverPanel')?.classList.remove('hide');
-              document.getElementById('v2DiscoverPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } else if (target === 'kit') {
-              document.getElementById('v2KitPanel')?.classList.remove('hide');
-              document.getElementById('v2KitPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } else if (target === 'insights') {
-              document.getElementById('v2InsightsPanel')?.classList.remove('hide');
-              document.getElementById('v2InsightsPanel')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } else if (target === 'today') {
-              document.getElementById('v2CommandHome')?.scrollIntoView({behavior:'smooth',block:'start'});
-            } else if (target === 'profile') {
-              modals.settings.classList.remove('hide');
-            }
+            dashboard?.classList.remove('v2-show-journeys');
+            if(target==='wallet') target='kit';
+            if(target==='intelligence') target='insights';
+            document.querySelectorAll('[data-v2-nav]').forEach(b=>b.classList.toggle('active',
+              (b.dataset.v2Nav===target)||(target==='kit'&&b.dataset.v2Nav==='wallet')||(target==='insights'&&b.dataset.v2Nav==='intelligence')));
+            if(target==='journeys'){
+              dashboard?.classList.add('v2-show-journeys');
+              const scroller=dashboard?.querySelector(':scope > .flex-1.overflow-y-auto');
+              if(scroller) scroller.scrollTop=0;
+            }else if(target==='discover'||target==='kit'||target==='insights'){
+              const id=target==='discover'?'v2DiscoverPanel':target==='kit'?'v2KitPanel':'v2InsightsPanel';
+              const panel=document.getElementById(id);
+              panel?.classList.remove('hide');
+              panel?.classList.add('v2-page-open');
+              panel?.scrollTo({top:0,behavior:'instant'});
+            }else if(target==='today'){
+              const scroller=dashboard?.querySelector(':scope > .flex-1.overflow-y-auto');
+              if(scroller) scroller.scrollTop=0;
+            }else if(target==='profile') modals.settings.classList.remove('hide');
           };
-          document.querySelectorAll('[data-v2-nav]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Nav)));
-          document.querySelectorAll('[data-v2-panel]').forEach(b => b.addEventListener('click', () => go(b.dataset.v2Panel)));
-          document.querySelectorAll('[data-v2-close]').forEach(b => b.addEventListener('click', () => {hidePanels(); document.getElementById('v2CommandHome')?.scrollIntoView({behavior:'smooth'});}));
-          document.getElementById('v2TrafficLiveBtn')?.addEventListener('click', () => { if (currentPipGuide) openTrafficPip('google'); else document.querySelector('[data-v2-panel="journeys"]')?.click(); });
-          document.getElementById('v2StartJourney')?.addEventListener('click', () => document.getElementById('addTripBtn')?.click());
-          document.getElementById('v2HalalAction')?.addEventListener('click', () => { if (typeof openInAppHalalMap === 'function') openInAppHalalMap(); else document.getElementById('searchCustomHalalMapBtn')?.click(); });
-          document.getElementById('v2WeatherAction')?.addEventListener('click', () => { const el=document.getElementById('tripGuideTab'); if(el) el.click(); else go('journeys'); });
-          document.getElementById('v2CurrencyAction')?.addEventListener('click', () => { const el=document.getElementById('tripDetailScreen'); if(el && !el.classList.contains('hide')) document.getElementById('tripGuideTab')?.click(); else go('journeys'); });
-          document.getElementById('v2PassAction')?.addEventListener('click', () => go('journeys'));
-          document.getElementById('v2TranslateAction')?.addEventListener('click', () => { const el=document.getElementById('liveTranslateBtn'); if(el) {go('journeys'); el.scrollIntoView({behavior:'smooth',block:'center'});} else go('journeys'); });
-          document.getElementById('v2ScanAction')?.addEventListener('click', () => { go('journeys'); document.getElementById('addTripBtn')?.click(); });
-          ['v2FlightAction','v2TrafficAction','v2ExpenseAction','v2PrepAction'].forEach((id) => document.getElementById(id)?.addEventListener('click', () => go('journeys')));
-
-          // Lintas compact orbital command PIP. Delegates to existing navigation handlers.
-          const ltTrigger=document.getElementById('ltOrbitTrigger');
-          const ltPanel=document.getElementById('ltOrbitPanel');
+          document.querySelectorAll('[data-v2-nav]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v2Nav)));
+          document.querySelectorAll('[data-v2-panel]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v2Panel)));
+          document.querySelectorAll('[data-v2-close]').forEach(b=>b.addEventListener('click',()=>go('today')));
+          document.getElementById('v2TrafficLiveBtn')?.addEventListener('click',()=>{if(currentPipGuide)openTrafficPip('google');else go('journeys');});
+          document.getElementById('v2StartJourney')?.addEventListener('click',()=>document.getElementById('addTripBtn')?.click());
+          document.getElementById('v2HalalAction')?.addEventListener('click',()=>{if(typeof openInAppHalalMap==='function')openInAppHalalMap();else document.getElementById('searchCustomHalalMapBtn')?.click();});
+          document.getElementById('v2WeatherAction')?.addEventListener('click',()=>{go('journeys');const el=document.getElementById('tripGuideTab');el?.click();});
+          document.getElementById('v2CurrencyAction')?.addEventListener('click',()=>{go('journeys');const el=document.getElementById('tripGuideTab');el?.click();});
+          document.getElementById('v2PassAction')?.addEventListener('click',()=>go('journeys'));
+          document.getElementById('v2TranslateAction')?.addEventListener('click',()=>{go('journeys');document.getElementById('liveTranslateBtn')?.scrollIntoView({behavior:'smooth',block:'center'});});
+          document.getElementById('v2ScanAction')?.addEventListener('click',()=>{go('journeys');document.getElementById('addTripBtn')?.click();});
+          ['v2FlightAction','v2TrafficAction','v2ExpenseAction','v2PrepAction'].forEach(id=>document.getElementById(id)?.addEventListener('click',()=>go('journeys')));
+          const ltTrigger=document.getElementById('ltOrbitTrigger'),ltPanel=document.getElementById('ltOrbitPanel');
           const ltClose=()=>{ltPanel?.classList.remove('is-open');ltPanel?.setAttribute('aria-hidden','true');ltTrigger?.setAttribute('aria-expanded','false');};
-          ltTrigger?.addEventListener('click',()=>{const open=ltPanel?.classList.toggle('is-open');ltPanel?.setAttribute('aria-hidden',String(!open));ltTrigger.setAttribute('aria-expanded',String(!!open));});
+          ltTrigger?.addEventListener('click',()=>{const open=ltPanel?.classList.toggle('is-open');ltPanel?.setAttribute('aria-hidden',String(!open));ltTrigger?.setAttribute('aria-expanded',String(!!open));});
           document.getElementById('ltPipClose')?.addEventListener('click',ltClose);
-          document.querySelectorAll('[data-lt-action]').forEach(btn=>btn.addEventListener('click',()=>{const target=btn.dataset.ltAction;document.querySelector('[data-v2-panel="'+target+'"]')?.click();ltClose();}));
+          document.querySelectorAll('[data-lt-action]').forEach(btn=>btn.addEventListener('click',()=>{go(btn.dataset.ltAction);ltClose();}));
           document.getElementById('ltPipTraffic')?.addEventListener('click',()=>{document.getElementById('v2TrafficLiveBtn')?.click();ltClose();});
           document.addEventListener('click',e=>{if(!e.target.closest('#ltOrbitLauncher'))ltClose();});
-
         })();
         document.getElementById('openSettingsBtn').onclick = () => modals.settings.classList.remove('hide');
         document.getElementById('closeSettingsBtn').onclick = () => modals.settings.classList.add('hide');
