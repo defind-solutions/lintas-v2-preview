@@ -684,3 +684,10 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
    padding:10px 2px 18px!important;margin:0!important
  }
 }
+
+
+/* V51 — top-level screen exclusivity, including against layout utility overrides */
+#loginScreen[aria-hidden="true"],
+#dashboardScreen[aria-hidden="true"],
+#tripDetailScreen[aria-hidden="true"],
+#imageViewer[aria-hidden="true"]{display:none!important}
