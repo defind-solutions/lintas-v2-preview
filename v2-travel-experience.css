@@ -527,3 +527,53 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
  .v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .text-base{font-size:12px!important}
  .v2-journeys-page-body #adBannerSlot .perk-content-layer{padding:7px 9px!important}
 }
+
+
+/* V48 — clean Journeys workspace: remove floating command overlay and card clutter */
+#v2JourneysPanel:not(.hide)~#ltOrbitLauncher,
+body:has(#v2JourneysPanel:not(.hide)) #ltOrbitLauncher{display:none!important}
+body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
+.v2-journeys-page{background:transparent!important}
+.v2-journeys-page-head{margin-bottom:12px!important}
+.v2-journeys-page-head h2{color:#dff7f1!important;font-size:22px!important;letter-spacing:-.04em!important}
+.v2-journeys-page-head p{font-size:11px!important;color:#91aeb2!important}
+.v2-journeys-page-head button{font-size:11px!important;padding:10px 13px!important;min-height:38px!important}
+.v2-journeys-page-body #v2JourneyOverview{display:none!important}
+.v2-journeys-page-body .grid:has(>#spotlightSection,>#adBannerOuter){margin:0 0 12px!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero{
+  background:transparent!important;border:0!important;border-top:1px solid rgba(150,205,202,.2)!important;
+  border-bottom:1px solid rgba(150,205,202,.2)!important;border-radius:0!important;
+  box-shadow:none!important;padding:10px 2px!important
+}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero>div:first-child>div:first-child{margin-bottom:5px!important}
+.v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero .rounded-2xl{
+  background:rgba(255,255,255,.035)!important;border-color:rgba(150,205,202,.12)!important
+}
+.v2-journeys-page-body #adBannerSlot .partner-float-card{
+  background:transparent!important;border:0!important;border-top:1px solid rgba(150,205,202,.14)!important;
+  border-radius:0!important
+}
+.v2-journeys-page-body #adBannerSlot .perk-content-layer{padding:7px 2px!important}
+.v2-journeys-page-body #v2TripsAnchor{margin:12px 0 8px!important}
+.v2-journeys-page-body #v2TripsAnchor h2{font-size:18px!important;font-weight:750!important}
+.v2-journeys-page-body #tripsContainer{display:flex!important;flex-direction:column!important;gap:0!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-wrap{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  border-bottom:1px solid rgba(150,205,202,.16)!important;animation:none!important
+}
+.v2-journeys-page-body #tripsContainer .trip-swipe-bg{display:none!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg{
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;padding:12px 3px!important;min-height:0!important;
+}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg:hover{border-color:transparent!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg h3{font-size:14px!important;color:#e8f5f2!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg p{font-size:10px!important;color:#9ab3b7!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg [class*="bg-"]{box-shadow:none!important}
+.v2-journeys-page-body #tripsContainer .trip-swipe-fg [style*="background-image"]{background-image:none!important}
+.v2-journeys-page-body #emptyTripsState{background:transparent!important;border:1px dashed rgba(150,205,202,.2)!important;box-shadow:none!important;border-radius:14px!important}
+@media(max-width:520px){
+ .v2-journeys-page-head{padding:0 2px!important}
+ .v2-journeys-page-body #spotlightCardSlot .boarding-pass-hero{grid-template-columns:minmax(0,1fr) auto!important}
+ .v2-journeys-page-body #tripsContainer .trip-swipe-fg{padding:11px 2px!important}
+}
