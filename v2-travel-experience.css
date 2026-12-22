@@ -691,3 +691,81 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 #dashboardScreen[aria-hidden="true"],
 #tripDetailScreen[aria-hidden="true"],
 #imageViewer[aria-hidden="true"]{display:none!important}
+
+
+/* V52 — futuristic command-deck identity for the Home hero */
+#v2CommandHome .v2-command-top{
+ position:relative!important;isolation:isolate!important;overflow:hidden!important;
+ min-height:268px!important;padding:18px 4px 20px!important;margin:0 0 18px!important;
+ border-bottom:1px solid rgba(111,218,209,.18)!important;
+ background:
+  radial-gradient(ellipse at 82% 42%,rgba(19,183,169,.15),transparent 39%),
+  linear-gradient(135deg,rgba(7,27,43,.2),rgba(8,42,53,.06))!important;
+}
+#v2CommandHome .v2-command-top:before{
+ content:"";position:absolute!important;z-index:-1!important;right:-36px!important;top:-52px!important;
+ width:270px!important;height:270px!important;border-radius:50%!important;
+ background:
+  radial-gradient(circle,transparent 34%,rgba(98,226,208,.34) 34.3%,transparent 34.8%),
+  radial-gradient(circle,transparent 48%,rgba(98,226,208,.18) 48.3%,transparent 48.8%),
+  radial-gradient(circle,transparent 63%,rgba(98,226,208,.12) 63.3%,transparent 63.8%),
+  repeating-conic-gradient(from 0deg,rgba(119,230,219,.16) 0deg 1deg,transparent 1deg 15deg);
+ mask-image:radial-gradient(circle,#000 42%,transparent 72%);
+ animation:lt-command-orbit 48s linear infinite!important;
+}
+#v2CommandHome .v2-command-top:after{
+ content:"✦  01 / GLOBAL NETWORK     •     LIVE ROUTE INTELLIGENCE";
+ position:absolute!important;right:2px!important;bottom:9px!important;
+ color:rgba(139,218,211,.62)!important;font:600 7px/1.2 ui-monospace,monospace!important;
+ letter-spacing:.13em!important;white-space:nowrap!important;
+}
+#v2CommandHome .v2-command-top>div:first-child{position:relative!important;z-index:2!important;max-width:100%!important}
+#v2CommandHome .v2-kicker{font-size:9px!important;letter-spacing:.22em!important;color:#8ce5dc!important}
+#v2CommandHome .v2-greeting{
+ position:relative!important;margin:13px 0 11px!important;
+ font-size:clamp(39px,10vw,52px)!important;line-height:.94!important;
+ letter-spacing:-.085em!important;max-width:350px!important;
+ text-shadow:0 8px 30px rgba(0,0,0,.28)!important
+}
+#v2CommandHome .v2-greeting em{
+ background:linear-gradient(100deg,#73e8d5 0%,#b6f1d3 48%,#f1d99c 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ -webkit-text-fill-color:transparent!important
+}
+#v2CommandHome .v2-intro{
+ display:block!important;max-width:275px!important;margin:0!important;
+ font-size:11px!important;line-height:1.55!important;color:#a8c4ca!important
+}
+#v2CommandHome .v35-travel-tags{
+ display:flex!important;position:relative!important;z-index:2!important;
+ margin-top:15px!important;gap:6px!important
+}
+#v2CommandHome .v35-travel-tags span{
+ padding:6px 8px!important;font-size:7px!important;letter-spacing:.12em!important;
+ background:rgba(5,29,42,.72)!important;border-color:rgba(115,225,213,.28)!important;
+ box-shadow:inset 0 0 12px rgba(73,200,188,.06)!important
+}
+#v2CommandHome .v2-live-pill{
+ position:relative!important;z-index:2!important;display:inline-flex!important;
+ align-items:center!important;gap:7px!important;margin-top:15px!important;
+ padding:7px 11px!important;font-size:7px!important;letter-spacing:.12em!important;
+ background:rgba(9,52,57,.72)!important;border-color:rgba(116,232,193,.32)!important;
+ box-shadow:0 0 24px rgba(59,218,184,.09),inset 0 0 12px rgba(59,218,184,.07)!important
+}
+#v2CommandHome .v2-live-pill>span{
+ width:6px!important;height:6px!important;border-radius:50%!important;
+ animation:lt-status-pulse 2s ease-in-out infinite!important
+}
+@keyframes lt-command-orbit{to{transform:rotate(360deg)}}
+@keyframes lt-status-pulse{0%,100%{opacity:1;box-shadow:0 0 5px #8ce9b6}50%{opacity:.48;box-shadow:0 0 15px #8ce9b6}}
+@media(max-width:520px){
+ #v2CommandHome .v2-command-top{min-height:260px!important;padding-top:16px!important}
+ #v2CommandHome .v2-command-top:before{right:-82px!important;top:-24px!important;width:230px!important;height:230px!important}
+ #v2CommandHome .v2-greeting{font-size:clamp(38px,10vw,47px)!important}
+ #v2CommandHome .v2-intro{max-width:245px!important}
+ #v2CommandHome .v35-travel-tags span{font-size:6px!important;padding:5px 7px!important}
+ #v2CommandHome .v2-command-top:after{font-size:6px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #v2CommandHome .v2-command-top:before,#v2CommandHome .v2-live-pill>span{animation:none!important}
+}
