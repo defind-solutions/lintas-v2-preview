@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=36">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -978,10 +978,10 @@
           <section class="v2-traffic-pulse" aria-label="Route traffic"><div class="v2-traffic-copy"><span class="v2-kicker"><i></i> ROUTE WATCH</span><strong id="v2TrafficHeadline">Traffic map ready</strong><small id="v2TrafficDetail">Open the map for current traffic conditions.</small></div><button id="v2TrafficLiveBtn" type="button">VIEW MAP ↗</button></section>
           <div class="v2-intelligence-strip"><div><span class="v2-kicker">TRAVEL INTELLIGENCE</span><strong>Ready when you are.</strong></div><div class="v2-intel-status"><span class="v2-pulse"></span> Your travel tools are online</div></div>
           <div class="v2-command-rail" aria-label="Travel tools">
-            <button type="button" data-v2-panel="journeys"><span>01</span><b>Journeys</b><i>↗</i></button>
-            <button type="button" data-v2-panel="discover"><span>02</span><b>Discover</b><i>↗</i></button>
-            <button type="button" data-v2-panel="kit"><span>03</span><b>Travel wallet</b><i>↗</i></button>
-            <button type="button" data-v2-panel="insights"><span>04</span><b>Intelligence</b><i>↗</i></button>
+            <button type="button" id="v2RailJourneys" data-v2-panel="journeys" aria-label="Open saved journeys"><span>01</span><b>Journeys</b><small>Saved trips, passes and plans</small><i>↗</i></button>
+            <button type="button" id="v2RailDiscover" data-v2-panel="discover" aria-label="Open discover tools"><span>02</span><b>Discover</b><small>Places, halal food and local guide</small><i>↗</i></button>
+            <button type="button" id="v2RailWallet" data-v2-panel="kit" aria-label="Open travel wallet"><span>03</span><b>Travel wallet</b><small>Passes, documents and translator</small><i>↗</i></button>
+            <button type="button" id="v2RailIntel" data-v2-panel="insights" aria-label="Open travel intelligence"><span>04</span><b>Intelligence</b><small>Flight, traffic, expenses and readiness</small><i>↗</i></button>
           </div>
           <section id="v2DiscoverPanel" class="v2-workspace hide">
             <div class="v2-workspace-head"><div><span class="v2-kicker">DISCOVER</span><h2>Find your way.</h2><p>Useful places and travel services, without the clutter.</p></div><button type="button" data-v2-close>Close ×</button></div>
