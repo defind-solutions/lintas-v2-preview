@@ -1,5 +1,5 @@
 // Lintas PWA Service Worker v3.0
-const CACHE_NAME = 'lintas-cache-v38';
+const CACHE_NAME = 'lintas-cache-v39';
 const APP_SHELL = [
   './',
   './index.html',
