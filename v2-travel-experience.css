@@ -1125,3 +1125,39 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 #loginScreen footer{position:relative;z-index:2;width:100%;padding-top:10px}
 @media(max-height:760px){#loginScreen{padding-left:20px;padding-right:20px}#loginScreen .flex-1.flex.flex-col.items-center.justify-center{margin:10px auto 6px}#loginScreen .app-icon{width:58px;height:58px;padding:10px;margin-bottom:8px}#loginScreen .brand-wordmark{font-size:42px}#loginScreen .glass-auth-card{padding:12px;gap:8px}#loginScreen .tactile-btn.w-full,#loginScreen .btn-guest{min-height:48px;padding-top:10px;padding-bottom:10px}.lintas-login-feature-rail{margin-bottom:10px}}
 @media(max-width:370px){.lintas-login-feature-rail{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* LINTAS sign-in refresh — grounded Brunei photography, not synthetic UI */
+#loginScreen{overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#06151c 0%,#062b2b 58%,#03171d 100%)}
+#loginScreen .v2-login-atmosphere{opacity:.18}
+#loginScreen .v2-login-globe{opacity:.12}
+#loginScreen .login-brunei-scene{
+  position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  width:min(100%,520px);min-height:clamp(142px,25vh,205px);margin:16px auto 18px;padding:18px;
+  overflow:hidden;border:1px solid rgba(160,226,213,.24);border-radius:22px;text-align:left;
+  background-image:linear-gradient(0deg,rgba(2,27,29,.92) 0%,rgba(2,27,29,.2) 65%,rgba(2,27,29,.02) 100%),url("https://commons.wikimedia.org/wiki/Special:FilePath/Sultan_Omar_Ali_Saifuddin_Mosque_(18640417629).jpg?width=1400");
+  background-size:cover;background-position:center 48%;box-shadow:0 14px 36px rgba(0,0,0,.2)
+}
+#loginScreen .login-brunei-scene span{font-size:9px;letter-spacing:.19em;font-weight:800;color:#b7eadf}
+#loginScreen .login-brunei-scene strong{font-size:clamp(17px,4.5vw,22px);font-weight:800;letter-spacing:-.035em;color:#fff;margin-top:5px}
+#loginScreen .app-icon{width:58px;height:58px;margin:0 12px 0 0;border-radius:18px;padding:11px;display:inline-flex;vertical-align:middle}
+#loginScreen .brand-wordmark{display:inline-block;vertical-align:middle;font-size:clamp(34px,9vw,44px);margin:0!important}
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center{align-items:stretch;text-align:left;max-width:520px;margin:8px auto 8px;justify-content:flex-start}
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center > .app-icon,
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center > .brand-wordmark{align-self:flex-start}
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center > p,
+#loginScreen .lintas-login-feature-rail{ text-align:left;align-self:stretch}
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center > p:first-of-type{font-size:clamp(31px,8vw,42px)!important;line-height:1.02;letter-spacing:-.06em;font-weight:800;color:#fff!important;margin-top:12px}
+#loginScreen .flex-1.flex.flex-col.items-center.justify-center > p:nth-of-type(2){font-size:14px!important;line-height:1.5;color:#c4d7d5!important;max-width:440px}
+#loginScreen .lintas-login-feature-rail{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 16px}
+#loginScreen .lintas-login-feature-rail span{border:1px solid rgba(117,220,203,.25);background:rgba(8,65,63,.34);border-radius:999px;padding:7px 10px;font-size:10px;letter-spacing:.02em}
+#loginScreen .glass-auth-card{align-self:stretch;max-width:none;background:rgba(3,25,35,.48);border:1px solid rgba(114,224,207,.2);border-radius:22px;padding:15px;box-shadow:none;backdrop-filter:blur(14px)}
+#loginScreen #googleSignInBtn{min-height:58px;border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.16)!important;font-size:15px}
+#loginScreen .btn-guest{min-height:54px;border-radius:16px;background:rgba(4,35,39,.48);border:1px solid rgba(167,225,216,.46);color:#edf9f6}
+#loginScreen #openBenefitsBtn,#loginScreen #openPrivacyBtnLogin{background:transparent;border:0;color:#a9c5c1;text-decoration:underline;text-underline-offset:4px;padding:7px 10px}
+@media(max-width:520px){
+ #loginScreen{padding:16px 18px!important}
+ #loginScreen .login-brunei-scene{min-height:clamp(135px,21vh,180px);margin:12px auto 14px}
+ #loginScreen .flex-1.flex.flex-col.items-center.justify-center{margin:8px auto}
+ #loginScreen .glass-auth-card{padding:12px}
+}
