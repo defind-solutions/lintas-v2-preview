@@ -769,3 +769,32 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 @media(prefers-reduced-motion:reduce){
  #v2CommandHome .v2-command-top:before,#v2CommandHome .v2-live-pill>span{animation:none!important}
 }
+
+
+/* V53 — simplify trip detail and make pass management easier */
+#tripDetailScreen{background:#071725!important;color:#e7f4f2!important}
+#tripDetailScreen>.glass{background:rgba(6,22,35,.96)!important;border-bottom:1px solid rgba(135,190,194,.16)!important;backdrop-filter:blur(18px)!important}
+#tripDetailScreen #tripDetailTitle{font-size:16px!important;color:#f0f8f6!important}
+#tripDetailScreen #tripDetailMeta{font-size:10px!important;color:#9cb8bf!important}
+#tripDetailScreen #deleteTripBtn{font-size:10px!important;padding:7px 10px!important;border-radius:10px!important;background:rgba(229,91,105,.08)!important}
+#tripDetailScreen>.app-shell.shrink-0{padding:7px 14px!important;background:rgba(6,22,35,.9)!important;border-bottom:1px solid rgba(135,190,194,.14)!important}
+#tripDetailScreen #tabPassesBtn,#tripDetailScreen #tabGuideBtn{min-height:38px!important;padding:8px 12px!important;border-radius:11px!important;font-size:11px!important}
+#tripDetailScreen #tripDetailScrollArea{padding:14px 14px 80px!important;background:#071725!important}
+#tripDetailScreen #addDocTopBtn{max-width:none!important;width:auto!important;min-height:40px!important;margin:0 0 12px auto!important;padding:9px 14px!important;border-radius:11px!important;font-size:11px!important;box-shadow:none!important}
+#tripDetailScreen #tripPassesTab>.card-dark{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;margin:0 0 14px!important;padding:10px 12px!important;border-radius:13px!important;background:rgba(12,37,52,.82)!important;border:1px solid rgba(132,190,191,.16)!important;box-shadow:none!important}
+#tripDetailScreen #tripPassesTab>.card-dark>div:first-child{margin:0!important;flex:0 0 auto!important}
+#tripDetailScreen #prepProgressText{font-size:11px!important;white-space:nowrap!important}
+#tripDetailScreen #prepChecklistContainer{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;max-width:100%!important;overflow-x:auto!important;padding:2px 0 3px!important;scrollbar-width:none!important}
+#tripDetailScreen #prepChecklistContainer::-webkit-scrollbar{display:none!important}
+#tripDetailScreen #prepChecklistContainer>*{flex:0 0 auto!important;font-size:9px!important;padding:6px 8px!important;border-radius:8px!important}
+#tripDetailScreen #emptyDocsState{max-width:none!important;min-height:130px!important;padding:25px 16px!important;margin:0!important;border-radius:14px!important;background:rgba(11,33,48,.62)!important;border:1px dashed rgba(132,190,191,.25)!important;box-shadow:none!important}
+#tripDetailScreen #emptyDocsState p:first-child{font-size:13px!important;color:#d9e9e6!important}
+#tripDetailScreen #emptyDocsState p:last-child{max-width:360px!important;margin:0 auto!important;font-size:10px!important;line-height:1.5!important;color:#8da9b0!important}
+#tripDetailScreen #docsContainer{gap:10px!important}
+#tripDetailScreen .hub-hero-card{padding:13px!important;border-radius:15px!important;box-shadow:none!important}
+@media(max-width:520px){
+ #tripDetailScreen #tripDetailScrollArea{padding:11px 11px 76px!important}
+ #tripDetailScreen #tripPassesTab>.card-dark{display:block!important}
+ #tripDetailScreen #prepChecklistContainer{margin-top:8px!important}
+ #tripDetailScreen #addDocTopBtn{width:100%!important}
+}
