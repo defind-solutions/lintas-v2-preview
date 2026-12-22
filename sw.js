@@ -1,5 +1,5 @@
 // Lintas PWA Service Worker v3.0
-const CACHE_NAME = 'lintas-cache-v37';
+const CACHE_NAME = 'lintas-cache-v38';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,7 +7,7 @@ const APP_SHELL = [
   './v2.css',
   './v2-mobile.css',
   './v2-motion.css',
-  './v2-integrated.css',
+  './v2-integrated.css',\n  './v2-travel-experience.css',
 ];
 
 self.addEventListener('install', (event) => {
