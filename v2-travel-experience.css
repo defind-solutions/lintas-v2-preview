@@ -102,3 +102,59 @@ body{background:
 @media(max-width:390px){.v2-command-feature{min-height:290px!important;padding:22px 18px!important}.v2-feature-copy{max-width:82%!important}.v2-command-rail button{flex-basis:132px!important;min-height:132px!important}}
 @media(min-width:700px){#dashboardScreen{max-width:460px!important;height:100dvh!important;min-height:100dvh!important;margin:0 auto!important;border-left:1px solid var(--lt-line);border-right:1px solid var(--lt-line);border-radius:0!important}#v2CommandHome{padding:24px 19px 32px!important}}
 @media(prefers-reduced-motion:reduce){.v2-command-feature:before{animation:none!important}}
+
+/* V39 compact orbital command PIP — less scrolling, more travel-tech character */
+#v2CommandHome{padding-top:14px!important;padding-bottom:22px!important}
+.v2-command-top{margin-bottom:12px!important}
+.v2-greeting{font-size:clamp(29px,7.5vw,37px)!important;max-width:300px!important}
+.v2-intro{font-size:11px!important;line-height:1.5!important;margin-top:7px!important}
+.v35-travel-tags{margin-top:9px!important}
+.v2-live-pill{margin-top:8px!important}
+.v2-command-feature{min-height:225px!important;padding:20px 18px!important;border-radius:23px 23px 38px 23px!important}
+.v2-feature-copy{max-width:78%!important}
+.v2-feature-copy h1{font-size:clamp(27px,7vw,34px)!important}
+.v2-feature-copy p{font-size:10px!important;line-height:1.5!important;margin-top:7px!important}
+.v2-feature-copy button{padding:10px 15px!important;margin-top:8px!important;font-size:10px!important}
+.v35-route-ribbon,.v2-traffic-pulse,.v2-intelligence-strip,.v2-command-rail{display:none!important}
+#v2CommandHome{position:relative!important}
+.lt-orbit-launcher{position:fixed!important;z-index:1001!important;right:18px!important;bottom:calc(91px + env(safe-area-inset-bottom))!important}
+.lt-orbit-trigger{position:relative!important;width:67px!important;height:67px!important;border:1px solid rgba(138,239,222,.65)!important;border-radius:50%!important;background:radial-gradient(circle at 35% 25%,#2a837f,#092b3a 68%,#061522)!important;box-shadow:0 0 0 5px rgba(42,188,171,.08),0 0 28px rgba(39,218,196,.36),inset 0 0 17px rgba(184,255,233,.18)!important;color:#effff9!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:0!important;animation:lt-orb-float 4s ease-in-out infinite!important}
+.lt-orbit-trigger:before,.lt-orbit-trigger:after{content:""!important;position:absolute!important;inset:-7px!important;border:1px solid rgba(125,231,218,.25)!important;border-radius:50%!important;animation:lt-orb-ring 3.8s linear infinite!important}
+.lt-orbit-trigger:after{inset:-13px!important;border-style:dashed!important;opacity:.6!important;animation-duration:12s!important}
+.lt-orbit-core{width:34px!important;height:34px!important;display:block!important}
+.lt-orbit-core svg{width:100%!important;height:100%!important;fill:none!important;stroke:#c7fff0!important;stroke-width:1.5!important}
+.lt-orbit-core .lt-plane{fill:#f1d69c!important;stroke:#f1d69c!important;transform-origin:32px 32px!important;animation:lt-plane-orbit 5s linear infinite!important}
+.lt-orbit-label{font-size:7px!important;letter-spacing:.16em!important;font-weight:900!important;color:#d9fff2!important;line-height:1!important}
+.lt-orbit-label i{font-style:normal!important;color:#e9d39d!important}
+.lt-orbit-ping{position:absolute!important;right:6px!important;top:6px!important;width:7px!important;height:7px!important;border-radius:50%!important;background:#9af3b9!important;box-shadow:0 0 10px #9af3b9!important}
+.lt-orbit-panel{position:absolute!important;right:0!important;bottom:82px!important;width:min(315px,calc(100vw - 34px))!important;padding:15px!important;border:1px solid rgba(135,225,216,.36)!important;border-radius:23px!important;background:linear-gradient(145deg,rgba(7,28,43,.97),rgba(8,52,63,.96))!important;box-shadow:0 25px 65px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.1)!important;backdrop-filter:blur(26px) saturate(1.5)!important;opacity:0!important;visibility:hidden!important;transform:translateY(12px) scale(.94)!important;transform-origin:bottom right!important;transition:opacity .22s ease,transform .28s cubic-bezier(.2,.85,.25,1),visibility .22s!important}
+.lt-orbit-panel.is-open{opacity:1!important;visibility:visible!important;transform:translateY(0) scale(1)!important}
+.lt-pip-head{display:flex!important;justify-content:space-between!important;align-items:center!important;padding-bottom:11px!important;border-bottom:1px solid rgba(167,220,218,.17)!important}
+.lt-pip-head small{display:block!important;color:#8adfd1!important;font-size:7px!important;letter-spacing:.17em!important}
+.lt-pip-head strong{display:block!important;color:#f3fffc!important;font-size:16px!important;letter-spacing:-.04em!important}
+.lt-pip-head>button{width:29px!important;height:29px!important;border:1px solid rgba(178,228,222,.2)!important;border-radius:50%!important;background:rgba(255,255,255,.06)!important;color:#d7f4ed!important;font-size:20px!important}
+.lt-pip-route{display:flex!important;align-items:center!important;gap:10px!important;padding:13px 1px!important}
+.lt-pip-plane{width:35px!important;height:35px!important;display:grid!important;place-items:center!important;border-radius:12px!important;background:rgba(35,185,169,.16)!important;color:#a2f5df!important;font-size:18px!important}
+.lt-pip-route b,.lt-pip-route small{display:block!important}
+.lt-pip-route b{font-size:11px!important;color:#f5fffc!important}
+.lt-pip-route small{font-size:8px!important;color:#9ebdc2!important;margin-top:2px!important}
+.lt-pip-live{margin-left:auto!important;font-size:7px!important;color:#a7efc1!important;letter-spacing:.1em!important}
+.lt-pip-live i{display:inline-block!important;width:5px!important;height:5px!important;margin-right:4px!important;border-radius:50%!important;background:#9bf2b7!important;box-shadow:0 0 8px #9bf2b7!important}
+.lt-pip-actions{display:grid!important;grid-template-columns:repeat(4,1fr)!important;gap:7px!important}
+.lt-pip-actions button{min-width:0!important;display:flex!important;align-items:center!important;flex-direction:column!important;gap:4px!important;padding:10px 3px!important;border:1px solid rgba(152,221,215,.15)!important;border-radius:14px!important;background:linear-gradient(145deg,rgba(45,126,131,.22),rgba(16,48,65,.52))!important}
+.lt-pip-actions button>span{font-size:18px!important;color:#a3f0dd!important}
+.lt-pip-actions b{font-size:8px!important;color:#f1fffb!important}
+.lt-pip-actions small{font-size:6px!important;color:#9ab7c0!important;white-space:nowrap!important}
+.lt-pip-traffic{position:relative!important;overflow:hidden!important;width:100%!important;display:flex!important;align-items:center!important;gap:10px!important;margin-top:10px!important;padding:10px 11px!important;border:1px solid rgba(222,197,143,.25)!important;border-radius:14px!important;background:linear-gradient(100deg,rgba(161,133,77,.12),rgba(29,99,102,.2))!important;text-align:left!important}
+.lt-pip-traffic>span:last-child{margin-left:auto!important;color:#e8d49f!important;font-size:20px!important}
+.lt-pip-traffic b,.lt-pip-traffic small{display:block!important}
+.lt-pip-traffic b{font-size:9px!important;color:#f5f7e9!important}
+.lt-pip-traffic small{font-size:7px!important;color:#b0c7c6!important;margin-top:2px!important}
+.lt-radar-sweep{position:relative!important;width:30px!important;height:30px!important;flex:none!important;border:1px solid rgba(117,233,216,.45)!important;border-radius:50%!important;background:repeating-radial-gradient(circle,transparent 0 5px,rgba(103,222,205,.18) 6px 7px)!important}
+.lt-radar-sweep:after{content:""!important;position:absolute!important;inset:0!important;border-radius:50%!important;background:conic-gradient(from 0deg,transparent 0 70%,rgba(115,243,205,.55) 100%)!important;animation:lt-radar-spin 2.8s linear infinite!important}
+@keyframes lt-orb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes lt-orb-ring{0%{transform:rotate(0deg) scale(1);opacity:.65}100%{transform:rotate(360deg) scale(1.04);opacity:.2}}
+@keyframes lt-plane-orbit{0%{transform:rotate(0deg) translateY(-2px)}100%{transform:rotate(360deg) translateY(-2px)}}
+@keyframes lt-radar-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.lt-orbit-trigger,.lt-orbit-trigger:before,.lt-orbit-trigger:after,.lt-orbit-core .lt-plane,.lt-radar-sweep:after{animation:none!important}}
+@media(min-width:700px){.lt-orbit-launcher{right:calc((100vw - 460px)/2 + 18px)!important}}
