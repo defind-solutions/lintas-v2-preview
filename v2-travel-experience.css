@@ -1015,3 +1015,17 @@ body:has(#v2JourneysPanel:not(.hide)) .lt-orbit-panel{display:none!important}
 .vby27-pip>small{display:block;margin-top:10px;font-size:8px;line-height:1.4;color:#82a7ad}
 @keyframes vby27-pop{from{opacity:0;transform:translate(-50%,10px) scale(.97)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
 @media(max-width:360px){.vby27-brandline>i{display:none}.vby27-shortcut{gap:6px;padding:9px 7px}.vby27-shortcut b{font-size:8px}.vby27-shortcut small{font-size:7px}.vby27-pip-controls{grid-template-columns:1fr}.vby27-pip-controls button{padding:11px}}
+
+/* V60 — compact single VBY27 home icon opens a two-trail floating finder */
+.vby27-home-icon{display:flex;align-items:center;justify-content:center;gap:2px;width:43px;height:43px;margin:0 0 12px 2px;padding:0;border:1px solid rgba(185,244,171,.72);border-radius:14px;background:linear-gradient(145deg,#d3f78c 0%,#6fe0ba 58%,#29a9a5 100%);color:#0a3439;box-shadow:0 0 0 4px rgba(109,221,187,.08),0 5px 20px rgba(57,211,175,.2);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.vby27-home-icon span{font-size:12px;font-weight:1000;letter-spacing:-.08em}
+.vby27-home-icon b{align-self:flex-end;margin:0 0 8px -1px;font-size:8px;font-weight:1000}
+.vby27-home-icon:active{transform:scale(.93);box-shadow:0 0 0 7px rgba(109,221,187,.1)}
+.vby27-choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0}
+.vby27-choice{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;padding:12px 10px;border:1px solid rgba(156,225,210,.25);border-radius:13px;color:#effaf5;text-align:left}
+.vby27-choice>span{display:grid;place-items:center;width:34px;height:34px;margin-bottom:2px;border-radius:10px;background:rgba(5,22,32,.48);font-size:20px}
+.vby27-choice b{font-size:9px;letter-spacing:.06em}
+.vby27-choice small{font-size:8px;color:#b2cdca;line-height:1.3}
+.vby27-coffee{background:linear-gradient(135deg,rgba(105,71,49,.75),rgba(16,63,69,.98))}
+.vby27-katok{background:linear-gradient(135deg,rgba(130,71,34,.68),rgba(17,57,62,.98))}
+@media(min-width:700px){.vby27-home-icon{margin-bottom:14px}}
