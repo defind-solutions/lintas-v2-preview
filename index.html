@@ -6065,8 +6065,8 @@
           const endVby27Drag=()=>{if(vby27Moved){try{const r=vby27Beacon.getBoundingClientRect();localStorage.setItem('vby27-beacon-position',JSON.stringify({x:r.left,y:r.top}));}catch(_){}}vby27Drag=null;};
           vby27Beacon?.addEventListener('pointerup',endVby27Drag);vby27Beacon?.addEventListener('pointercancel',endVby27Drag);
           vby27Beacon?.addEventListener('click',e=>{if(vby27Moved){e.preventDefault();e.stopImmediatePropagation();vby27Moved=false;return;}openVby27Pip('');});
-          document.getElementById('vby27KopiOpen')?.addEventListener('click',()=>openVby27Pip('kopi'));
-          document.getElementById('vby27KatokOpen')?.addEventListener('click',()=>openVby27Pip('katok'));
+          document.getElementById('vby27KopiOpen')?.addEventListener('click',()=>{openVby27Pip('kopi');runVby27Search();});
+          document.getElementById('vby27KatokOpen')?.addEventListener('click',()=>{openVby27Pip('katok');runVby27Search();});
           document.getElementById('vby27PipClose')?.addEventListener('click',()=>vby27Pip?.classList.add('hide'));
           const nearbyBox=document.getElementById('vby27NearbyResults');
           const setNearbyStatus=(msg)=>{if(nearbyBox)nearbyBox.innerHTML='<div class="vby27-nearby-status">'+msg+'</div>';};
