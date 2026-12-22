@@ -422,3 +422,34 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
  .v2-journeys-page-body #v2JourneyOverview{padding:12px!important}
  .v2-journeys-page-body #spotlightSection .boarding-pass-hero{padding:9px!important}
 }
+
+
+/* V46 — compact, information-first journey overview */
+.v2-journeys-page-body #v2JourneyOverview,
+#v2JourneyOverview{
+  min-height:0!important;height:auto!important;max-height:none!important;
+  padding:16px 18px!important;margin:0 0 12px!important;
+  border-radius:20px!important;display:flex!important;flex-direction:column!important;
+  justify-content:flex-start!important;gap:0!important;
+}
+#v2JourneyOverview .v2-journey-top{display:flex!important;align-items:center!important;justify-content:space-between!important;margin:0 0 7px!important;gap:8px!important}
+#v2JourneyOverview .v2-eyebrow{font-size:9px!important;letter-spacing:.14em!important}
+#v2JourneyOverview .v2-live{font-size:9px!important}
+#v2JourneyOverview .v2-journey-title{font-size:clamp(27px,7vw,36px)!important;line-height:1.02!important;letter-spacing:-.045em!important;margin:0 0 5px!important}
+#v2JourneyOverview .v2-journey-sub{font-size:11px!important;line-height:1.4!important;margin:0!important;max-width:34em!important}
+#v2JourneyOverview .v2-route{display:grid!important;grid-template-columns:auto minmax(26px,1fr) auto!important;align-items:center!important;gap:12px!important;margin:13px 0 10px!important;padding:9px 11px!important;border:1px solid rgba(180,235,225,.17)!important;border-radius:13px!important;background:rgba(2,22,32,.24)!important}
+#v2JourneyOverview .v2-route-code{font-size:19px!important;line-height:1!important}
+#v2JourneyOverview .v2-route-caption{font-size:9px!important}
+#v2JourneyOverview .v2-route-line{height:1px!important;min-width:20px!important}
+#v2JourneyOverview .v2-journey-bottom{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:0!important;margin:0!important}
+#v2JourneyOverview .v2-journey-meta{font-size:10px!important;line-height:1.25!important}
+#v2JourneyOverview .v2-journey-cta{font-size:10px!important;padding:9px 13px!important;min-height:34px!important;white-space:nowrap!important;border-radius:999px!important}
+@media(max-width:520px){
+ #v2JourneyOverview{padding:14px!important;border-radius:17px!important}
+ #v2JourneyOverview .v2-journey-title{font-size:30px!important}
+ #v2JourneyOverview .v2-journey-sub{font-size:10px!important;max-width:29em!important}
+ #v2JourneyOverview .v2-route{margin:10px 0 9px!important;padding:8px 9px!important}
+ #v2JourneyOverview .v2-route-code{font-size:17px!important}
+ #v2JourneyOverview .v2-journey-meta{max-width:48%;font-size:9px!important}
+ #v2JourneyOverview .v2-journey-cta{font-size:9px!important;padding:8px 11px!important}
+}
