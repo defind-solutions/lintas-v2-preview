@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="v2.css">
     <link rel="stylesheet" href="v2-mobile.css?v=26">
     <link rel="stylesheet" href="v2-motion.css?v=27">
-    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=1">
+    <link rel="stylesheet" href="v2-integrated.css?v=37">\n    <link rel="stylesheet" href="v2-travel-experience.css?v=2">
     <title>Lintas</title>
     <link rel="icon" type="image/png" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
     <link rel="apple-touch-icon" sizes="512x512" href="https://raw.githubusercontent.com/defind-solutions/lintas-preview/v2-redesign/icon-512.png">
@@ -1055,7 +1055,25 @@
                         <span id="v2JourneyMeta" class="v2-journey-meta">Plan a trip • Keep every pass close</span>
                         <button id="v2JourneyAction" type="button" class="v2-journey-cta">Create a journey ↗</button>
                     </div>
-                </section>
+                
+          <div class="lt-orbit-launcher" id="ltOrbitLauncher">
+            <button class="lt-orbit-trigger" id="ltOrbitTrigger" type="button" aria-expanded="false" aria-controls="ltOrbitPanel" aria-label="Open Lintas travel command">
+              <span class="lt-orbit-core"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="23"/><ellipse cx="32" cy="32" rx="10" ry="23"/><path d="M9 32h46M16 18c10 7 22 7 32 0M16 46c10-7 22-7 32 0"/><path class="lt-plane" d="m28 8 8 12-4 3-8-10z"/></svg></span>
+              <span class="lt-orbit-label">LINTAS <i>CORE</i></span><span class="lt-orbit-ping"></span>
+            </button>
+            <div class="lt-orbit-panel" id="ltOrbitPanel" aria-hidden="true">
+              <div class="lt-pip-head"><div><small>TRAVEL OPERATING SYSTEM</small><strong>Command centre</strong></div><button type="button" id="ltPipClose" aria-label="Close command centre">×</button></div>
+              <div class="lt-pip-route"><span class="lt-pip-plane">✈</span><div><b>Journey radar</b><small>Air · Road · Rail · Discover</small></div><span class="lt-pip-live"><i></i> LIVE</span></div>
+              <div class="lt-pip-actions">
+                <button type="button" data-lt-action="journeys"><span>⌁</span><b>Journeys</b><small>Trips & passes</small></button>
+                <button type="button" data-lt-action="discover"><span>⌖</span><b>Explore</b><small>Places & halal</small></button>
+                <button type="button" data-lt-action="kit"><span>▣</span><b>Wallet</b><small>Travel essentials</small></button>
+                <button type="button" data-lt-action="insights"><span>◉</span><b>Intel</b><small>Flight & traffic</small></button>
+              </div>
+              <button type="button" class="lt-pip-traffic" id="ltPipTraffic"><span class="lt-radar-sweep"></span><span><b>Open live traffic radar</b><small>View current route conditions ↗</small></span><span>◌</span></button>
+            </div>
+          </div>
+</section>
 
                 <!-- TOP ROW: MODE-AWARE TRAVEL PASS SPOTLIGHT + ANIMATED TRAVEL PERKS -->
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6 items-stretch">
@@ -5930,6 +5948,17 @@
           document.getElementById('v2TranslateAction')?.addEventListener('click', () => { const el=document.getElementById('liveTranslateBtn'); if(el) {go('journeys'); el.scrollIntoView({behavior:'smooth',block:'center'});} else go('journeys'); });
           document.getElementById('v2ScanAction')?.addEventListener('click', () => { go('journeys'); document.getElementById('addTripBtn')?.click(); });
           ['v2FlightAction','v2TrafficAction','v2ExpenseAction','v2PrepAction'].forEach((id) => document.getElementById(id)?.addEventListener('click', () => go('journeys')));
+
+          // Lintas compact orbital command PIP. Delegates to existing navigation handlers.
+          const ltTrigger=document.getElementById('ltOrbitTrigger');
+          const ltPanel=document.getElementById('ltOrbitPanel');
+          const ltClose=()=>{ltPanel?.classList.remove('is-open');ltPanel?.setAttribute('aria-hidden','true');ltTrigger?.setAttribute('aria-expanded','false');};
+          ltTrigger?.addEventListener('click',()=>{const open=ltPanel?.classList.toggle('is-open');ltPanel?.setAttribute('aria-hidden',String(!open));ltTrigger.setAttribute('aria-expanded',String(!!open));});
+          document.getElementById('ltPipClose')?.addEventListener('click',ltClose);
+          document.querySelectorAll('[data-lt-action]').forEach(btn=>btn.addEventListener('click',()=>{const target=btn.dataset.ltAction;document.querySelector('[data-v2-panel="'+target+'"]')?.click();ltClose();}));
+          document.getElementById('ltPipTraffic')?.addEventListener('click',()=>{document.getElementById('v2TrafficLiveBtn')?.click();ltClose();});
+          document.addEventListener('click',e=>{if(!e.target.closest('#ltOrbitLauncher'))ltClose();});
+
         })();
         document.getElementById('openSettingsBtn').onclick = () => modals.settings.classList.remove('hide');
         document.getElementById('closeSettingsBtn').onclick = () => modals.settings.classList.add('hide');
