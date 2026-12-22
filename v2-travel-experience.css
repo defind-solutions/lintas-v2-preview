@@ -222,3 +222,58 @@ body{background-image:radial-gradient(ellipse at 85% 8%,rgba(27,140,159,.23),tra
  .v2-command-rail button{min-height:80px!important}
 }
 @media(prefers-reduced-motion:reduce){.v2-command-feature:before,.v2-globe,.v2-route-orbit{animation:none!important}}
+
+
+/* V41 — compact, unscrollable Home + dedicated feature workspaces */
+@media(max-width:699px){
+  #dashboardScreen{height:100dvh!important;min-height:100dvh!important;overflow:hidden!important}
+  #dashboardScreen.v2-home-compact>.flex-1.overflow-y-auto{display:none!important}
+  #dashboardScreen.v2-home-compact #v2CommandHome{
+    flex:1 1 auto!important;min-height:0!important;height:auto!important;max-height:none!important;
+    overflow:hidden!important;display:flex!important;flex-direction:column!important;
+    justify-content:space-evenly!important;gap:clamp(7px,1.7vh,15px)!important;
+    padding:clamp(10px,2.2vh,18px) 16px calc(78px + env(safe-area-inset-bottom))!important;
+  }
+  #dashboardScreen.v2-home-compact .v2-command-top{margin:0!important;flex:none!important}
+  #dashboardScreen.v2-home-compact .v2-greeting{font-size:clamp(29px,8vw,39px)!important;line-height:.96!important}
+  #dashboardScreen.v2-home-compact .v2-intro{font-size:11px!important;line-height:1.35!important;margin:6px 0!important;max-width:290px!important}
+  #dashboardScreen.v2-home-compact .v35-travel-tags{display:none!important}
+  #dashboardScreen.v2-home-compact .v2-live-pill{margin-top:7px!important}
+  #dashboardScreen.v2-home-compact .v2-command-feature{height:clamp(170px,25vh,220px)!important;min-height:0!important;flex:none!important;margin:0!important}
+  #dashboardScreen.v2-home-compact .v2-feature-copy h1{font-size:clamp(22px,6vw,29px)!important}
+  #dashboardScreen.v2-home-compact .v2-traffic-pulse{margin:0!important;padding:7px 1px!important;flex:none!important}
+  #dashboardScreen.v2-home-compact .v2-command-rail{
+    flex:none!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    gap:3px!important;margin:0!important;padding:5px 0 0!important;border:0!important;
+  }
+  #dashboardScreen.v2-home-compact .v2-command-rail button{min-height:70px!important;padding:3px 1px!important;gap:5px!important}
+  #dashboardScreen.v2-home-compact .v2-command-rail button>span{width:43px!important;height:43px!important;border-radius:15px!important}
+  #dashboardScreen.v2-home-compact .v2-command-rail button>b{font-size:9px!important;white-space:nowrap!important}
+  #dashboardScreen.v2-home-compact .v2-intelligence-strip,
+  #dashboardScreen.v2-home-compact .v35-route-ribbon{display:none!important}
+}
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-command-top,
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-command-feature,
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v35-route-ribbon,
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-traffic-pulse,
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-intelligence-strip,
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-command-rail{display:none!important}
+#dashboardScreen.v2-workspace-mode #v2CommandHome{padding:0!important;max-width:none!important}
+#dashboardScreen .v2-workspace.v2-page-open{
+  display:block!important;position:fixed!important;z-index:45!important;
+  top:76px!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;
+  left:max(10px,calc((100vw - 460px)/2 + 10px))!important;
+  right:max(10px,calc((100vw - 460px)/2 + 10px))!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  padding:20px 16px!important;border-radius:22px!important;
+  background:linear-gradient(155deg,#0d3044 0%,#091d30 60%,#0b2636 100%)!important;
+  border:1px solid rgba(141,211,220,.25)!important;
+  box-shadow:0 25px 80px rgba(0,0,0,.5)!important;
+}
+#dashboardScreen.v2-workspace-mode>.flex-1.overflow-y-auto{display:none!important}
+#dashboardScreen.v2-workspace-mode #v2CommandHome>.v2-workspace.v2-page-open{display:block!important}
+#v2BottomNav{z-index:60!important}
+@media(min-width:700px){
+ #dashboardScreen.v2-home-compact>.flex-1.overflow-y-auto{display:none!important}
+ #dashboardScreen.v2-home-compact #v2CommandHome{height:calc(100dvh - 150px)!important;overflow:hidden!important}
+}
