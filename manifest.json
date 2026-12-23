@@ -4,8 +4,8 @@
   "description": "A smarter way to explore, move and travel.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#002b35",
-  "theme_color": "#007b68",
+  "background_color": "#006b5d",
+  "theme_color": "#006b5d",
   "orientation": "portrait",
   "icons": [
     {
@@ -15,4 +15,4 @@
       "purpose": "any maskable"
     }
   ]
-}\n
+}
