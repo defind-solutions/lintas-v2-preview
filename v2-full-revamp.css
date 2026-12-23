@@ -256,3 +256,83 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{color-scheme:dark}
  #tripDetailScrollArea{padding:14px!important;padding-bottom:100px!important}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+
+/* LINTAS MOBILE DISCOVERY REPAIR — full-width sheet, no half-screen transform */
+#vby27Pip:not(.hide){
+ box-sizing:border-box!important;
+}
+@media(max-width:1099px){
+ #vby27Pip:not(.hide){
+  display:block!important;position:fixed!important;
+  left:12px!important;right:12px!important;top:auto!important;
+  bottom:calc(88px + env(safe-area-inset-bottom))!important;
+  width:auto!important;max-width:none!important;
+  max-height:76svh!important;overflow-x:hidden!important;overflow-y:auto!important;
+  transform:none!important;margin:0!important;
+  z-index:1000!important;border-radius:27px 27px 27px 9px!important;
+  overscroll-behavior:contain!important;
+  animation:vby27-mobile-sheet-in .24s ease-out!important;
+ }
+ #vby27Pip.hide{display:none!important}
+ #vby27Pip .vby27-pip-top{min-height:0!important}
+ #vby27Pip .vby27-choice{min-height:138px!important}
+}
+@keyframes vby27-mobile-sheet-in{
+ from{opacity:0;translate:0 14px}
+ to{opacity:1;translate:0 0}
+}
+@media(min-width:1100px){
+ #vby27Pip:not(.hide){
+  display:block!important;position:fixed!important;
+  left:auto!important;right:26px!important;top:50%!important;bottom:auto!important;
+  width:min(470px,calc(100vw - 52px))!important;max-height:86svh!important;
+  transform:translateY(-50%)!important;overflow-y:auto!important;
+  z-index:1000!important;
+ }
+}
+/* Floating action uses the actual Lintas app icon, not a generic compass */
+#vby27HomeIcon{
+ width:72px!important;height:72px!important;padding:6px!important;
+ display:grid!important;place-items:center!important;
+ border:0!important;border-radius:24px!important;
+ background:transparent!important;overflow:visible!important;
+ box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 28px rgba(0,0,0,.42),0 0 34px rgba(255,112,30,.48)!important;
+}
+#vby27HomeIcon img{
+ display:block!important;width:100%!important;height:100%!important;
+ object-fit:contain!important;border-radius:19px!important;
+ filter:drop-shadow(0 5px 12px rgba(255,101,0,.32))!important;
+}
+#vby27HomeIcon:before,#vby27HomeIcon:after{
+ inset:-8px!important;border:1px solid rgba(255,151,76,.6)!important;
+ border-radius:29px!important;pointer-events:none!important;
+}
+#vby27HomeIcon:after{animation-delay:1.35s!important}
+@media(max-width:480px){
+ #vby27HomeIcon{width:68px!important;height:68px!important;right:17px!important;bottom:calc(94px + env(safe-area-inset-bottom))!important;border-radius:22px!important}
+ #vby27HomeIcon img{border-radius:17px!important}
+}
+/* Distinctive illustrated coffee and nasi katok marks; no icon-in-a-square treatment */
+.vby27-choice-photo{display:none!important}
+.vby27-choice{
+ border-radius:27px 27px 27px 8px!important;
+ background:radial-gradient(ellipse at 78% 15%,rgba(105,224,194,.18),transparent 48%),linear-gradient(145deg,rgba(15,67,68,.96),rgba(4,31,42,.98))!important;
+ border:1px solid rgba(144,231,207,.35)!important;
+ box-shadow:0 13px 30px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.vby27-katok{
+ background:radial-gradient(ellipse at 78% 15%,rgba(255,172,82,.22),transparent 48%),linear-gradient(145deg,rgba(86,52,35,.96),rgba(5,34,42,.98))!important;
+ border-color:rgba(255,190,103,.5)!important;
+}
+.vby27-choice-icon{
+ display:grid!important;place-items:center!important;
+ width:68px!important;height:66px!important;margin:0 0 8px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;color:#ffe0b0!important;
+}
+.vby27-choice-icon svg{display:block;width:66px;height:66px;overflow:visible;filter:drop-shadow(0 7px 10px rgba(0,0,0,.32))}
+.vby27-katok .vby27-choice-icon{color:#f3d8a5!important}
+.vby27-choice>b{font-size:17px!important;letter-spacing:-.025em!important}
+.vby27-choice>small{font-size:10px!important;line-height:1.45!important;letter-spacing:.01em!important}
+.vby27-choice:after{border:0!important;background:transparent!important;content:"↗"!important;font-size:20px!important;color:#d7f3a1!important}
