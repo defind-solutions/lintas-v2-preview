@@ -1,0 +1,76 @@
+/* LINTAS HOME REFINEMENT — sketch-led, icon-forward, no royal insignia */
+#loginScreen{
+ isolation:isolate!important;
+ min-height:100svh!important;
+ overflow:hidden!important;
+ background:linear-gradient(180deg,rgba(5,24,29,.14) 0%,rgba(4,29,32,.32) 34%,rgba(3,26,31,.94) 68%,#04191f 100%)!important;
+}
+#loginScreen:before{
+ content:""!important;position:absolute!important;z-index:-2!important;inset:0 0 auto!important;height:62%!important;
+ background-image:linear-gradient(180deg,rgba(4,22,27,.06) 0%,rgba(4,22,27,.12) 38%,rgba(4,25,29,.96) 100%),url("./brunei-riverfront-sketch.svg")!important;
+ background-size:cover!important;background-position:center 43%!important;background-repeat:no-repeat!important;
+ opacity:.92!important;mask-image:linear-gradient(#000 0%,#000 75%,transparent 100%)!important;
+}
+#loginScreen:after{display:none!important;content:none!important}
+#loginScreen .login-brunei-scene{display:none!important}
+#loginScreen .lintas-photo-credit{display:none!important}
+#loginScreen .app-icon,#dashboardScreen .app-icon-mini,.app-icon,.app-icon-mini{
+ background:#ff6500 url("./icon.svg?v=4") center/cover no-repeat!important;
+ border:0!important;overflow:hidden!important;
+ box-shadow:0 12px 30px rgba(255,101,0,.28),0 0 0 1px rgba(255,255,255,.18)!important;
+ padding:0!important;
+}
+#loginScreen .app-icon{width:86px!important;height:86px!important;min-width:86px!important;border-radius:25px!important;margin:0 15px 0 0!important}
+#dashboardScreen .app-icon-mini{width:42px!important;height:42px!important;border-radius:13px!important}
+.app-icon .icon-svg,.app-icon-mini .icon-svg-mini{display:none!important}
+#loginScreen .lintas-login-brand{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:0!important}
+#loginScreen .brand-wordmark{font-family:Outfit,sans-serif!important;font-weight:900!important;color:#fff!important;-webkit-text-fill-color:#fff!important;background:none!important;font-size:clamp(48px,11vw,68px)!important;letter-spacing:-.075em!important;line-height:.92!important;text-shadow:0 4px 28px rgba(0,0,0,.28)!important}
+#loginScreen .brand-wordmark-dot{background:#ff8b35!important;box-shadow:0 0 16px rgba(255,139,53,.5)!important}
+#loginScreen .brand-wordmark+.text-base{flex-basis:100%!important;margin:8px 0 0 101px!important;font-size:12px!important;letter-spacing:.16em!important;color:#e3f2ed!important}
+#loginScreen .brand-wordmark~p.text-sm{flex-basis:100%!important;margin:17px 0 23px!important;max-width:520px!important;font-size:15px!important;line-height:1.65!important;color:#e0eeea!important}
+.lintas-login-feature-rail{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:10px!important;
+ width:100%!important;max-width:640px!important;margin:2px 0 27px!important;
+}
+.lintas-login-feature-rail span{
+ min-height:78px!important;padding:3px 2px!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:7px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ color:#edf8f4!important;font-size:10px!important;font-weight:700!important;letter-spacing:.01em!important;
+}
+.lintas-login-feature-rail b{
+ display:grid!important;place-items:center!important;width:auto!important;height:auto!important;
+ font-size:31px!important;line-height:1!important;font-weight:500!important;color:#b5f0dc!important;
+ text-shadow:0 5px 18px rgba(76,220,187,.35)!important;
+ filter:drop-shadow(0 4px 8px rgba(0,0,0,.24))!important;
+}
+.lintas-login-feature-rail span:nth-child(2) b{color:#ffc18b!important}
+.lintas-login-feature-rail span:nth-child(4) b{font-size:29px!important}
+.lintas-login-feature-rail span:active b{transform:translateY(-3px) scale(1.08)!important}
+#loginScreen .glass-auth-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;backdrop-filter:none!important;gap:12px!important;max-width:640px!important}
+#loginScreen #googleSignInBtn{min-height:62px!important;border-radius:18px!important}
+#loginScreen #guestSignInBtn{min-height:58px!important;border-radius:18px!important}
+#loginScreen footer{max-width:640px!important;width:100%!important;margin:18px auto 0!important;text-align:center!important}
+#loginScreen .lintas-login-vby{
+ display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:5px!important;
+ width:100%!important;margin:0 0 12px!important;padding:18px 0 14px!important;
+ border-top:1px solid rgba(189,226,210,.2)!important;border-bottom:1px solid rgba(189,226,210,.2)!important;
+ background:transparent!important;
+}
+#loginScreen .lintas-login-vby a{display:inline-flex!important;align-items:center!important;flex-direction:column!important;gap:5px!important;color:#fff!important;text-decoration:none!important}
+#loginScreen .lintas-login-vby-mark{font-size:17px!important;font-weight:800!important;letter-spacing:.02em!important;color:#fff!important}
+#loginScreen .lintas-login-vby-mark b,#loginScreen .lintas-login-vby-mark strong{color:#d9efad!important}
+#loginScreen .lintas-login-vby small{font-size:9px!important;letter-spacing:.16em!important;color:#a9c8bd!important}
+@media(max-width:480px){
+ #loginScreen{padding:18px 22px calc(18px + env(safe-area-inset-bottom))!important}
+ #loginScreen:before{height:56%!important;background-position:49% 43%!important}
+ #loginScreen .app-icon{width:76px!important;height:76px!important;min-width:76px!important;border-radius:22px!important;margin-right:12px!important}
+ #loginScreen .brand-wordmark{font-size:49px!important}
+ #loginScreen .brand-wordmark+.text-base{margin-left:88px!important;font-size:10px!important}
+ #loginScreen .brand-wordmark~p.text-sm{font-size:13px!important;margin:13px 0 18px!important}
+ .lintas-login-feature-rail{gap:4px!important;margin-bottom:19px!important}
+ .lintas-login-feature-rail span{min-height:68px!important;font-size:9px!important;gap:6px!important}
+ .lintas-login-feature-rail b{font-size:27px!important}
+ #loginScreen footer{margin-top:13px!important}
+}
+@media(prefers-reduced-motion:reduce){.lintas-login-feature-rail span:active b{transform:none!important}}
