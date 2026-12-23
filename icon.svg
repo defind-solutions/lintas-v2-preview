@@ -1,5 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#006b5d"/>
-<path d="M166 112v218c0 30 16 46 46 46h148" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="360" cy="376" r="31" fill="#f4c84a"/>
+  <defs>
+    <linearGradient id="lintas-orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff9f0a"/>
+      <stop offset="0.52" stop-color="#ff6500"/>
+      <stop offset="1" stop-color="#f52f16"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#lintas-orange)"/>
+  <path d="M151 111c0-25 17-42 42-42s42 17 42 42v181h151c-2 0 5 3 10 7l62 53c10 9 10 24 0 33l-62 53c-5 4-12 7-19 7-14 0-25-11-25-25v-22H193c-25 0-42-18-42-43V111z" fill="#fff"/>
+  <path d="M326 160c0-31 25-56 56-56s56 25 56 56c0 14-5 26-13 37l-43 57-43-57c-8-11-13-23-13-37z" fill="#fff"/>
+  <circle cx="382" cy="160" r="21" fill="#ff7900"/>
 </svg>
