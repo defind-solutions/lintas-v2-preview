@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+<defs>
+ <linearGradient id="sea" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b5b58"/><stop offset="1" stop-color="#002b35"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d8ef9a"/><stop offset="1" stop-color="#e6c56d"/></linearGradient>
+</defs>
+<path d="M0 535 Q240 470 470 530 T930 520 T1200 490" stroke="#65cfc0" stroke-width="3" opacity=".22"/>
+<path d="M0 580 Q260 520 520 580 T1020 565 T1200 540" stroke="#65cfc0" stroke-width="2" opacity=".16"/>
+<!-- SOAS cable-stayed bridge, isolated structure; no waterfront scenery -->
+<g stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+ <path d="M75 340H1120" stroke-width="13"/>
+ <path d="M305 340 305 100 278 340M305 100l-26 240M305 100l28 240"/>
+ <path d="M865 340 865 48 833 340M865 48l-32 292M865 48l32 292"/>
+ <path d="M305 115 95 326M305 145 165 326M305 175 225 326M305 205 270 326"/>
+ <path d="M305 115 495 326M305 150 435 326M305 185 380 326M305 220 330 326"/>
+ <path d="M865 65 610 326M865 105 680 326M865 145 745 326M865 185 810 326"/>
+ <path d="M865 65 1120 326M865 105 1050 326M865 145 980 326M865 185 920 326"/>
+ <path d="M245 340v36m120-36v36m440-36v36m120-36v36" opacity=".55"/>
+</g>
+<path d="M0 376Q240 350 480 376T960 376T1200 370" stroke="#75d8c6" stroke-width="3" opacity=".28"/>
+<!-- Bungkus nasi katok: folded paper parcel, rice and chicken -->
+<g transform="translate(110 405)" stroke="#e2d78e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M15 86 130 12l150 77-42 137-118 24L15 170Z" fill="url(#sea)" opacity=".94"/>
+ <path d="m15 86 127 83 138-80M142 169l-22 81M15 86l-6 84M280 89l-42 137" />
+ <path d="M53 112q36-44 76-10 20 15 35 8 24-9 43 12-14 36-58 42-52 5-96-52Z" fill="#f4edcf" stroke="#f4edcf"/>
+ <path d="M176 125q23-34 57-13 25 17 8 47-14 24-43 20-31-5-22-54Z" fill="#b77a42"/>
+ <path d="M192 139q18-17 34 1m-29 19q18-12 34 0" stroke="#f0d19a" stroke-width="4"/>
+ <path d="m40 75 45-39 45-24 42 28-45 31" fill="none"/>
+</g>
+<!-- Kueh plate and layered kuih -->
+<g transform="translate(610 460)" stroke="#e2d78e" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+ <ellipse cx="230" cy="155" rx="220" ry="55" fill="#063f42" opacity=".8"/>
+ <path d="M75 82 160 28 255 48 255 135 160 160 75 132Z" fill="#0b5752"/>
+ <path d="m75 82 86 27 94-61M161 109v51M75 82v50" />
+ <path d="M300 80q56-48 106 0 18 35-20 59-58 28-94-8-19-27 8-51Z" fill="#0b5752"/>
+ <path d="M310 103q37-30 72-2-28 29-54 8" />
+ <path d="M175 4h94l-10 68h-76Z" fill="#0b5752"/>
+ <path d="M175 4 222 28 269 4M222 28v44" />
+ <path d="M38 125q0-43 42-43t42 43v24H38Z" fill="#0b5752"/>
+ <path d="M38 125h84M55 104q25 16 51 0" />
+</g>
+</svg>
