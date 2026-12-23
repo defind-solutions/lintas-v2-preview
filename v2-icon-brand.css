@@ -1,0 +1,12 @@
+/* Lintas final brand icon — bold orange travel mark */
+.app-icon,.app-icon-mini{
+  background:#ff6500!important;
+  overflow:hidden!important;
+  border:0!important;
+  box-shadow:0 12px 30px rgba(255,101,0,.24)!important;
+  background-image:url('./icon.svg?v=3')!important;
+  background-size:cover!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important
+}
+.app-icon .icon-svg,.app-icon-mini .icon-svg-mini{display:none!important}
