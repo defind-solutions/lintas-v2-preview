@@ -4,12 +4,12 @@
   "description": "A smarter way to explore, move and travel.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#006b5d",
-  "theme_color": "#006b5d",
+  "background_color": "#ff6500",
+  "theme_color": "#ff6500",
   "orientation": "portrait",
   "icons": [
     {
-      "src": "./icon.svg",
+      "src": "./icon.svg?v=2",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"
