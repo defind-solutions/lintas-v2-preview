@@ -1,4 +1,3 @@
-/* Lintas V2 brand icon */
-.app-icon,.app-icon-mini{background:linear-gradient(145deg,#064b46,#007d69 58%,#002d38)!important;overflow:hidden!important;border:1px solid rgba(111,255,218,.55)!important;box-shadow:0 10px 28px rgba(0,0,0,.24),0 0 22px rgba(28,211,166,.18)!important}
+/* Simple Lintas app mark */
+.app-icon,.app-icon-mini{background:#006b5d!important;overflow:hidden!important;border:0!important;box-shadow:none!important;background-image:url('./icon.svg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
 .app-icon .icon-svg,.app-icon-mini .icon-svg-mini{display:none!important}
-.app-icon,.app-icon-mini{background-image:url('./icon.svg')!important;background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important}
