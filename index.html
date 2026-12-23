@@ -864,14 +864,11 @@
         <div class="flex-1 flex flex-col items-center justify-center my-4">
             <div class="login-brunei-scene" aria-label="Bandar Seri Begawan, Brunei Darussalam"><span>BRUNEI DARUSSALAM</span><strong>Discover more, wherever you go.</strong></div>
             <div class="lintas-login-brand">
-<div class="app-icon">
-                <svg class="icon-svg" viewBox="0 0 120 120">
-                    <circle cx="60" cy="60" r="42" fill="none" stroke="white" stroke-width="6.5"/>
-                    <ellipse cx="60" cy="60" rx="20" ry="42" fill="none" stroke="white" stroke-width="5"/>
-                    <line x1="18" y1="60" x2="102" y2="60" stroke="white" stroke-width="5"/>
-                    <path d="M26 78 C48 48, 72 38, 97 26" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
-                    <path d="M81 21 L99 25 L92 42" fill="none" stroke="#facc15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="26" cy="78" r="6" fill="#facc15"/>
+<div class="app-icon" aria-label="Lintas logo">
+                <svg class="icon-svg lintas-mark" viewBox="0 0 120 120" role="img" aria-hidden="true">
+                  <path d="M37 23v61c0 8 5 13 13 13h38" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M78 36c0-10 8-18 18-18s18 8 18 18c0 13-18 31-18 31S78 49 78 36Z" fill="#9cebd4"/>
+                  <circle cx="96" cy="36" r="5.5" fill="#00433f"/>
                 </svg>
             </div>
             
@@ -880,7 +877,11 @@
             <p style="color:#b8d2d2" class="text-sm mb-5 max-w-sm leading-relaxed">One companion for every leg of the journey — from the first route to the final stop.</p>
             </div>
             <div class="lintas-login-feature-rail" aria-label="Lintas travel features">
-              <span><b>✈</b> Travel</span><span><b>♨</b> Halal Food</span><span><b>⌖</b> Local Finds</span><span><b>文</b> Translate</span><span><b>▣</b> Travel Kit</span>
+              <span><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 29 41 9 26 43 20 29 5 29Z M20 29 41 9 M20 29 14 42" /></svg></b>Travel</span>
+              <span><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 8v12m-5-12v12m10-12v12M7 20c0 5 10 5 10 0M12 20v20M31 8c-7 9-7 18 0 18s7-9 0-18Zm0 18v14" /></svg></b>Halal Food</span>
+              <span><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43s-14-14-14-25a14 14 0 1 1 28 0c0 11-14 25-14 25Z"/><circle cx="24" cy="18" r="4"/><path d="M4 24h8m24 0h8M24 4v8m0 24v8"/></svg></b>Local Finds</span>
+              <span><b><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m8 12 32 24M8 36 40 12M17 7l-2 34M31 7l-2 34M5 18h38M5 30h38"/></svg></b>Translate</span>
+              <span><b><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" rx="4"/><path d="M18 6v-2h12v2M17 16h14M17 23h14M17 30h9"/></svg></b>Travel Kit</span>
             </div>
 
             <!-- Glassmorphic Auth Card -->
@@ -917,7 +918,19 @@
 
         <footer class="max-w-sm mx-auto pt-3 pb-1">
             <div class="lintas-photo-credit">Sultan Haji Omar Ali Saifuddien Bridge photograph: Pangalau · CC BY-SA 4.0</div>
-            <div class="lintas-login-vby" aria-label="Visit Brunei 2027 local discovery"><span class="lintas-login-vby-mark">VISIT <b>BRUNEI</b> <strong>2027</strong></span><small>ABODE OF PEACE · LOCAL DISCOVERY</small></div>
+            <div class="lintas-login-vby" aria-label="Visit Brunei 2027 local discovery">
+              <svg class="lintas-local-food-art" viewBox="0 0 440 112" role="img" aria-label="Line illustrations of nasi katok bungkus, coffee and kuih">
+                <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M24 69 72 23 123 69 106 91 43 91Z M24 69 74 83 123 69 M42 91l32-8 32 8"/>
+                  <path d="M43 60c12-10 29-10 43 0M53 54c6-7 17-7 24 0M61 47c3-5 8-5 11 0"/>
+                  <path d="M180 44h68l-7 43h-54Z M248 53h17c17 0 16 23 0 23h-18 M190 38c-7-8 7-10 0-18m20 18c-7-8 7-10 0-18m20 18c-7-8 7-10 0-18"/>
+                  <path d="M292 77h119l-12 15H304Z M306 74V48l22-12 22 12v26 M350 74V48l22-12 22 12v26 M306 48h44m0 0h44"/>
+                  <path d="M312 57h31v16h-31zm44 0h31v16h-31z"/>
+                </g>
+              </svg>
+              <span class="lintas-login-vby-mark">Visit <i>✿</i><br><b>BRUNEI</b> <strong>2027</strong></span>
+              <small>Abode of Peace</small>
+            </div>
             <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] text-slate-400">
                 <span>Independent Travel Utility</span>
                 <span>•</span>
