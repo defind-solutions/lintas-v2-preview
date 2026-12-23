@@ -103,3 +103,121 @@
  height:100px!important;max-height:none!important;object-fit:contain!important;
  object-position:left center!important;
 }
+
+
+/* LINTAS COLOUR HARMONY — deep teal / emerald / mint / restrained lime */
+:root{
+ --lintas-deep:#001e26;
+ --lintas-deeper:#00171e;
+ --lintas-teal:#003c3c;
+ --lintas-emerald:#07584f;
+ --lintas-mint:#79e9ce;
+ --lintas-lime:#d7ff79;
+ --lintas-soft:#c4e9df;
+}
+html,body,#dashboardScreen{
+ background-color:var(--lintas-deep)!important;
+ color:#f3fffb!important;
+}
+body{
+ background-image:
+  radial-gradient(ellipse at 78% 8%,rgba(13,104,91,.24),transparent 37%),
+  linear-gradient(145deg,#001b25 0%,#003431 58%,#001e26 100%)!important;
+}
+#dashboardScreen{background:transparent!important}
+#dashboardScreen>.glass{
+ background:rgba(0,25,32,.94)!important;
+ border-bottom:1px solid rgba(121,233,206,.18)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.16)!important;
+ backdrop-filter:blur(22px)!important;
+}
+#dashboardScreen .app-icon-mini{
+ background:#ff6500 url("./icon.svg?v=4") center/cover no-repeat!important;
+ border:1px solid rgba(255,255,255,.2)!important;
+ box-shadow:0 5px 18px rgba(255,101,0,.2)!important;
+}
+#themeCycleBtn,#seniorTextToggleBtn,#refreshTripsBtn,#openSettingsBtn{
+ background:rgba(5,65,64,.52)!important;
+ border:1px solid rgba(121,233,206,.22)!important;
+ color:#e5fff7!important;
+}
+#v2CommandHome{
+ background:transparent!important;
+ color:#f3fffb!important;
+}
+.v2-kicker,.v2-eyebrow{color:#8edfcf!important}
+.v2-greeting{color:#f4fffb!important}
+.v2-greeting em{
+ background:linear-gradient(100deg,#79e9ce,#d7ff79)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;
+ color:transparent!important;
+}
+.v2-intro{color:#c0ddd6!important}
+.v2-live-pill{
+ background:rgba(0,78,66,.34)!important;
+ border-color:rgba(121,233,206,.28)!important;color:#a9ead7!important;
+}
+.v2-live-pill span,.v2-pulse,.v2-kicker i{
+ background:#79e9ce!important;box-shadow:0 0 10px rgba(121,233,206,.42)!important;
+}
+.v2-command-feature{
+ background:
+  linear-gradient(100deg,rgba(0,25,33,.96) 0%,rgba(0,43,43,.84) 56%,rgba(0,48,45,.52) 100%),
+  url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=88') center/cover!important;
+ border:1px solid rgba(121,233,206,.28)!important;
+ box-shadow:0 18px 42px rgba(0,0,0,.24)!important;
+}
+.v2-command-feature:after{
+ background:linear-gradient(90deg,#d7ff79,#79e9ce 72%,transparent)!important;
+ opacity:.78!important;
+}
+.v2-feature-copy .v2-kicker{color:#9ce6d6!important}
+.v2-feature-copy h1{color:#f5fffb!important}
+.v2-feature-copy p{color:#d0e8e0!important}
+.v2-feature-copy button,.v2-traffic-pulse button,.v2-route-tools button,
+.v2-local-search button,.v2-journey-cta,.fab-new-trip{
+ background:linear-gradient(105deg,#d7ff79 0%,#a8f2ad 56%,#79e9ce 100%)!important;
+ color:#002d2b!important;border:1px solid rgba(235,255,220,.58)!important;
+ box-shadow:0 8px 24px rgba(121,233,206,.12)!important;
+}
+.v2-orbit-core{background:rgba(0,45,45,.72)!important;border-color:rgba(121,233,206,.36)!important}
+.v2-orbit-core span,.v2-orbit-point{color:#d7ff79!important;background:#d7ff79!important}
+.v2-route-ribbon,.v2-traffic-pulse{
+ background:linear-gradient(125deg,rgba(0,60,57,.72),rgba(0,30,39,.9))!important;
+ border-color:rgba(121,233,206,.2)!important;
+}
+.v2-traffic-copy strong,.v2-intelligence-strip strong,
+.v2-workspace h2,.v2-local-info b,.v2-local-info strong,
+.v2-action-list b,#v2TripsAnchor h2{color:#f1fffa!important}
+.v2-traffic-copy small,.v2-intel-status,.v2-workspace p,
+.v2-workspace small,.v2-journey-sub,.v2-journey-meta{color:#b8d9d0!important}
+.v2-command-rail button,.v2-local-feature,.v2-action-list button{
+ background:linear-gradient(145deg,rgba(5,66,61,.72),rgba(0,30,39,.88))!important;
+ border:1px solid rgba(121,233,206,.22)!important;
+ color:#effff9!important;
+}
+.v2-command-rail .v2-rail-icon,.v2-action-list button>span{color:#9cebd2!important}
+.v2-workspace,.v2-journey{
+ background:linear-gradient(145deg,rgba(0,55,53,.86),rgba(0,27,36,.96))!important;
+ border:1px solid rgba(121,233,206,.22)!important;
+ box-shadow:0 16px 38px rgba(0,0,0,.2)!important;
+}
+.v2-workspace-head button{
+ background:rgba(6,77,68,.6)!important;border:1px solid rgba(121,233,206,.24)!important;color:#dffaf1!important;
+}
+.v2-bottom-nav,#v2BottomNav{
+ background:rgba(0,25,33,.96)!important;
+ border:1px solid rgba(121,233,206,.24)!important;
+ box-shadow:0 16px 42px rgba(0,0,0,.38)!important;
+}
+.v2-bottom-nav button.active,#v2BottomNav button.active{
+ background:rgba(121,233,206,.13)!important;
+ border:1px solid rgba(121,233,206,.25)!important;
+ color:#d7ff79!important;
+}
+#addTripBtn{background:linear-gradient(105deg,#d7ff79,#79e9ce)!important;color:#002d2b!important}
+.vby27-pip{background:#001e26!important;border-color:rgba(121,233,206,.28)!important;box-shadow:0 24px 80px rgba(0,0,0,.55)!important}
+@media(max-width:600px){
+ #dashboardScreen>.glass{background:rgba(0,25,32,.97)!important}
+ .v2-command-feature{background-position:58% center!important}
+}
