@@ -1,25 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#063b3a"/><stop offset=".55" stop-color="#007b68"/><stop offset="1" stop-color="#002b35"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a0"/><stop offset=".48" stop-color="#ffc928"/><stop offset="1" stop-color="#d98b08"/></linearGradient>
- <linearGradient id="mint" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#a8ffd1"/><stop offset="1" stop-color="#20c997"/></linearGradient>
- <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
-<rect width="512" height="512" rx="112" fill="url(#bg)"/>
-<rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#65f2cf" stroke-opacity=".65" stroke-width="5"/>
-<circle cx="245" cy="207" r="142" fill="none" stroke="#d9fff3" stroke-width="15" opacity=".92"/>
-<ellipse cx="245" cy="207" rx="66" ry="142" fill="none" stroke="#d9fff3" stroke-width="10" opacity=".76"/>
-<path d="M105 207h280M245 65v284" stroke="#d9fff3" stroke-width="9" opacity=".62"/>
-<path d="M75 315C160 244 251 181 365 133" fill="none" stroke="url(#gold)" stroke-width="28" stroke-linecap="round" filter="url(#glow)"/>
-<path d="M345 108l88 17-52 40-15 50-20-35-39-13 42-16z" fill="#fff" stroke="#d9fff3" stroke-width="5" stroke-linejoin="round"/>
-<g fill="#f8fffb" stroke="#d6fff0" stroke-width="3">
- <path d="M126 329h242v70H126z"/><path d="M157 281h180v119H157z"/>
- <path d="M197 253q0-50 50-70 50 20 50 70v147H197z"/>
- <path d="M140 300h-20v-56q10-22 20-26 10 4 20 26v56M352 300h-20v-56q10-22 20-26 10 4 20 26v56"/>
- <path d="M182 275h-13v-39q6-15 13-18 7 3 13 18v39M328 275h-13v-39q6-15 13-18 7 3 13 18v39"/>
-</g>
-<path d="M218 253q29-48 58 0v-15q-29-47-58 0z" fill="url(#gold)"/>
-<path d="M234 253v-30q13-23 26 0v30" fill="url(#gold)"/>
-<path d="M100 405q145 34 312-2" fill="none" stroke="url(#mint)" stroke-width="18" stroke-linecap="round"/>
-<text x="256" y="468" text-anchor="middle" font-family="Arial,sans-serif" font-size="47" font-weight="800" letter-spacing="-2" fill="#fff">Lintas<tspan fill="#7cf6b2">.</tspan></text>
+<rect width="512" height="512" rx="112" fill="#006b5d"/>
+<path d="M166 112v218c0 30 16 46 46 46h148" fill="none" stroke="#fff" stroke-width="54" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="360" cy="376" r="31" fill="#f4c84a"/>
 </svg>
