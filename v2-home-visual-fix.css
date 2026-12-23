@@ -221,3 +221,37 @@ body{
  #dashboardScreen>.glass{background:rgba(0,25,32,.97)!important}
  .v2-command-feature{background-position:58% center!important}
 }
+
+
+/* Brand icon refresh: remove orange from the app mark and use Lintas teal/mint. */
+#loginScreen .app-icon,#dashboardScreen .app-icon-mini,.app-icon,.app-icon-mini{
+ background:#003c3c url("./icon.svg?v=6") center/cover no-repeat!important;
+ border:1px solid rgba(121,233,206,.36)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.24),0 0 0 1px rgba(121,233,206,.12)!important;
+}
+#loginScreen .brand-wordmark-dot{background:#79e9ce!important;box-shadow:0 0 14px rgba(121,233,206,.35)!important}
+
+/* Local discovery feature marks: restrained monoline SVGs, no cartoon artwork. */
+.v2-local-art{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:column!important;gap:13px!important;
+ background:linear-gradient(145deg,rgba(0,60,60,.3),rgba(0,30,38,.12))!important;
+ color:#9cebd7!important;
+}
+.v2-local-art svg{
+ display:block!important;width:76px!important;height:76px!important;
+ fill:none!important;stroke:currentColor!important;stroke-width:2.2!important;
+ stroke-linecap:round!important;stroke-linejoin:round!important;
+ filter:drop-shadow(0 5px 12px rgba(121,233,206,.14))!important;
+}
+.v2-local-art span{
+ color:#9cebd7!important;font-size:9px!important;letter-spacing:.2em!important;
+ font-weight:800!important;
+}
+.v2-kopi-feature .v2-local-art{color:#79e9ce!important}
+.v2-katok-feature .v2-local-art{color:#d7ff79!important}
+.v2-local-feature{
+ background:linear-gradient(145deg,rgba(0,55,54,.72),rgba(0,27,36,.92))!important;
+ border:1px solid rgba(121,233,206,.3)!important;
+ box-shadow:0 14px 32px rgba(0,0,0,.16)!important;
+}
