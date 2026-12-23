@@ -412,3 +412,12 @@ input:not([type=checkbox]):not([type=radio]),select,textarea{color-scheme:dark}
  #loginScreen footer{width:calc(100% + 36px)!important;margin:18px -18px 0!important;padding:18px 14px calc(18px + env(safe-area-inset-bottom))!important;border-radius:24px 24px 0 0!important}
  #loginScreen .vby2027-logo-crop img{max-height:128px!important}
 }
+
+
+/* Brunei local-food illustrations: no stock food photography */
+.vby27-choice-photo{display:none!important;background:none!important}
+.vby27-choice{background:linear-gradient(145deg,rgba(7,66,65,.92),rgba(2,39,48,.96))!important}
+.vby27-choice-icon{width:68px!important;height:58px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#9ff0d9!important;margin:0 0 10px!important}
+.vby27-choice-icon svg{width:68px!important;height:58px!important;overflow:visible}
+.vby27-katok .vby27-choice-icon{background:transparent!important;border:0!important;color:#d9f3a5!important}
+.vby27-katok{border-color:rgba(217,243,165,.75)!important;box-shadow:0 0 18px rgba(217,243,165,.08)!important}
