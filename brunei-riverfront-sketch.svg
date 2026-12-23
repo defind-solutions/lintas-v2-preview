@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dce8df"/><stop offset="1" stop-color="#a8c7bd"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#5c9b94"/><stop offset="1" stop-color="#174f50"/></linearGradient>
+ <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M2 7l5-1M13 19l7-2M18 4l3 1" stroke="#fff" stroke-opacity=".15" stroke-width="1"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<path d="M0 390Q180 310 350 365T700 345T1050 365T1600 310V570H0Z" fill="#668f78" opacity=".6"/>
+<path d="M0 430Q180 370 380 410T760 385T1120 410T1600 365V610H0Z" fill="#386e60" opacity=".65"/>
+<!-- distant mosque silhouette, plain architecture without royal insignia -->
+<g fill="#d9d2b0" stroke="#465e58" stroke-width="5" stroke-linejoin="round">
+ <path d="M230 420V330h340v90z"/><path d="M270 330q130-150 260 0z" fill="#c6a75c"/><path d="M390 330V238h18v92z"/><path d="M380 238q19-44 38 0z" fill="#c6a75c"/>
+ <path d="M250 330V250h22v80M530 330V250h22v80" fill="#d9d2b0"/><path d="M243 250q18-37 36 0M523 250q18-37 36 0" fill="#c6a75c"/>
+ <path d="M300 420v-70h38v70M460 420v-70h38v70" fill="#668c7a"/>
+</g>
+<g stroke="#344e49" stroke-width="5" fill="none" opacity=".9"><path d="M0 480Q280 450 510 475T1000 455T1600 470"/><path d="M0 496Q280 468 510 491T1000 474T1600 489"/></g>
+<!-- stilt village -->
+<g stroke="#594e40" stroke-width="5" stroke-linejoin="round">
+ <g fill="#d6b78a"><path d="M900 390l95-75 100 75v115H900z"/><path d="M1080 400l100-85 110 85v120h-210z"/><path d="M1280 390l95-78 115 78v130h-210z"/></g>
+ <g fill="#6f8675"><path d="M880 390l115-92 120 92zM1060 400l120-102 130 102zM1260 390l115-94 135 94z"/></g>
+ <g fill="none"><path d="M930 505v145M970 505v145M1030 505v145M1110 520v130M1160 520v130M1210 520v130M1310 520v130M1360 520v130M1420 520v130"/></g>
+ <g fill="#496a60"><path d="M930 425h30v42h-30zM990 425h30v42h-30zM1110 430h32v44h-32zM1170 430h32v44h-32zM1310 420h32v44h-32zM1380 420h32v44h-32z"/></g>
+</g>
+<path d="M0 540Q260 520 520 550T1040 545T1600 535V900H0Z" fill="url(#water)"/>
+<g fill="none" stroke="#d5e4ce" stroke-width="4" opacity=".7"><path d="M0 610q130-18 260 0t260 0t260 0t260 0t260 0t300 0M0 690q140-16 280 0t280 0t280 0t280 0t280 0M0 790q160-14 320 0t320 0t320 0t320 0t320 0"/></g>
+<!-- small water taxi -->
+<g stroke="#3e5149" stroke-width="6" stroke-linejoin="round"><path d="M160 650q85 22 170 0l-24 35H190z" fill="#a97d51"/><path d="M220 648v-44h50v44" fill="#e5d7b8"/><path d="M210 604h70" fill="none"/></g>
+<!-- foliage framing -->
+<g fill="none" stroke="#315c49" stroke-width="10" stroke-linecap="round"><path d="M0 0q90 90 120 210M0 60q95 15 160 100M1600 0q-80 110-120 230M1600 80q-100 10-160 90"/></g>
+<rect width="1600" height="900" fill="url(#paper)"/>
+<g fill="none" stroke="#344f48" stroke-width="3" opacity=".5"><path d="M18 18H1582V882H18z"/><path d="M0 530q300-40 600 5t600 0t400-5"/></g>
+</svg>
