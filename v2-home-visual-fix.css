@@ -321,3 +321,153 @@ body{
  #v2BottomNav{width:calc(100% - 24px)!important;left:12px!important;transform:none!important}
  #addTripBtn{right:18px!important;bottom:calc(91px + env(safe-area-inset-bottom))!important}
 }
+
+/* V64 — mobile alignment + authentic Brunei illustration correction */
+#loginScreen{
+  box-sizing:border-box!important;display:flex!important;flex-direction:column!important;
+  justify-content:flex-start!important;align-items:stretch!important;gap:0!important;
+  min-height:100svh!important;padding:18px clamp(18px,4vw,42px) 0!important;
+  overflow:hidden!important;text-align:center!important;
+  background:linear-gradient(180deg,#00262e 0%,#003a3d 57%,#00252d 100%)!important;
+}
+#loginScreen:before{
+  content:""!important;position:absolute!important;z-index:0!important;inset:72px 0 auto!important;
+  height:min(62vh,610px)!important;opacity:.94!important;
+  background-image:linear-gradient(180deg,rgba(0,31,39,.03) 0%,rgba(0,39,43,.06) 48%,#00363a 100%),url('./brunei-lintas-scene.svg')!important;
+  background-position:center top!important;background-repeat:no-repeat!important;background-size:100% auto!important;
+}
+#loginScreen:after{display:none!important}
+#loginScreen>.pt-1{position:relative!important;z-index:3!important;width:100%!important;max-width:760px!important;margin:0 auto!important;min-height:54px!important}
+#loginScreen .v2-login-atmosphere{display:none!important}
+#loginScreen>.flex-1.flex.flex-col.items-center{
+ position:relative!important;z-index:2!important;display:flex!important;flex:1 0 auto!important;
+ flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;
+ width:100%!important;max-width:760px!important;margin:clamp(100px,19vh,190px) auto 0!important;
+ gap:0!important;text-align:center!important;
+}
+#loginScreen .login-brunei-scene{display:none!important}
+#loginScreen .lintas-login-brand{
+ display:grid!important;grid-template-columns:82px auto!important;grid-template-rows:auto auto auto!important;
+ align-items:center!important;justify-content:center!important;column-gap:16px!important;
+ width:100%!important;max-width:570px!important;margin:0 auto 18px!important;text-align:left!important;
+}
+#loginScreen .lintas-login-brand .app-icon{
+ grid-column:1!important;grid-row:1/3!important;display:flex!important;
+ width:82px!important;height:82px!important;margin:0!important;border-radius:25px!important;
+ background:#004c49 url('./icon.svg?v=5') center/cover no-repeat!important;
+ border:1.5px solid rgba(111,238,211,.7)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 22px rgba(31,213,180,.14)!important;
+}
+#loginScreen .lintas-login-brand .icon-svg{display:none!important}
+#loginScreen .lintas-login-brand .brand-wordmark{
+ grid-column:2!important;grid-row:1!important;align-self:end!important;
+ margin:0!important;font-size:clamp(44px,10vw,66px)!important;line-height:.94!important;
+ color:#f7fffc!important;-webkit-text-fill-color:#f7fffc!important;letter-spacing:-.07em!important;
+}
+#loginScreen .lintas-login-brand .brand-wordmark+.text-base{
+ grid-column:2!important;grid-row:2!important;align-self:start!important;margin:6px 0 0!important;
+ color:#b8f2df!important;font-size:10px!important;letter-spacing:.18em!important;
+}
+#loginScreen .lintas-login-brand .brand-wordmark~p.text-sm{
+ grid-column:1/3!important;grid-row:3!important;margin:16px auto 0!important;
+ max-width:560px!important;text-align:center!important;color:#e0f4ed!important;
+ font-size:clamp(14px,3.5vw,18px)!important;line-height:1.55!important;
+}
+#loginScreen .lintas-login-feature-rail{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ gap:6px!important;width:100%!important;max-width:650px!important;margin:10px auto 22px!important;
+}
+#loginScreen .lintas-login-feature-rail span{
+ min-height:68px!important;padding:4px 2px!important;gap:6px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;backdrop-filter:none!important;color:#eafff8!important;
+ font-size:11px!important;font-weight:700!important;
+}
+#loginScreen .lintas-login-feature-rail b{
+ display:block!important;font-size:27px!important;line-height:1!important;
+ color:#a8f4d4!important;text-shadow:0 0 15px rgba(105,237,203,.24)!important;
+}
+#loginScreen .glass-auth-card{max-width:620px!important;width:100%!important;margin:0 auto!important;gap:11px!important}
+#loginScreen #googleSignInBtn{min-height:62px!important;border-radius:999px!important}
+#loginScreen #guestSignInBtn{min-height:58px!important;border-radius:999px!important}
+#loginScreen footer{
+ position:relative!important;z-index:2!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;width:calc(100% + 2 * clamp(18px,4vw,42px))!important;
+ max-width:none!important;margin:22px calc(-1 * clamp(18px,4vw,42px)) 0!important;
+ padding:0 0 max(14px,env(safe-area-inset-bottom))!important;
+}
+#loginScreen .lintas-login-vby{
+ width:100%!important;max-width:none!important;margin:0!important;padding:12px 16px 8px!important;
+ border:0!important;border-top:1px solid rgba(219,238,198,.35)!important;
+ background:linear-gradient(180deg,rgba(227,240,211,.94),rgba(247,239,207,.98))!important;
+}
+#loginScreen .lintas-login-vby:before{display:none!important}
+#loginScreen .vby2027-logo-crop{width:100%!important;max-width:660px!important;min-height:0!important;margin:0 auto!important;background:transparent!important}
+#loginScreen .vby2027-logo-crop img{
+ display:block!important;width:min(100%,620px)!important;max-height:132px!important;height:auto!important;
+ object-fit:contain!important;mix-blend-mode:multiply!important;filter:none!important;background:transparent!important;
+}
+#loginScreen footer .flex.flex-wrap{width:100%!important;justify-content:center!important;padding:5px 12px 0!important;color:#31534a!important;background:#f7efcf!important;font-size:9px!important}
+#loginScreen footer button{color:#145e52!important}
+
+/* The SOAS Bridge illustration replaces all inaccurate mosque/waterfront photo treatments. */
+.vby27-pip-top{
+ min-height:220px!important;padding:24px!important;
+ background:linear-gradient(180deg,rgba(0,30,37,.12),rgba(0,43,47,.34)),url('./brunei-lintas-scene.svg') center 20%/cover no-repeat!important;
+}
+.vby27-choice-photo{display:none!important}
+.vby27-choice-icon{
+ width:66px!important;height:64px!important;margin:0 0 10px!important;padding:0!important;
+ display:grid!important;place-items:center!important;border:0!important;border-radius:0!important;
+ background:transparent!important;color:#a8f1d4!important;box-shadow:none!important;
+}
+.vby27-choice-icon svg{width:62px!important;height:62px!important;overflow:visible!important}
+.vby27-katok .vby27-choice-icon{background:transparent!important;border:0!important;color:#e6d68c!important}
+.vby27-choice{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ min-width:0!important;min-height:230px!important;padding:20px!important;
+ border-radius:25px!important;overflow:hidden!important;
+}
+.vby27-choice>b{font-size:clamp(19px,4.5vw,23px)!important;line-height:1.05!important}
+.vby27-choice>small{font-size:11px!important;line-height:1.45!important}
+.vby27-choice>i{right:13px!important;bottom:14px!important}
+#vby27HomeIcon{
+ display:grid!important;place-items:center!important;overflow:hidden!important;
+ width:76px!important;height:76px!important;border-radius:25px!important;
+ padding:7px!important;background:linear-gradient(145deg,#d8f59b,#59dfc2)!important;
+ border:1px solid rgba(228,255,237,.86)!important;
+ box-shadow:0 0 0 7px rgba(83,229,197,.12),0 12px 32px rgba(0,0,0,.35)!important;
+}
+#vby27HomeIcon img{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:17px!important}
+
+/* Keep dashboard sections in one responsive column and prevent controls from colliding. */
+#dashboardScreen>.flex-1.overflow-y-auto{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ min-width:0!important;overflow-x:hidden!important;padding-left:clamp(14px,3.5vw,28px)!important;
+ padding-right:clamp(14px,3.5vw,28px)!important;padding-bottom:calc(120px + env(safe-area-inset-bottom))!important;
+}
+#v2CommandHome,.v2-command-home,#v2JourneyOverview,#v2TripsAnchor,.v2-brunei-discovery{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#v2BottomNav{
+ left:50%!important;right:auto!important;transform:translateX(-50%)!important;
+ width:min(680px,calc(100% - 24px))!important;max-width:680px!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;
+}
+#v2BottomNav button{min-width:0!important;white-space:nowrap!important}
+#dashboardScreen #addTripBtn{right:16px!important;bottom:calc(102px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 32px)!important}
+@media(max-width:600px){
+ #loginScreen{padding:14px 16px 0!important}
+ #loginScreen:before{inset:70px 0 auto!important;height:55vh!important;background-size:auto 100%!important;background-position:center top!important}
+ #loginScreen>.flex-1.flex.flex-col.items-center{margin-top:clamp(105px,17vh,150px)!important}
+ #loginScreen .lintas-login-brand{grid-template-columns:68px auto!important;column-gap:12px!important;margin-bottom:14px!important}
+ #loginScreen .lintas-login-brand .app-icon{width:68px!important;height:68px!important;border-radius:21px!important}
+ #loginScreen .lintas-login-brand .brand-wordmark{font-size:clamp(40px,11vw,54px)!important}
+ #loginScreen .lintas-login-feature-rail{margin:8px auto 16px!important;gap:2px!important}
+ #loginScreen .lintas-login-feature-rail span{font-size:10px!important;min-height:60px!important}
+ #loginScreen .lintas-login-feature-rail b{font-size:24px!important}
+ #loginScreen footer{margin-top:16px!important}
+ .vby27-pip-top{min-height:190px!important}
+ .vby27-choice{min-height:205px!important;padding:15px!important}
+ #vby27HomeIcon{width:68px!important;height:68px!important;border-radius:22px!important}
+}
